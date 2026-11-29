@@ -1518,3 +1518,29 @@ html[data-screen="club"] body {
 .cp-page .share-actions button, .cp-page .upd-link { color: var(--c-700) }
 .cp-page .share-actions button:hover, .cp-page .upd-link:hover { color: var(--c-900) }
 
+/* ---------- Своя гамма карточки по логотипу (поле theme в communities.json) ----------
+   «yellow» — жёлтый с чёрным, как у «Жеңіс жастары» (#FEDF1F из логотипа).
+   Жёлтый плохо читается белым текстом, поэтому на жёлтом — почти чёрный текст. */
+.cp-page.t-yellow {
+  --c-50: #FFFBE8; --c-100: #FFF4C2; --c-150: #FFEC99; --c-200: #FFE36E; --c-300: #F6D23A;
+  --c-500: #FEDF1F; --c-600: #E8C400; --c-700: #8A6B00; --c-800: #574300; --c-900: #1B1606;
+  --c-line: rgb(214 176 0 / .35);
+  --c-shadow: 0 1px 2px rgb(110 85 0 / .07), 0 14px 34px rgb(170 130 0 / .13);
+}
+html[data-screen="club"][data-card-theme="yellow"] body {
+  background-image:
+    radial-gradient(1100px 560px at 88% -160px, rgb(254 223 31 / .55), transparent 70%),
+    linear-gradient(180deg, #FFF2B8 0, #FFF8DC 720px, var(--paper) 1500px);
+}
+.cp-page.t-yellow .cp-cat { background: var(--c-900); color: var(--c-500); box-shadow: 0 6px 16px rgb(27 22 6 / .25) }
+.cp-page.t-yellow .join-card > h2 { background: linear-gradient(135deg, #FEDF1F 0%, #FFE95C 100%); color: var(--c-900) }
+.cp-page.t-yellow .cp-sec h2::before { background: linear-gradient(180deg, #FEDF1F, #1B1606) }
+/* «Бесплатно» в жёлтой гамме — тоже жёлтым, чтобы зелёная плитка не выбивалась */
+.cp-page.t-yellow .cp-fact.key, .cp-page.t-yellow .cp-fact.key.free { background: linear-gradient(150deg, #FFF1B0 0%, #FFE36E 100%) }
+.cp-page.t-yellow .cp-fact.key.free dt { color: var(--c-700) }
+.cp-page.t-yellow .cp-fact.key.free dd { color: var(--c-900) }
+.cp-page.t-yellow .cp-fact.key.free .ic { color: var(--c-700) }
+.cp-page.t-yellow .cp-fact.key .ic { color: var(--c-700) }
+.cp-page.t-yellow .cp-list li::before { background: var(--c-900); box-shadow: 0 0 0 4px var(--c-500) }
+.cp-page.t-yellow .cp-about p.lead:not(:last-child) { border-bottom-color: var(--c-300) }
+

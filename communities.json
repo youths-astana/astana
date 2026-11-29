@@ -1289,5 +1289,61 @@
   "photo": "photos/idedu-project.jpg",
   "fit": "cover",
   "kw": "IDEdu Project IDEdu айдиэду английский english ағылшын бесплатно волонтёрство волонтерство преподавание менторство медиа сертификат портфолио онлайн 9 10 11 класс idedu_2026 IELTS"
+ },
+ {
+  "id": "jenis2911",
+  "cat": "vol",
+  "also": [
+   "sport"
+  ],
+  "slug": "jenis-jastary",
+  "verified": true,
+  "beginner": false,
+  "featured": false,
+  "free": true,
+  "checked": "2026-11-29",
+  "theme": "yellow",
+  "name": {
+   "ru": "Жеңіс жастары",
+   "kz": "Жеңіс жастары",
+   "en": "Jenis Jastary"
+  },
+  "tag": {
+   "ru": "Молодёжь и волонтёры футбольного клуба «Жеңіс»: матчи, ивенты и работа в команде",
+   "kz": "«Жеңіс» футбол клубының белсенді жастары: ойындар, іс-шаралар және топтық жұмыс",
+   "en": "Youth and volunteers of FC Zhenis: match days, events and teamwork"
+  },
+  "about": {
+   "ru": "Жеңіс жастары — официальное молодёжное сообщество футбольного клуба «Жеңіс» из Астаны, который играет в Премьер-лиге Казахстана.\n\nЧем занимаются:\n— помогают на матчах клуба и встречают болельщиков;\n— работают в STAFF-команде в дни матчей;\n— участвуют в ивентах клуба и поддерживают атмосферу на стадионе.\n\nВ конце сезона самых активных волонтёров награждают именными наградами. Новый набор и анонсы — в Instagram @jenis.jastary, а написать можно в WhatsApp.",
+   "kz": "Жеңіс жастары — Қазақстан Премьер-лигасында ойнайтын астаналық «Жеңіс» футбол клубының ресми жастар қауымдастығы.\n\nНемен айналысады:\n— клуб матчтарында көмектесіп, жанкүйерлерді қарсы алады;\n— матч күндері STAFF-командада жұмыс істейді;\n— клуб іс-шараларына қатысып, стадиондағы атмосфераны қолдайды.\n\nМаусым соңында ең белсенді еріктілер атаулы марапаттар алады. Жаңа қабылдау мен хабарландырулар — Instagram-да @jenis.jastary, ал WhatsApp-қа жазуға болады.",
+   "en": "Jenis Jastary is the official youth community of FC Zhenis, an Astana club playing in the Kazakhstan Premier League.\n\nWhat they do:\n— help at the club's matches and welcome fans;\n— work in the STAFF team on match days;\n— take part in club events and keep the stadium atmosphere going.\n\nAt the end of the season the most active volunteers receive personal awards. New intakes and announcements are on Instagram @jenis.jastary, and you can message them on WhatsApp."
+  },
+  "age": "—",
+  "cost": {
+   "ru": "Бесплатно",
+   "kz": "Тегін",
+   "en": "Free"
+  },
+  "sched": {
+   "ru": "В дни матчей и ивентов клуба — анонсы в Instagram",
+   "kz": "Клуб матчтары мен іс-шаралары күндері — хабарландырулар Instagram-да",
+   "en": "On the club's match and event days — announcements on Instagram"
+  },
+  "addr": {
+   "ru": "Астана",
+   "kz": "Астана",
+   "en": "Astana"
+  },
+  "langs": {
+   "ru": "Казахский, русский",
+   "kz": "Қазақ, орыс тілдері",
+   "en": "Kazakh, Russian"
+  },
+  "tel": "+7 702 578 15 35",
+  "ig": "jenis.jastary",
+  "tg": "",
+  "photo": "photos/jenis-jastary.jpg",
+  "fit": "cover",
+  "kw": "Жеңіс жастары Jenis Jastary Zhenis Жениc ФК Жеңіс футбольный клуб футбол волонтерство волонтеры матчи стадион STAFF ивенты болельщики"
  }
 ]

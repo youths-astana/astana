@@ -409,7 +409,7 @@
   function lastUpdated() {
     return CLUBS.map(function (c) { return c.checked; }).sort().pop();
   }
-  function metaLine(c, L) { return catLabel(c.cat, L) + ' · ' + c.age + ' · ' + c.cost[L]; }
+  function metaLine(c, L) { return [catLabel(c.cat, L), c.age, c.cost[L]].filter(function (x) { return x && x !== '—'; }).join(' · '); }
   function shareUrl(c) {
     var base = CFG.siteUrl || (window.location.origin + window.location.pathname);
     return base.replace(/#.*$/, '') + '#/club/' + encodeURIComponent(c.slug);
@@ -978,7 +978,9 @@
 
     // Точки на карте нет, но адрес есть — даём поиск по адресу в 2ГИС и Google.
     var findQ = encodeURIComponent(c.name.ru + ', ' + (shortAddr(c, 'ru') || '') + ', Астана');
-    var mapSec = !geo && shortAddr(c, L) && !/онлайн|online/i.test(c.addr[L]) ? '<section class="cp-sec cp-map-sec"><h2>' + esc(T.where_h) + '</h2>' +
+    // Адрес — просто «Астана»: искать его на карте бессмысленно, раздел не показываем.
+    var cityOnly = /^(астана|astana)$/i.test(String(c.addr[L] || '').trim());
+    var mapSec = !geo && !cityOnly && shortAddr(c, L) && !/онлайн|online/i.test(c.addr[L]) ? '<section class="cp-sec cp-map-sec"><h2>' + esc(T.where_h) + '</h2>' +
       '<div class="maplinks"><a class="maplink" href="https://2gis.kz/astana/search/' + findQ + '" target="_blank" rel="noopener">' + icon('map', 18) + esc(T.twogis_find) + '</a>' +
       '<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=' + findQ + '" target="_blank" rel="noopener">' + icon('pin', 18) + esc(T.gmaps) + '</a></div></section>' : '';
     if (geo) mapSec = '<section class="cp-sec cp-map-sec"><h2>' + esc(T.where_h) + '</h2><div class="mini-map" id="mini-map"></div>' +
@@ -1028,7 +1030,9 @@
 
     var upd = isOpen(c) ? '' : '<a class="upd-link" href="#/join/' + slug + '">' + icon('plus', 16) + esc(T.update_link) + '</a>';
 
-    return '<article class="screen tight wrap cp-page" style="--h:' + h + '">' +
+    // theme — своя гамма карточки по логотипу (например, "yellow" у «Жеңіс жастары»), иначе цвет направления.
+    var theme = /^[a-z]+$/.test(c.theme || '') ? ' t-' + c.theme : '';
+    return '<article class="screen tight wrap cp-page' + theme + '" style="--h:' + h + '">' +
       '<a class="back" href="#/">' + esc(T.back) + '</a>' +
       '<div class="cp">' + cover +
       // Блоки страницы выезжают по очереди, каждый — когда доходит до экрана.
@@ -2604,6 +2608,7 @@
     document.documentElement.setAttribute('data-screen', r.screen);
     var pc = r.screen === 'club' && findClub(r.id);
     if (pc) document.documentElement.style.setProperty('--page-h', hueOf(pc.cat));
+    document.documentElement.setAttribute('data-card-theme', (pc && /^[a-z]+$/.test(pc.theme || '') && pc.theme) || '');
     var app = document.getElementById('app');
     // Прямая ссылка «подтвердить/дополнить карточку»: каталог мог догрузиться
     // уже после первой отрисовки — тогда подставляем данные сообщества сейчас.
