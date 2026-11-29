@@ -924,7 +924,7 @@
     // размытой подложки: тёмный логотип на белом размывался бы в серые полосы.
     var cover = '<div class="cp-cover" data-reveal>' + (photo
       ? (c.fit === 'cover'
-        ? '<img class="cp-img fill" src="' + esc(photo) + '" alt="' + esc(c.name[L]) + '">'
+        ? '<img class="cp-img fill" src="' + esc(photo) + '" alt="' + esc(c.name[L]) + '" onload="QOSYL_edge(this)">'
         : '<img class="cp-bg" src="' + esc(photo) + '" alt="" aria-hidden="true"><img class="cp-img" src="' + esc(photo) + '" alt="' + esc(c.name[L]) + '">')
       : coverArt(c)) +
       '</div>';
@@ -984,10 +984,10 @@
         '<p class="join-note">' + esc(T.open_contact) + '</p>' +
         (c.beginner ? '<p class="join-note">' + icon('spark', 18) + esc(T.beg_note) + '</p>' : '') + '</div>'
       : '<div class="join-card"><h2>' + esc(T.join_h) + '</h2>' +
-      (tel ? '<a class="btn-wa" data-track="whatsapp" href="https://wa.me/' + tel + '?text=' + encodeURIComponent(T.greet) + '" target="_blank" rel="noopener">' + icon('wa', 22) + 'WhatsApp <small>· ' + esc(T.write) + '</small></a>' : '') +
+      (tel ? '<a class="btn-wa" data-track="whatsapp" href="https://wa.me/' + tel + '?text=' + encodeURIComponent(clubGreet(c, L)) + '" target="_blank" rel="noopener">' + icon('wa', 22) + 'WhatsApp <small>· ' + esc(T.write) + '</small></a>' : '') +
       (hasContact
         ? '<div class="chat"><p class="chat-lbl">' + esc(T.bubble_lbl) + '</p>' +
-          '<div class="bubble"><span id="greet-text">' + esc(T.greet) + '</span><time aria-hidden="true">✓✓</time></div>' +
+          '<div class="bubble"><span id="greet-text">' + esc(clubGreet(c, L)) + '</span><time aria-hidden="true">✓✓</time></div>' +
           '<button class="chat-copy" data-action="copy-greet">' + icon('copy', 16) + esc(T.greet_copy) + '</button></div>'
         : '<p class="join-note">' + esc(T.no_contact) + '</p>') +
       ((c.ig || c.tg || web) ? '<div class="soc">' +
@@ -2274,6 +2274,27 @@
       '<span class="cat-txt"><span class="cat-serif">' + esc(T.cx_tile_k.replace('{y}', campYear())) + '</span><b>' + esc(T.cx_tile_b) + '</b><small>' + esc(T.cx_tile_s) + '</small></span></a>';
   }
   function igLink(h) { return 'https://instagram.com/' + encodeURIComponent(h); }
+  // Логотип-обложка на ноутбуке показывается целиком в невысокой полосе, а поля по бокам
+  // заливаем цветом левого и правого края картинки — так красный фон JAS остаётся красным.
+  window.QOSYL_edge = function (img) {
+    try {
+      var w = 24, h = 16, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      var cx = cv.getContext('2d'); cx.drawImage(img, 0, 0, w, h);
+      var d = cx.getImageData(0, 0, w, h).data;
+      var avg = function (x) {
+        var r = 0, g = 0, b = 0;
+        for (var y = 0; y < h; y++) { var i = (y * w + x) * 4; r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+        return 'rgb(' + Math.round(r / h) + ',' + Math.round(g / h) + ',' + Math.round(b / h) + ')';
+      };
+      img.parentNode.style.background = 'linear-gradient(90deg, ' + avg(0) + ' 50%, ' + avg(w - 1) + ' 50%)';
+    } catch (e) { /* картинка с чужого сайта — оставляем обычный фон */ }
+  };
+  // Первое сообщение организатору сообщества: «Я от Qosyl… хочу присоединиться к «Название»».
+  // Одна и та же фраза во всех кнопках WhatsApp и в тексте для Instagram и Telegram — так считаем, сколько людей нашли сообщество.
+  function clubGreet(c, L) {
+    var T = STR[L], n = c && c.name ? (c.name[L] || c.name.ru || '') : '';
+    return n ? T.greet.replace('{n}', n) : T.greet.replace(/ «\{n\}» қауымдастығына| «\{n\}»| “\{n\}”/, '');
+  }
   // Первое сообщение организатору всегда начинается с «я от Qosyl» — чтобы было видно, откуда пришёл человек.
   function campGreet(p, L) {
     var T = STR[L];
@@ -2619,7 +2640,7 @@
       // Instagram и Telegram не умеют открывать чат с готовым текстом — кладём его в буфер.
       if (how === 'instagram' || how === 'telegram') {
         var T2 = STR[state.lang];
-        copyText(T2.greet).then(function () { toast(T2.greet_copied); }, function () {});
+        copyText(clubGreet(tc, state.lang)).then(function () { toast(T2.greet_copied); }, function () {});
       }
       // В Директ Instagram текст не передать ссылкой — кладём в буфер «Я от Qosyl…».
       if (how === 'camp-ig') {
@@ -2866,7 +2887,7 @@
         document.getElementById('map-list').innerHTML = mapListHTML();
         break;
       case 'copy-greet':
-        copyText(STR[state.lang].greet).then(function () {
+        copyText(clubGreet(findClub(route().id), state.lang)).then(function () {
           toast(STR[state.lang].greet_copied);
         }, function () {
           // Буфер недоступен — выделяем текст, чтобы его можно было скопировать вручную.

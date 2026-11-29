@@ -569,7 +569,12 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
   .cp-side { display: flex; flex-direction: column; gap: 14px; grid-column: 2; grid-row: 2; position: sticky; top: 84px }
 }
 .cp-cover { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--r-xl); background: linear-gradient(135deg, oklch(0.95 0.04 var(--h)) 0%, oklch(0.84 0.09 var(--h)) 100%); box-shadow: var(--sh-1) }
-@media (min-width: 920px) { .cp-cover { aspect-ratio: 5 / 2 } }
+/* На ноутбуке обложка — невысокая полоса: логотип виден целиком, а не на пол-экрана.
+   Поля по бокам у логотипа-обложки (fit: cover) заливаются цветом края картинки — см. QOSYL_edge в app.js. */
+@media (min-width: 920px) {
+  .cp-cover { aspect-ratio: auto; height: clamp(230px, 21vw, 310px) }
+  .cp-cover .cp-img.fill { object-fit: contain }
+}
 .cp-bg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; filter: blur(30px) saturate(1.15); transform: scale(1.4) }
 .cp-img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain }
 .cp-img.fill { object-fit: cover }

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-23",
+  "updated": "2026-11-29",
   "items": [
     {
       "id": "smart-nomad",
@@ -10,28 +10,74 @@
         "kz": "Стартап-баттл: команда жина, қала, қазақ тілі немесе қолжетімді орта мәселесін шеш те, финалда менторлар алдында қорға.",
         "en": "Startup battle: build a team, solve a real problem (smart city, inclusion or Qazaq identity) and pitch to mentors in the final."
       },
-      "who": { "ru": "7–12 класс и 1–2 курс · команда 1–5", "kz": "7–12 сынып және 1–2 курс · 1–5 адам", "en": "Grades 7–12 and 1st–2nd year · teams of 1–5" },
-      "where": { "ru": "Астана, Astana Garden · можно онлайн", "kz": "Астана, Astana Garden · онлайн да болады", "en": "Astana, Astana Garden · online too" },
-      "cost": { "ru": "5 000 ₸ с команды", "kz": "Командадан 5 000 ₸", "en": "5,000 ₸ per team" },
+      "who": {
+        "ru": "7–12 класс и 1–2 курс · команда 1–5",
+        "kz": "7–12 сынып және 1–2 курс · 1–5 адам",
+        "en": "Grades 7–12 and 1st–2nd year · teams of 1–5"
+      },
+      "where": {
+        "ru": "Астана, Astana Garden · можно онлайн",
+        "kz": "Астана, Astana Garden · онлайн да болады",
+        "en": "Astana, Astana Garden · online too"
+      },
+      "cost": {
+        "ru": "5 000 ₸ с команды",
+        "kz": "Командадан 5 000 ₸",
+        "en": "5,000 ₸ per team"
+      },
       "free": false,
-      "prize": { "ru": "Призовой фонд 2 000 000 ₸", "kz": "Жүлде қоры 2 000 000 ₸", "en": "Prize fund 2,000,000 ₸" },
-      "dates": [{ "k": "reg", "d": "2026-12-06" }, { "k": "final", "d": "2026-12-12" }],
+      "prize": {
+        "ru": "Призовой фонд 2 000 000 ₸",
+        "kz": "Жүлде қоры 2 000 000 ₸",
+        "en": "Prize fund 2,000,000 ₸"
+      },
+      "dates": [
+        {
+          "k": "reg",
+          "d": "2026-12-06"
+        },
+        {
+          "k": "final",
+          "d": "2026-12-12"
+        }
+      ],
       "url": "https://local-nomad.vercel.app/",
       "src": "balamap"
     },
     {
       "id": "kysn",
       "type": "sci",
-      "name": { "ru": "Молодёжный научный симпозиум KYSN", "kz": "KYSN жастар ғылыми симпозиумы", "en": "KYSN Youth Science Symposium" },
+      "name": {
+        "ru": "Молодёжный научный симпозиум KYSN",
+        "kz": "KYSN жастар ғылыми симпозиумы",
+        "en": "KYSN Youth Science Symposium"
+      },
       "desc": {
         "ru": "Площадка для юных исследователей: STEM, биоэлектроника и нанотехнологии. Подаёшь короткий абстракт на 300–400 слов.",
         "kz": "Жас зерттеушілерге арналған алаң: STEM, биоэлектроника, нанотехнология. 300–400 сөздік қысқа абстракт жібересің.",
         "en": "A forum for young researchers in STEM, bioelectronics and nanotech. Apply with a 300–400-word abstract."
       },
-      "who": { "ru": "Молодые исследователи", "kz": "Жас зерттеушілер", "en": "Young researchers" },
-      "where": { "ru": "Алматы, офлайн", "kz": "Алматы, офлайн", "en": "Almaty, in person" },
+      "who": {
+        "ru": "Молодые исследователи",
+        "kz": "Жас зерттеушілер",
+        "en": "Young researchers"
+      },
+      "where": {
+        "ru": "Алматы, офлайн",
+        "kz": "Алматы, офлайн",
+        "en": "Almaty, in person"
+      },
       "free": true,
-      "dates": [{ "k": "sub", "d": "2026-12-01" }, { "k": "event", "d": "2026-12-19" }],
+      "dates": [
+        {
+          "k": "sub",
+          "d": "2026-12-01"
+        },
+        {
+          "k": "event",
+          "d": "2026-12-19"
+        }
+      ],
       "url": "https://instagram.com/kysn.kz",
       "src": "balamap"
     },
@@ -44,10 +90,27 @@
         "kz": "Әлеуметтік және гуманитарлық ғылымдар конференциясы: тарих, саясаттану, экономика, психология, тіл білімі. Абстракт ағылшынша, 300–350 сөз.",
         "en": "Social sciences and humanities conference: history, politics, economics, psychology, linguistics. A 300–350-word abstract in English."
       },
-      "who": { "ru": "10–12 класс, gap year, 1–2 курс", "kz": "10–12 сынып, gap year, 1–2 курс", "en": "Grades 10–12, gap year, 1st–2nd year" },
-      "where": { "ru": "Алматы, AlmaU · или Zoom", "kz": "Алматы, AlmaU · немесе Zoom", "en": "Almaty, AlmaU · or Zoom" },
+      "who": {
+        "ru": "10–12 класс, gap year, 1–2 курс",
+        "kz": "10–12 сынып, gap year, 1–2 курс",
+        "en": "Grades 10–12, gap year, 1st–2nd year"
+      },
+      "where": {
+        "ru": "Алматы, AlmaU · или Zoom",
+        "kz": "Алматы, AlmaU · немесе Zoom",
+        "en": "Almaty, AlmaU · or Zoom"
+      },
       "free": true,
-      "dates": [{ "k": "sub", "d": "2026-12-01" }, { "k": "event", "d": "2027-01-12" }],
+      "dates": [
+        {
+          "k": "sub",
+          "d": "2026-12-01"
+        },
+        {
+          "k": "event",
+          "d": "2027-01-12"
+        }
+      ],
       "url": "https://caass-edu.github.io/CASSResearchConference2027/",
       "src": "balamap"
     },
@@ -60,10 +123,23 @@
         "kz": "БҰҰ-ның тұрақты даму мақсаттарына арналған халықаралық идеялар байқауы: мәселені таңда, шешім ойлап тап та, онлайн жібер.",
         "en": "Global idea challenge on the UN Sustainable Development Goals: pick a challenge, propose a solution and submit online."
       },
-      "who": { "ru": "5–24 года, одному или командой", "kz": "5–24 жас, жеке немесе командамен", "en": "Ages 5–24, solo or in a team" },
-      "where": { "ru": "Онлайн", "kz": "Онлайн", "en": "Online" },
+      "who": {
+        "ru": "5–24 года, одному или командой",
+        "kz": "5–24 жас, жеке немесе командамен",
+        "en": "Ages 5–24, solo or in a team"
+      },
+      "where": {
+        "ru": "Онлайн",
+        "kz": "Онлайн",
+        "en": "Online"
+      },
       "free": true,
-      "dates": [{ "k": "sub", "d": "2026-12-13" }],
+      "dates": [
+        {
+          "k": "sub",
+          "d": "2026-12-13"
+        }
+      ],
       "url": "https://innovation.nfte.com/",
       "src": "balamap"
     },
@@ -76,11 +152,28 @@
         "kz": "Йель университетіндегі екі апталық жазғы бағдарлама: дәрістер, жобалар, 150-ден астам елдің оқушылары. Қаржылай көмек бар.",
         "en": "Two-week summer programme at Yale: lectures, projects and students from 150+ countries. Financial aid available."
       },
-      "who": { "ru": "За 1–2 года до выпускного класса", "kz": "Түлек сыныпқа дейін 1–2 жыл қалғанда", "en": "1–2 years before your final school year" },
-      "where": { "ru": "США, Йель · лето 2027", "kz": "АҚШ, Йель · 2027 жылдың жазы", "en": "USA, Yale · summer 2027" },
-      "cost": { "ru": "Заявка 100 $, есть финпомощь", "kz": "Өтінім 100 $, қаржылай көмек бар", "en": "$100 application fee, aid available" },
+      "who": {
+        "ru": "За 1–2 года до выпускного класса",
+        "kz": "Түлек сыныпқа дейін 1–2 жыл қалғанда",
+        "en": "1–2 years before your final school year"
+      },
+      "where": {
+        "ru": "США, Йель · лето 2027",
+        "kz": "АҚШ, Йель · 2027 жылдың жазы",
+        "en": "USA, Yale · summer 2027"
+      },
+      "cost": {
+        "ru": "Заявка 100 $, есть финпомощь",
+        "kz": "Өтінім 100 $, қаржылай көмек бар",
+        "en": "$100 application fee, aid available"
+      },
       "free": false,
-      "dates": [{ "k": "sub", "d": "2027-01-06" }],
+      "dates": [
+        {
+          "k": "sub",
+          "d": "2027-01-06"
+        }
+      ],
       "note": {
         "ru": "Приём до 23:59 по Нью-Йорку — в Астане это уже 7 января, 09:59.",
         "kz": "Нью-Йорк уақытымен 23:59-ға дейін — Астанада бұл 7 қаңтар, 09:59.",
@@ -97,10 +190,23 @@
         "kz": "Әлеуметтік және волонтерлік жобалары бар жас көшбасшыларға арналған халықаралық марапат. Ересек адам ұсынады: мұғалім, тәлімгер немесе жетекші.",
         "en": "International award for young leaders running social and volunteer projects. An adult — a teacher, mentor or leader — nominates you."
       },
-      "who": { "ru": "16–24 года", "kz": "16–24 жас", "en": "Ages 16–24" },
-      "where": { "ru": "Онлайн, из любой страны", "kz": "Онлайн, кез келген елден", "en": "Online, any country" },
+      "who": {
+        "ru": "16–24 года",
+        "kz": "16–24 жас",
+        "en": "Ages 16–24"
+      },
+      "where": {
+        "ru": "Онлайн, из любой страны",
+        "kz": "Онлайн, кез келген елден",
+        "en": "Online, any country"
+      },
       "free": true,
-      "dates": [{ "k": "sub", "d": "2027-01-08" }],
+      "dates": [
+        {
+          "k": "sub",
+          "d": "2027-01-08"
+        }
+      ],
       "note": {
         "ru": "Приём до 17:00 по Лондону — это 22:00 по Астане. Сам себя номинировать нельзя.",
         "kz": "Лондон уақытымен 17:00-ге дейін — Астанада 22:00. Өзіңді өзің ұсынуға болмайды.",
@@ -112,15 +218,33 @@
     {
       "id": "izho-2027",
       "type": "olymp",
-      "name": { "ru": "Международная Жаутыковская олимпиада", "kz": "Халықаралық Жәутіков олимпиадасы", "en": "International Zhautykov Olympiad" },
+      "name": {
+        "ru": "Международная Жаутыковская олимпиада",
+        "kz": "Халықаралық Жәутіков олимпиадасы",
+        "en": "International Zhautykov Olympiad"
+      },
       "desc": {
         "ru": "Олимпиада по математике, физике и информатике, в 2027 году — двадцать третья. Участвуют команды школ.",
         "kz": "Математика, физика және информатика бойынша олимпиада, 2027 жылы — жиырма үшінші рет. Мектеп командалары қатысады.",
         "en": "Olympiad in maths, physics and computer science, the 23rd in 2027. Schools send teams."
       },
-      "who": { "ru": "Старшеклассники, через школу", "kz": "Жоғары сынып оқушылары, мектеп арқылы", "en": "High school students, via school" },
-      "where": { "ru": "Алматы", "kz": "Алматы", "en": "Almaty" },
-      "dates": [{ "k": "event", "d": "2027-01-10", "to": "2027-01-15" }],
+      "who": {
+        "ru": "Старшеклассники, через школу",
+        "kz": "Жоғары сынып оқушылары, мектеп арқылы",
+        "en": "High school students, via school"
+      },
+      "where": {
+        "ru": "Алматы",
+        "kz": "Алматы",
+        "en": "Almaty"
+      },
+      "dates": [
+        {
+          "k": "event",
+          "d": "2027-01-10",
+          "to": "2027-01-15"
+        }
+      ],
       "note": {
         "ru": "Спроси учителя математики, физики или информатики, едет ли команда твоей школы.",
         "kz": "Математика, физика не информатика мұғалімінен мектебіңнің командасы баратынын сұра.",
@@ -137,10 +261,23 @@
         "kz": "Делавэр университетінің стартап байқауы: бизнес немесе әлеуметтік идея, үздік командалар 12 000 $-ға дейін алады.",
         "en": "University of Delaware startup challenge: a business or social idea, top teams win up to $12,000."
       },
-      "who": { "ru": "14–18 лет, команда 2–4 + взрослый куратор", "kz": "14–18 жас, 2–4 адам + ересек жетекші", "en": "Ages 14–18, teams of 2–4 + an adult advisor" },
-      "where": { "ru": "Онлайн", "kz": "Онлайн", "en": "Online" },
+      "who": {
+        "ru": "14–18 лет, команда 2–4 + взрослый куратор",
+        "kz": "14–18 жас, 2–4 адам + ересек жетекші",
+        "en": "Ages 14–18, teams of 2–4 + an adult advisor"
+      },
+      "where": {
+        "ru": "Онлайн",
+        "kz": "Онлайн",
+        "en": "Online"
+      },
       "free": true,
-      "dates": [{ "k": "sub", "d": "2027-01-14" }],
+      "dates": [
+        {
+          "k": "sub",
+          "d": "2027-01-14"
+        }
+      ],
       "note": {
         "ru": "Приём до 17:00 по Нью-Йорку — в Астане это 15 января, 03:00.",
         "kz": "Нью-Йорк уақытымен 17:00-ге дейін — Астанада 15 қаңтар, 03:00.",
@@ -157,10 +294,23 @@
         "kz": "5 минуттық видео-питч: нарықта әлі жоқ бизнесті ойлап тап. Оқушыларға арналған ең ірі онлайн-байқаулардың бірі.",
         "en": "A 5-minute video pitch for a business nobody has built yet. One of the largest online pitch contests for school students."
       },
-      "who": { "ru": "Старшеклассники, одному или до 5 человек", "kz": "Жоғары сынып, жеке немесе 5 адамға дейін", "en": "High school students, solo or up to 5" },
-      "where": { "ru": "Онлайн", "kz": "Онлайн", "en": "Online" },
+      "who": {
+        "ru": "Старшеклассники, одному или до 5 человек",
+        "kz": "Жоғары сынып, жеке немесе 5 адамға дейін",
+        "en": "High school students, solo or up to 5"
+      },
+      "where": {
+        "ru": "Онлайн",
+        "kz": "Онлайн",
+        "en": "Online"
+      },
       "free": true,
-      "dates": [{ "k": "sub", "d": "2027-02-21" }],
+      "dates": [
+        {
+          "k": "sub",
+          "d": "2027-02-21"
+        }
+      ],
       "url": "https://blueoceancompetition.org/"
     },
     {
@@ -172,10 +322,27 @@
         "kz": "Apple байқауы: Swift тілінде кез келген Apple платформасына өз қосымшаңды жаса. Үздіктерді WWDC-ге Apple Park-қа шақырады.",
         "en": "Apple's contest: build your own Swift app for any Apple platform. Distinguished winners are invited to Apple Park for WWDC."
       },
-      "who": { "ru": "Школьники и студенты от 13 лет", "kz": "13 жастан бастап оқушылар мен студенттер", "en": "Students aged 13+" },
-      "where": { "ru": "Онлайн", "kz": "Онлайн", "en": "Online" },
+      "who": {
+        "ru": "Школьники и студенты от 13 лет",
+        "kz": "13 жастан бастап оқушылар мен студенттер",
+        "en": "Students aged 13+"
+      },
+      "where": {
+        "ru": "Онлайн",
+        "kz": "Онлайн",
+        "en": "Online"
+      },
       "free": true,
-      "dates": [{ "k": "open", "d": "2027-02-08" }, { "k": "sub", "d": "2027-02-28" }],
+      "dates": [
+        {
+          "k": "open",
+          "d": "2027-02-08"
+        },
+        {
+          "k": "sub",
+          "d": "2027-02-28"
+        }
+      ],
       "note": {
         "ru": "До старта Apple проводит бесплатные онлайн-занятия: 10 декабря, 14 января и 4 февраля.",
         "kz": "Байқау басталғанша Apple тегін онлайн-сабақтар өткізеді: 10 желтоқсан, 14 қаңтар және 4 ақпан.",
@@ -193,11 +360,173 @@
         "kz": "Қыздар командасымен қалаңның мәселесін шешетін ЖИ қосымшасын жасап, әлемдік байқауға жіберіңдер.",
         "en": "With a team of girls, build an AI-powered app that solves a local problem and enter it in a global competition."
       },
-      "who": { "ru": "Девушки 8–18 лет", "kz": "8–18 жастағы қыздар", "en": "Girls aged 8–18" },
-      "where": { "ru": "Онлайн", "kz": "Онлайн", "en": "Online" },
+      "who": {
+        "ru": "Девушки 8–18 лет",
+        "kz": "8–18 жастағы қыздар",
+        "en": "Girls aged 8–18"
+      },
+      "where": {
+        "ru": "Онлайн",
+        "kz": "Онлайн",
+        "en": "Online"
+      },
       "free": true,
-      "dates": [{ "k": "reg", "d": "2027-03-11" }, { "k": "sub", "d": "2027-05-05" }],
+      "dates": [
+        {
+          "k": "reg",
+          "d": "2027-03-11"
+        },
+        {
+          "k": "sub",
+          "d": "2027-05-05"
+        }
+      ],
       "url": "https://technovationchallenge.org/get-involved/students/"
+    },
+    {
+      "id": "battlecode-2027",
+      "type": "it",
+      "name": "MIT Battlecode 2027",
+      "desc": {
+        "ru": "Соревнование по программированию от MIT: пишешь код для армии виртуальных роботов, которая сражается с ботами других команд. Идёт онлайн весь январь, призовой фонд больше 40 000 $.",
+        "kz": "MIT-тің бағдарламалау жарысы: виртуал роботтар әскеріне код жазасың, ол басқа командалардың боттарымен шайқасады. Қаңтар бойы онлайн өтеді, жүлде қоры 40 000 $-дан асады.",
+        "en": "MIT's programming competition: write code for an army of virtual robots that battles other teams' bots. Runs online all January, with over $40,000 in prizes."
+      },
+      "who": {
+        "ru": "Все желающие · школьники играют в спринт-турнирах, основные — для студенческих команд",
+        "kz": "Барлығы қатыса алады · оқушылар спринт-турнирлерде ойнайды, негізгілері студенттер командасына",
+        "en": "Anyone · school students play in the Sprint tournaments; the main ones are for student teams"
+      },
+      "where": {
+        "ru": "Онлайн · финал в MIT",
+        "kz": "Онлайн · финал MIT-те",
+        "en": "Online · final at MIT"
+      },
+      "prize": {
+        "ru": "Призовой фонд больше 40 000 $",
+        "kz": "Жүлде қоры 40 000 $-дан асады",
+        "en": "Over $40,000 in prizes"
+      },
+      "dates": [
+        {
+          "k": "open",
+          "d": "2026-12-01"
+        },
+        {
+          "k": "event",
+          "d": "2027-01-04",
+          "to": "2027-01-31"
+        }
+      ],
+      "url": "https://battlecode.org/"
+    },
+    {
+      "id": "earth-prize-2027",
+      "type": "social",
+      "name": "The Earth Prize 2027",
+      "desc": {
+        "ru": "Крупнейший в мире экологический конкурс для школьников: придумай решение экологической проблемы и подай проект. Семь региональных победителей, в том числе от Азии, получают по 10 000 $ на запуск.",
+        "kz": "Оқушыларға арналған әлемдегі ең ірі экологиялық байқау: экологиялық мәселенің шешімін ойлап тауып, жобаңды жібер. Жеті аймақтық жеңімпаз, оның ішінде Азиядан, жобаны іске қосуға 10 000 $-дан алады.",
+        "en": "The world's largest environmental competition for students: come up with a solution to an environmental problem and submit your project. Seven regional winners, including one from Asia, get $10,000 each to make it happen."
+      },
+      "who": {
+        "ru": "13–19 лет · один или команда до 5 человек",
+        "kz": "13–19 жас · жеке немесе 5 адамға дейінгі команда",
+        "en": "Ages 13–19 · solo or a team of up to 5"
+      },
+      "where": {
+        "ru": "Онлайн",
+        "kz": "Онлайн",
+        "en": "Online"
+      },
+      "prize": {
+        "ru": "Призовой фонд больше 100 000 $",
+        "kz": "Жүлде қоры 100 000 $-дан асады",
+        "en": "Over $100,000 in prizes"
+      },
+      "dates": [
+        {
+          "k": "reg",
+          "d": "2027-01-10"
+        },
+        {
+          "k": "sub",
+          "d": "2027-01-31"
+        }
+      ],
+      "note": {
+        "ru": "Командам помогают наставники в сообществе The Earth Foundation в Discord.",
+        "kz": "Командаларға The Earth Foundation-ның Discord қауымдастығындағы тәлімгерлер көмектеседі.",
+        "en": "Mentors support teams in The Earth Foundation's Discord community."
+      },
+      "url": "https://www.theearthprize.org/competition"
+    },
+    {
+      "id": "bl4s-2027",
+      "type": "sci",
+      "name": "Beamline for Schools 2027 (CERN)",
+      "desc": {
+        "ru": "Физический конкурс CERN: команда школьников придумывает эксперимент на пучке ускорителя частиц. Лучшие команды едут ставить свой эксперимент в CERN, DESY или ELSA в конце сентября 2027 года.",
+        "kz": "CERN-нің физика байқауы: оқушылар командасы бөлшектер үдеткішінің шоғында жасалатын эксперимент ойлап табады. Үздік командалар 2027 жылғы қыркүйектің соңында өз экспериментін CERN, DESY немесе ELSA-да жасауға барады.",
+        "en": "CERN's physics competition: a team of school students designs an experiment on a particle accelerator beamline. The best teams travel to run their experiment at CERN, DESY or ELSA in late September 2027."
+      },
+      "who": {
+        "ru": "Команды старшеклассников со всего мира",
+        "kz": "Әлемнің кез келген жерінен жоғары сынып оқушыларының командалары",
+        "en": "Teams of high school students from anywhere in the world"
+      },
+      "where": {
+        "ru": "Онлайн · финал в CERN, DESY или ELSA",
+        "kz": "Онлайн · финал CERN, DESY немесе ELSA-да",
+        "en": "Online · final at CERN, DESY or ELSA"
+      },
+      "free": true,
+      "dates": [
+        {
+          "k": "sub",
+          "d": "2027-03-12"
+        }
+      ],
+      "note": {
+        "ru": "Заявки принимают с декабря 2026 года. Победителям оплачивают поездку и проживание; для команд идут онлайн-встречи.",
+        "kz": "Өтінімдер 2026 жылғы желтоқсаннан қабылданады. Жеңімпаздардың жол мен тұру шығынын төлейді; командаларға онлайн-кездесулер өтеді.",
+        "en": "Proposals open in December 2026. Winners' travel and accommodation are covered; online events run for teams."
+      },
+      "url": "https://beamlineforschools.cern/"
+    },
+    {
+      "id": "purple-comet-2027",
+      "type": "olymp",
+      "name": "Purple Comet! Math Meet",
+      "desc": {
+        "ru": "Бесплатная международная командная олимпиада по математике онлайн. В окно с 6 по 15 апреля команда сама выбирает время: средние классы решают 20 задач за 60 минут, старшие — 30 задач за 90 минут.",
+        "kz": "Математикадан тегін халықаралық командалық онлайн олимпиада. 6–15 сәуір аралығында команда уақытты өзі таңдайды: орта сыныптар 60 минутта 20 есеп, жоғары сыныптар 90 минутта 30 есеп шығарады.",
+        "en": "A free international online team maths competition. Within the 6–15 April window the team picks its own start time: middle school solves 20 problems in 60 minutes, high school 30 problems in 90 minutes."
+      },
+      "who": {
+        "ru": "Средние и старшие классы · команда 1–6 человек",
+        "kz": "Орта және жоғары сыныптар · 1–6 адамнан тұратын команда",
+        "en": "Middle and high school · teams of 1–6"
+      },
+      "where": {
+        "ru": "Онлайн · задачи переводят на несколько языков",
+        "kz": "Онлайн · есептер бірнеше тілге аударылады",
+        "en": "Online · problems are translated into several languages"
+      },
+      "free": true,
+      "dates": [
+        {
+          "k": "event",
+          "d": "2027-04-06",
+          "to": "2027-04-15"
+        }
+      ],
+      "note": {
+        "ru": "Команду регистрирует взрослый руководитель — учитель или родитель.",
+        "kz": "Команданы ересек жетекші — мұғалім немесе ата-ана тіркейді.",
+        "en": "An adult supervisor — a teacher or parent — registers the team."
+      },
+      "url": "https://purplecomet.org/information"
     }
   ]
 }

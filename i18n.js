@@ -127,21 +127,22 @@ Object.assign(STR.en, { more: 'Show more', updated_pre: 'updated', copy_link: 'C
 
 // Готовое сообщение организатору: подставляется в WhatsApp, копируется для Instagram и Telegram.
 Object.assign(STR.ru, {
-  greet: 'Здравствуйте! Пишу вам из каталога сообществ Qosyl (qosyl.club). Подскажите, пожалуйста, как к вам присоединиться?',
+  // Первое сообщение организатору всегда начинается с «Я от Qosyl»: по нему видно, сколько людей пришло из каталога.
+  greet: 'Здравствуйте! Я от Qosyl (qosyl.club). Хочу присоединиться к «{n}» — подскажите, пожалуйста, как это сделать?',
   greet_copied: 'Текст сообщения скопирован — вставьте его в чат',
   greet_h: 'Сообщение для первого контакта',
   greet_p: 'В WhatsApp подставится само. Для Instagram и Telegram — скопируйте и вставьте.',
   greet_copy: 'Скопировать'
 });
 Object.assign(STR.kz, {
-  greet: 'Сәлеметсіз бе! Сізге Qosyl қоғамдастықтар каталогынан жазып отырмын (qosyl.club). Сіздерге қалай қосылуға болатынын айтып жіберсеңіз.',
+  greet: 'Сәлеметсіз бе! Мен Qosyl-дан жазып отырмын (qosyl.club). «{n}» қауымдастығына қосылғым келеді — қалай қосылуға болатынын айтып жіберсеңіз.',
   greet_copied: 'Хабарлама мәтіні көшірілді — чатқа қойыңыз',
   greet_h: 'Алғашқы хабарламаға дайын мәтін',
   greet_p: 'WhatsApp-та өзі қойылады. Instagram мен Telegram үшін көшіріп алыңыз.',
   greet_copy: 'Көшіру'
 });
 Object.assign(STR.en, {
-  greet: 'Hello! I am writing from the Qosyl community directory (qosyl.club). Could you tell me how to join you?',
+  greet: 'Hello! I’m from Qosyl (qosyl.club). I’d like to join “{n}” — could you tell me how?',
   greet_copied: 'Message copied — paste it into the chat',
   greet_h: 'Message for your first contact',
   greet_p: 'WhatsApp fills it in for you. For Instagram and Telegram, copy and paste it.',

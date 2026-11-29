@@ -1234,5 +1234,60 @@
    "https://www.instagram.com/reel/DgAcfaBRwue/",
    "https://www.instagram.com/p/Df7Lgl2DAfG/"
   ]
+ },
+ {
+  "id": "idedu2911",
+  "cat": "vol",
+  "also": [
+   "lang"
+  ],
+  "slug": "idedu-project",
+  "verified": true,
+  "beginner": true,
+  "featured": false,
+  "free": true,
+  "checked": "2026-11-29",
+  "name": {
+   "ru": "IDEdu Project",
+   "kz": "IDEdu Project",
+   "en": "IDEdu Project"
+  },
+  "tag": {
+   "ru": "Бесплатный онлайн-проект по английскому: школьники 9–11 классов преподают, менторят и ведут медиа",
+   "kz": "Ағылшын тілін тегін оқытатын онлайн-жоба: 9–11 сынып оқушылары сабақ береді, тәлімгер және медиа-ерікті болады",
+   "en": "Free online English project: students in grades 9–11 teach, mentor and run the media"
+  },
+  "about": {
+   "ru": "IDEdu Project — образовательный онлайн-проект, где бесплатно учат английскому языку. Цель — давать качественные знания и практику, помогать преодолеть языковой барьер и сделать обучение доступным для всех.\n\nПроект набирает в команду школьников 9–11 классов:\n— преподавателей английского;\n— менторов;\n— медиа-волонтёров.\nДля менторов и медиа знать английский не обязательно.\n\nНужно всего 2 часа в неделю в течение 1,5–2 месяцев. Взамен — официальный сертификат и благодарственное письмо в портфолио, опыт лидерства, новые знакомства и поддержка команды.\n\nЗанятия идут на русском и английском, общение в команде — на русском.\n\nЧтобы вступить, напишите в Telegram @IDEduProject или в Instagram @idedu_2026.",
+   "kz": "IDEdu Project — ағылшын тілін тегін үйрететін онлайн білім беру жобасы. Мақсаты — сапалы білім мен тәжірибе беру, тілдік кедергіні жеңуге көмектесу және оқуды бәріне қолжетімді ету.\n\nЖоба командаға 9–11 сынып оқушыларын қабылдайды:\n— ағылшын тілі оқытушыларын;\n— тәлімгерлерді;\n— медиа-еріктілерді.\nТәлімгерлер мен медиа-еріктілерге ағылшын тілін білу міндетті емес.\n\nАптасына небәрі 2 сағат, 1,5–2 ай бойы. Оның орнына — портфолиоға ресми сертификат пен алғыс хат, көшбасшылық тәжірибесі, жаңа таныстар және команданың қолдауы.\n\nСабақтар орыс және ағылшын тілдерінде өтеді, командадағы қарым-қатынас — орыс тілінде.\n\nҚосылу үшін Telegram-да @IDEduProject немесе Instagram-да @idedu_2026 жазыңыз.",
+   "en": "IDEdu Project is an online education project that teaches English for free. The goal is to give quality knowledge and real practice, help people get past the language barrier and make learning accessible to everyone.\n\nThe project is recruiting students in grades 9–11 for its team:\n— English teachers;\n— mentors;\n— media volunteers.\nMentors and media volunteers don't need to know English.\n\nIt takes just 2 hours a week for 1.5–2 months. In return you get an official certificate and a letter of thanks for your portfolio, leadership experience, new friends and a supportive team.\n\nLessons are in Russian and English; the team communicates in Russian.\n\nTo join, message @IDEduProject on Telegram or @idedu_2026 on Instagram."
+  },
+  "age": "14–17",
+  "cost": {
+   "ru": "Бесплатно",
+   "kz": "Тегін",
+   "en": "Free"
+  },
+  "sched": {
+   "ru": "Онлайн, 2 часа в неделю, 1,5–2 месяца",
+   "kz": "Онлайн, аптасына 2 сағат, 1,5–2 ай",
+   "en": "Online, 2 hours a week for 1.5–2 months"
+  },
+  "addr": {
+   "ru": "Онлайн",
+   "kz": "Онлайн",
+   "en": "Online"
+  },
+  "langs": {
+   "ru": "Русский, английский",
+   "kz": "Орыс, ағылшын тілдері",
+   "en": "Russian, English"
+  },
+  "tel": "",
+  "ig": "idedu_2026",
+  "tg": "IDEduProject",
+  "photo": "photos/idedu-project.jpg",
+  "fit": "cover",
+  "kw": "IDEdu Project IDEdu айдиэду английский english ағылшын бесплатно волонтёрство волонтерство преподавание менторство медиа сертификат портфолио онлайн 9 10 11 класс idedu_2026 IELTS"
  }
 ]
