@@ -402,9 +402,15 @@
         return da - db;
       });
     }
-    // Paid "featured" entries sit at the top; everything else keeps its order.
+    // Сверху — «Лучшее» (платное размещение), за ним закреплённые вручную (поле pin: 1, 2, …),
+    // дальше обычный порядок. Закреп работает в порядке по умолчанию; «А–Я» и «рядом» его не трогают.
     var top = list.filter(function (c) { return c.featured; });
-    return top.concat(list.filter(function (c) { return !c.featured; }));
+    var rest = list.filter(function (c) { return !c.featured; });
+    if (state.sort !== 'az' && !state.near) {
+      var pinned = rest.filter(function (c) { return c.pin > 0; }).sort(function (a, b) { return a.pin - b.pin; });
+      rest = pinned.concat(rest.filter(function (c) { return !(c.pin > 0); }));
+    }
+    return top.concat(rest);
   }
   function lastUpdated() {
     return CLUBS.map(function (c) { return c.checked; }).sort().pop();
