@@ -5,7 +5,7 @@
   "slug": "tumar-global",
   "verified": true,
   "beginner": true,
-  "featured": false,
+  "featured": true,
   "checked": "2026-09-28",
   "name": {
    "ru": "Tumar.global",
@@ -1127,7 +1127,7 @@
   "slug": "jas-volunteers",
   "verified": true,
   "beginner": true,
-  "featured": true,
+  "featured": false,
   "free": true,
   "checked": "2026-11-25",
   "name": {
