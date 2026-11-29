@@ -2375,6 +2375,7 @@
       '<h1 class="cd-h">' + esc(tr(p.title, L)) + '</h1>' +
       '<p class="cd-lead">' + esc(tr(p.lead, L)) + '</p>' +
       '<div class="cd-btns"><a class="cd-b1" href="' + esc(wa) + '" target="_blank" rel="noopener" data-track="camp-wa">' + icon('wa', 20) + esc(T.cx_wa) + '</a>' +
+      '<button type="button" class="cd-b2" data-action="camp-lead-go" data-track="camp-lead-open">' + icon('talk', 19) + esc(T.cx_lead_b) + '</button>' +
       (prov.ig ? '<a class="cd-b2" href="' + esc(igLink(prov.ig)) + '" target="_blank" rel="noopener" data-track="camp-ig">' + icon('ig', 19) + '@' + esc(prov.ig) + '</a>' : '') +
       '</div></div></div></section>' +
       '<div class="cd-stats"><ul class="wrap" data-kids>' + (p.stats || []).map(function (s) {
@@ -2399,12 +2400,102 @@
       '<div class="cd-inc" data-kids><div><h3>' + esc(T.cx_inc) + '</h3>' + list(tr(p.inc, L), 'yes') + '</div>' +
       '<div><h3>' + esc(T.cx_exc) + '</h3>' + list(tr(p.exc, L), 'no') +
       (p.know ? '<div class="cd-know"><b>' + esc(T.cx_know) + '</b><p>' + esc(tr(p.know, L)) + '</p></div>' : '') + '</div></div></section>' +
+      campLeadHTML(p, prov, T) +
       '<section class="cd-cta" data-reveal><div><h2>' + esc(T.cx_cta_h) + '</h2><p>' + esc(T.cx_cta_p.replace('{w}', p.wa_word || '').replace('{p}', prov.name)) + '</p></div>' +
       '<div class="cd-btns"><a class="cd-b1" href="' + esc(wa) + '" target="_blank" rel="noopener" data-track="camp-wa">' + icon('wa', 20) + esc(T.cx_wa) + '</a>' +
       (prov.ig ? '<a class="cd-b2" href="' + esc(igLink(prov.ig)) + '" target="_blank" rel="noopener" data-track="camp-ig">' + icon('ig', 19) + '@' + esc(prov.ig) + '</a>' : '') + '</div></section>' +
       '<p class="cx-note">' + esc(T.cx_note.replace('{p}', prov.name).replace('{d}', longDate(CAMPS.updated, L, true))) + '</p>' +
       '</div></div>';
   }
+  // Заявка «перезвоните мне» на странице программы — для родителей, которые не хотят писать сами.
+  // Если в config.js заполнена форма для заявок (campLead), заявка уходит в Google Форму,
+  // а оттуда — в таблицу и на почту. Пока её нет — та же заявка открывается в WhatsApp организатора.
+  function campLeadHTML(p, prov, T) {
+    var opt = function (v, t) { return '<option value="' + esc(v) + '">' + esc(t) + '</option>'; };
+    return '<section class="cd-req" id="cd-req" data-reveal>' +
+      '<div class="cl-txt"><h2>' + esc(T.cx_lead_h) + '</h2><p>' + esc(T.cx_lead_p.replace('{p}', prov.name)) + '</p></div>' +
+      '<form class="cl-form" data-camp-lead="' + esc(p.slug) + '" novalidate>' +
+      '<div class="cl-row">' +
+      '<label class="cl-f"><span>' + esc(T.cx_lead_name) + '</span><input name="name" type="text" autocomplete="name" maxlength="80"></label>' +
+      '<label class="cl-f"><span>' + esc(T.cx_lead_tel) + '</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="+7 7__ ___ __ __"></label></div>' +
+      '<div class="cl-row">' +
+      '<label class="cl-f"><span>' + esc(T.cx_lead_age) + '</span><select name="age">' +
+        ['', '12', '13', '14', '15', '16', '17', '18'].map(function (a) { return opt(a, a || '—'); }).join('') + '</select></label>' +
+      '<label class="cl-f"><span>' + esc(T.cx_lead_time) + '</span><select name="time">' +
+        T.cx_lead_times.map(function (t) { return opt(t, t); }).join('') + '</select></label></div>' +
+      '<label class="cl-f"><span>' + esc(T.cx_lead_q) + '</span><textarea name="q" rows="3" maxlength="600"></textarea></label>' +
+      '<label class="hp" aria-hidden="true">Website<input name="hp" type="text" tabindex="-1" autocomplete="off"></label>' +
+      '<label class="cl-ok"><input name="ok" type="checkbox"><span>' + esc(T.cx_lead_ok.replace('{p}', prov.name)) + '</span></label>' +
+      '<p class="cl-err" role="alert" hidden></p>' +
+      '<button class="cd-b1 cl-send" type="submit">' + esc(T.cx_lead_send) + '</button>' +
+      '</form></section>';
+  }
+
+  // Откуда пришёл человек: метка ?ref=… в ссылке (tiktok, chat, school1) или сайт-источник.
+  function leadSource() {
+    var out = [];
+    try { var ref = new URLSearchParams(window.location.search).get('ref'); if (ref) out.push(ref); } catch (e) {}
+    try { if (document.referrer) { var h = new URL(document.referrer).host; if (h && h !== window.location.host) out.push(h); } } catch (e) {}
+    return out.join(' · ');
+  }
+
+  function campLeadSubmit(f) {
+    var L = state.lang, T = STR[L], p = campBy(f.getAttribute('data-camp-lead'));
+    if (!p || f.getAttribute('data-busy')) return;
+    var prov = campProv(p), box = f.querySelector('.cl-err'), btn = f.querySelector('.cl-send');
+    var v = function (n) { var el = f.elements[n]; return el ? String(el.value || '').trim() : ''; };
+    var d = { name: v('name'), tel: v('tel'), age: v('age'), time: v('time'), q: v('q') };
+    var err = !d.name ? [T.cx_lead_e_name, 'name']
+      : d.tel.replace(/\D/g, '').length < 10 ? [T.cx_lead_e_tel, 'tel']
+      : !f.elements.ok.checked ? [T.cx_lead_e_ok, 'ok'] : null;
+    if (err) { box.textContent = err[0]; box.hidden = false; f.elements[err[1]].focus(); return; }
+    box.hidden = true;
+    var done = function () { campLeadDone(f, T.cx_lead_done_h, T.cx_lead_done_p.replace('{p}', prov.name).replace('{t}', d.tel)); };
+    // Скрытое поле заполняют только роботы: делаем вид, что всё отправилось.
+    if (v('hp')) { done(); return; }
+    var C = CFG.campLead;
+    if (C && C.action && C.entries && window.fetch) {
+      var E = C.entries, q = new URLSearchParams();
+      q.append(E.program, tr(p.title, 'ru'));
+      q.append(E.name, d.name);
+      q.append(E.tel, d.tel);
+      q.append(E.age, d.age);
+      q.append(E.time, d.time);
+      q.append(E.q, d.q);
+      q.append(E.lang, L);
+      q.append(E.src, leadSource());
+      q.append(E.consent, 'Да');
+      f.setAttribute('data-busy', '1');
+      btn.disabled = true; btn.textContent = T.cx_lead_sending;
+      // Ответ Google прочитать нельзя (no-cors) — успех, если запрос ушёл без сетевой ошибки.
+      fetch(C.action, { method: 'POST', mode: 'no-cors', body: q }).then(function () {
+        statsSend({ path: 'contact/camp-lead/camps-' + p.slug, title: 'Лагеря ' + p.slug + ' — заявка', event: true });
+        done();
+      }, function () {
+        f.removeAttribute('data-busy');
+        btn.disabled = false; btn.textContent = T.cx_lead_send;
+        box.textContent = T.cx_lead_e_fail; box.hidden = false;
+      });
+      return;
+    }
+    // Формы для заявок пока нет — та же заявка уходит в WhatsApp организатора.
+    var M = T.cx_lead_m, msg = [T.cx_lead_msg.replace('{t}', tr(p.title, L)), M[0] + ': ' + d.name, M[1] + ': ' + d.tel]
+      .concat(d.age ? [M[2] + ': ' + d.age] : []).concat(d.time ? [M[3] + ': ' + d.time] : []).concat(d.q ? ['', d.q] : []).join('\n');
+    statsSend({ path: 'contact/camp-lead-wa/camps-' + p.slug, title: 'Лагеря ' + p.slug + ' — заявка в WhatsApp', event: true });
+    window.open('https://wa.me/' + String(p.wa || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+    campLeadDone(f, T.cx_lead_wa_h, T.cx_lead_wa_p.replace('{p}', prov.name));
+  }
+
+  function campLeadDone(f, h, txt) {
+    var div = document.createElement('div');
+    div.className = 'cl-done';
+    div.setAttribute('role', 'status');
+    div.setAttribute('tabindex', '-1');
+    div.innerHTML = '<span class="cl-ic">' + icon('check', 24) + '</span><b>' + esc(h) + '</b><p>' + esc(txt) + '</p>';
+    f.parentNode.replaceChild(div, f);
+    div.focus({ preventScroll: true });
+  }
+
   // Фото в карточках листаются сами, как сторис, пока карточка на экране и на
   // неё не навели: первое (обложка) держится 10 с — в 2,5 раза дольше, остальные
   // по 4 с. Полоска сверху на это время замирает. Остальные фото грузятся,
@@ -2838,6 +2929,14 @@
       case 'download-catalogue':
         downloadCatalogue();
         break;
+      case 'camp-lead-go': {
+        var lf = document.getElementById('cd-req');
+        if (!lf) break;
+        lf.scrollIntoView({ behavior: FX && FX.reduced ? 'auto' : 'smooth', block: 'start' });
+        var fi = lf.querySelector('input[name="name"]');
+        if (fi) setTimeout(function () { fi.focus({ preventScroll: true }); }, FX && FX.reduced ? 0 : 600);
+        break;
+      }
       case 'copy-json':
         copyText(jsonOut()).then(function () { state.copied = true; el.textContent = 'Скопировано'; }, function () {});
         break;
@@ -2891,6 +2990,11 @@
     }
   });
 
+  document.addEventListener('submit', function (e) {
+    if (!e.target.hasAttribute || !e.target.hasAttribute('data-camp-lead')) return;
+    e.preventDefault();
+    campLeadSubmit(e.target);
+  });
   // Поиск в бренд-блоке: Enter прокручивает к найденному и прячет клавиатуру телефона.
   document.addEventListener('submit', function (e) {
     if (!e.target.hasAttribute || !e.target.hasAttribute('data-search')) return;

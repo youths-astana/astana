@@ -14,6 +14,15 @@ window.QOSYL_CONFIG = {
   // false = the link is hidden; the panel still opens at <site>#/add
   creatorLink: false,
 
+  // Заявки «перезвоните мне» со страниц лагерей (#/camps/<программа>).
+  // Пока action пустой, заявка открывается в WhatsApp организатора.
+  // Форму создаёт скрипт launch-kit/google-form-zayavki-lagerya.gs — он же печатает,
+  // что сюда вставить. Вопросы в той форме потом не менять, иначе заявки молча потеряются.
+  campLead: {
+    action: '',
+    entries: { program: '', name: '', tel: '', age: '', time: '', q: '', lang: '', src: '', consent: '' }
+  },
+
   // Форма на сайте (#/join) отправляет заявки в ту же Google Форму, что и раньше:
   // ответы приходят туда же, где ты их уже смотришь.
   // ВАЖНО: номера полей и тексты вариантов ниже взяты из формы 4 ноября 2026.

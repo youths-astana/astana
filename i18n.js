@@ -719,7 +719,22 @@ Object.assign(STR.ru, {
   cx_greet: 'Здравствуйте! Я от Qosyl (qosyl.club). Интересует программа «{t}» — {w}.',
   cx_greet_all: 'Здравствуйте! Я от Qosyl (qosyl.club). Интересуют ваши летние программы для подростков.',
   cx_copied: 'Текст «Я от Qosyl» скопирован — вставьте его в Директ',
-  cx_tile_k: 'Лето {y}', cx_tile_b: 'Лагеря за границей', cx_tile_s: 'Программы для подростков', cx_newtag: 'Новое!'
+  cx_tile_k: 'Лето {y}', cx_tile_b: 'Лагеря за границей', cx_tile_s: 'Программы для подростков', cx_newtag: 'Новое!',
+  // Заявка «перезвоните мне» на странице программы
+  cx_lead_b: 'Оставить заявку', cx_lead_h: 'Оставьте заявку',
+  cx_lead_p: 'Оставьте номер — организаторы из {p} перезвонят, расскажут о программе и ответят на вопросы. Это бесплатно и ни к чему не обязывает.',
+  cx_lead_name: 'Как к вам обращаться', cx_lead_tel: 'Телефон или WhatsApp', cx_lead_age: 'Возраст подростка',
+  cx_lead_time: 'Когда удобно позвонить', cx_lead_times: ['Любое время', 'Утром', 'Днём', 'Вечером', 'Лучше написать в WhatsApp'],
+  cx_lead_q: 'Вопрос — необязательно',
+  cx_lead_ok: 'Я родитель или мне есть 18. Согласен(на), что Qosyl передаст имя и телефон {p}, чтобы со мной связались по этой программе.',
+  cx_lead_send: 'Отправить заявку', cx_lead_sending: 'Отправляем…',
+  cx_lead_e_name: 'Напишите, как к вам обращаться', cx_lead_e_tel: 'Проверьте номер — нужно хотя бы 10 цифр',
+  cx_lead_e_ok: 'Отметьте согласие — без него мы не можем передать номер организатору',
+  cx_lead_e_fail: 'Не получилось отправить. Проверьте интернет или напишите в WhatsApp.',
+  cx_lead_done_h: 'Заявка отправлена', cx_lead_done_p: '{p} свяжется с вами по номеру {t}.',
+  cx_lead_wa_h: 'Осталось нажать «Отправить»', cx_lead_wa_p: 'Мы открыли WhatsApp {p} с вашей заявкой — отправьте сообщение, и вам ответят.',
+  cx_lead_msg: 'Здравствуйте! Я от Qosyl (qosyl.club). Оставляю заявку на программу «{t}», перезвоните, пожалуйста.',
+  cx_lead_m: ['Имя', 'Телефон', 'Возраст подростка', 'Удобно позвонить']
 });
 Object.assign(STR.kz, {
   nav_camps: 'Лагерьлер', title_camps: 'Қазақстандық жасөспірімдерге арналған шетелдегі жазғы лагерьлер — Qosyl',
@@ -736,7 +751,21 @@ Object.assign(STR.kz, {
   cx_greet: 'Сәлеметсіз бе! Qosyl (qosyl.club) сайтынан жазып отырмын. «{t}» бағдарламасы қызықтырады — {w}.',
   cx_greet_all: 'Сәлеметсіз бе! Qosyl (qosyl.club) сайтынан жазып отырмын. Жасөспірімдерге арналған жазғы бағдарламаларыңыз қызықтырады.',
   cx_copied: 'Qosyl-дан хабарлама мәтіні көшірілді — Директке қойыңыз',
-  cx_tile_k: '{y} жаз', cx_tile_b: 'Шетелдегі лагерьлер', cx_tile_s: 'Жасөспірімдерге арналған бағдарламалар', cx_newtag: 'Жаңа!'
+  cx_tile_k: '{y} жаз', cx_tile_b: 'Шетелдегі лагерьлер', cx_tile_s: 'Жасөспірімдерге арналған бағдарламалар', cx_newtag: 'Жаңа!',
+  cx_lead_b: 'Өтінім қалдыру', cx_lead_h: 'Өтінім қалдырыңыз',
+  cx_lead_p: 'Нөміріңізді қалдырыңыз — {p} ұйымдастырушылары қоңырау шалып, бағдарлама туралы айтып, сұрақтарыңызға жауап береді. Бұл тегін және ешнәрсеге міндеттемейді.',
+  cx_lead_name: 'Сізге қалай жүгінейік', cx_lead_tel: 'Телефон немесе WhatsApp', cx_lead_age: 'Жасөспірімнің жасы',
+  cx_lead_time: 'Қашан қоңырау шалған ыңғайлы', cx_lead_times: ['Кез келген уақыт', 'Таңертең', 'Түсте', 'Кешке', 'WhatsApp-қа жазған дұрыс'],
+  cx_lead_q: 'Сұрақ — міндетті емес',
+  cx_lead_ok: 'Мен ата-анамын немесе 18-ге толдым. Осы бағдарлама бойынша хабарласу үшін Qosyl атым мен телефонымды {p}-ға беруіне келісемін.',
+  cx_lead_send: 'Өтінімді жіберу', cx_lead_sending: 'Жіберілуде…',
+  cx_lead_e_name: 'Атыңызды жазыңыз', cx_lead_e_tel: 'Нөмірді тексеріңіз — кемінде 10 сан керек',
+  cx_lead_e_ok: 'Келісімді белгілеңіз — онсыз нөмірді ұйымдастырушыға бере алмаймыз',
+  cx_lead_e_fail: 'Жіберу мүмкін болмады. Интернетті тексеріңіз немесе WhatsApp-қа жазыңыз.',
+  cx_lead_done_h: 'Өтінім жіберілді', cx_lead_done_p: '{p} сізбен {t} нөмірі арқылы хабарласады.',
+  cx_lead_wa_h: '«Жіберу» батырмасын басыңыз', cx_lead_wa_p: 'Өтініміңізбен {p} WhatsApp-ы ашылды — хабарламаны жіберіңіз, сізге жауап береді.',
+  cx_lead_msg: 'Сәлеметсіз бе! Мен Qosyl (qosyl.club) сайтынанмын. «{t}» бағдарламасына өтінім қалдырамын, қоңырау шалыңызшы.',
+  cx_lead_m: ['Аты', 'Телефон', 'Жасөспірімнің жасы', 'Қоңырау шалуға ыңғайлы']
 });
 Object.assign(STR.en, {
   nav_camps: 'Camps', title_camps: 'Summer camps abroad for teens from Kazakhstan — Qosyl',
@@ -753,7 +782,21 @@ Object.assign(STR.en, {
   cx_greet: 'Hello! I’m from Qosyl (qosyl.club). I’m interested in “{t}” — {w}.',
   cx_greet_all: 'Hello! I’m from Qosyl (qosyl.club). I’m interested in your summer programmes for teens.',
   cx_copied: 'The “I’m from Qosyl” message is copied — paste it into Direct',
-  cx_tile_k: 'Summer {y}', cx_tile_b: 'Camps abroad', cx_tile_s: 'Programmes for teens', cx_newtag: 'New!'
+  cx_tile_k: 'Summer {y}', cx_tile_b: 'Camps abroad', cx_tile_s: 'Programmes for teens', cx_newtag: 'New!',
+  cx_lead_b: 'Leave a request', cx_lead_h: 'Leave a request',
+  cx_lead_p: 'Leave your number and the {p} team will call you back, tell you about the programme and answer your questions. It’s free and there’s no obligation.',
+  cx_lead_name: 'Your name', cx_lead_tel: 'Phone or WhatsApp', cx_lead_age: 'Teen’s age',
+  cx_lead_time: 'Best time to call', cx_lead_times: ['Any time', 'Morning', 'Afternoon', 'Evening', 'Message me on WhatsApp instead'],
+  cx_lead_q: 'Question (optional)',
+  cx_lead_ok: 'I’m a parent or 18+. I agree that Qosyl will pass my name and phone number to {p} so they can contact me about this programme.',
+  cx_lead_send: 'Send request', cx_lead_sending: 'Sending…',
+  cx_lead_e_name: 'Please enter your name', cx_lead_e_tel: 'Check the number — it needs at least 10 digits',
+  cx_lead_e_ok: 'Please tick the consent box — without it we can’t pass your number on',
+  cx_lead_e_fail: 'Couldn’t send. Check your connection or message on WhatsApp.',
+  cx_lead_done_h: 'Request sent', cx_lead_done_p: '{p} will contact you at {t}.',
+  cx_lead_wa_h: 'Just press “Send”', cx_lead_wa_p: 'We opened {p}’s WhatsApp with your request — send the message and they’ll reply.',
+  cx_lead_msg: 'Hello! I’m from Qosyl (qosyl.club). I’d like to request a call about “{t}”.',
+  cx_lead_m: ['Name', 'Phone', 'Teen’s age', 'Best time to call']
 });
 
   return STR;
