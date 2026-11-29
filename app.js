@@ -2299,7 +2299,8 @@
   }
   function campCardHTML(p, L, T) {
     var prov = campProv(p);
-    var shots = [{ src: p.cover, pos: p.cover_pos }].concat((p.photos || []).filter(function (x) { return x.src !== p.cover; }).slice(0, 3));
+    // card_n — сколько фото листается на карточке (вместе с обложкой), по умолчанию 4.
+    var shots = [{ src: p.cover, pos: p.cover_pos }].concat((p.photos || []).filter(function (x) { return x.src !== p.cover; }).slice(0, Math.max(0, (p.card_n || 4) - 1)));
     var tag = tr(p.tag, L) + (p.age ? ' · ' + T.cx_age.replace('{a}', p.age) : '');
     return '<a class="cc" href="#/camps/' + esc(p.slug) + '" data-action="camp-open" data-id="' + esc(p.slug) + '" data-n="' + shots.length + '" aria-label="' + esc(T.cx_open + ': ' + tr(p.title, L)) + '">' +
       '<span class="cc-ph">' + shots.map(function (s, i) {
