@@ -1204,16 +1204,26 @@ html[data-screen^="camp"] .pn-dot { opacity: 0 !important }
 .cx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px }
 .cx-note { margin: 24px 0 0; max-width: 46em; font-size: 13.5px; line-height: 1.55; color: rgb(255 255 255 / .52) }
 @media (max-width: 999px) { .cx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+/* На широком экране карточки крупнее: сетка выходит за колонку текста (до 1400 px), карточки выше */
+@media (min-width: 1000px) {
+  .cx-grid { width: min(calc(100vw - 56px), 1400px); margin-left: calc(50% - min(50vw - 28px, 700px)); gap: 24px }
+  .cx-grid > .cc { aspect-ratio: 3 / 4 }
+  /* Заголовок раздела — по центру над широкой лентой карточек */
+  .cx-head { justify-items: center; text-align: center; margin-top: 40px }
+  .cx-h2 { font-size: clamp(52px, 5.4vw, 76px) }
+  .cx-from { justify-content: center; margin-bottom: 34px }
+  .cx-prov > .cx-note, .cx-prov > .cd-credit { margin-left: auto; margin-right: auto; text-align: center }
+}
 @media (max-width: 640px) {
   .cx-top { padding-top: 40px }
   .cx-from small { flex-basis: 100%; padding-left: 0; border: 0 }
   .cx-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 18px; margin: 0 -18px; padding: 4px 18px 10px; scrollbar-width: none }
   .cx-grid::-webkit-scrollbar { display: none }
-  .cx-grid > .cc { flex: 0 0 84%; scroll-snap-align: start }
+  .cx-grid > .cc { flex: 0 0 87%; aspect-ratio: 2 / 3; scroll-snap-align: start }
 }
 
 /* Карточка программы: фото листаются, как сторис, текст лежит прямо на фото */
-.cc { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; isolation: isolate; border-radius: 26px; color: #fff; background: #141C44;
+.cc { position: relative; display: block; aspect-ratio: 4 / 5; container-type: inline-size; overflow: hidden; isolation: isolate; border-radius: 26px; color: #fff; background: #141C44;
   box-shadow: 0 30px 60px -22px rgb(0 0 0 / .65); transition: transform .3s var(--ease), box-shadow .3s }
 .cc:hover { color: #fff; transform: translateY(-4px); box-shadow: 0 36px 70px -22px rgb(0 0 0 / .75) }
 .cc-ph { position: absolute; inset: 0 }
@@ -1221,7 +1231,7 @@ html[data-screen^="camp"] .pn-dot { opacity: 0 !important }
 .cc-ph img.on { opacity: 1; transform: scale(1) }
 .cc::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(180deg, rgb(5 8 22 / .5) 0%, rgb(5 8 22 / 0) 22%, rgb(5 8 22 / 0) 40%, rgb(5 8 22 / .84) 67%, rgb(5 8 22 / .97) 100%) }
-.cc-bars { position: absolute; z-index: 2; left: 16px; right: 16px; top: 14px; display: flex; gap: 5px }
+.cc-bars { position: absolute; z-index: 2; left: 16px; right: 16px; top: 14px; left: clamp(16px, 4.5cqw, 22px); right: clamp(16px, 4.5cqw, 22px); top: clamp(14px, 3.6cqw, 18px); display: flex; gap: 5px }
 .cc-bars i { position: relative; flex: 1; height: 3px; overflow: hidden; border-radius: 3px; background: rgb(255 255 255 / .32) }
 .cc-bars i::after { content: ""; position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: left }
 .cc-bars i.done::after { transform: scaleX(1) }
@@ -1230,19 +1240,19 @@ html[data-screen^="camp"] .pn-dot { opacity: 0 !important }
 .cc.paused .cc-bars i.run::after { animation-play-state: paused }
 .cc.still .cc-bars i:first-child::after { animation: none; transform: scaleX(1) }
 @keyframes ccRun { to { transform: scaleX(1) } }
-.cc-top { position: absolute; z-index: 2; left: 16px; right: 16px; top: 28px; display: flex; justify-content: space-between; align-items: center; gap: 8px }
-.cc-ig { display: inline-flex; align-items: center; gap: 5px; min-width: 0; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+.cc-top { position: absolute; z-index: 2; left: 16px; right: 16px; top: 28px; left: clamp(16px, 4.5cqw, 22px); right: clamp(16px, 4.5cqw, 22px); top: clamp(28px, 7.6cqw, 36px); display: flex; justify-content: space-between; align-items: center; gap: 8px }
+.cc-ig { display: inline-flex; align-items: center; gap: 5px; min-width: 0; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-size: clamp(12px, 3.1cqw, 14px); font-weight: 600;
   background: rgb(10 14 32 / .36); border: 1px solid rgb(255 255 255 / .22); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px) }
-.cc-ad { flex: none; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgb(255 255 255 / .8) }
-.cc-txt { position: absolute; z-index: 2; left: 22px; right: 22px; bottom: 22px; display: flex; flex-direction: column; align-items: flex-start }
-.cc-new { display: inline-block; margin-bottom: 10px; padding: 6px 8px; border-radius: 6px; background: var(--sun); color: #14183A; font-size: 10.5px; font-weight: 800; line-height: 1; letter-spacing: .14em; text-transform: uppercase }
-.cc-eb { margin-bottom: 9px; font-size: 11.5px; font-weight: 600; line-height: 1.3; letter-spacing: .2em; text-transform: uppercase; color: rgb(255 255 255 / .86) }
-.cc-t { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 3.6vw, 44px); line-height: .95 }
-.cc-meta { margin-top: 10px; font-size: 14.5px; font-weight: 500; color: rgb(255 255 255 / .86) }
+.cc-ad { flex: none; font-size: 10.5px; font-size: clamp(10.5px, 2.6cqw, 12px); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgb(255 255 255 / .8) }
+.cc-txt { position: absolute; z-index: 2; left: 22px; right: 22px; bottom: 22px; left: clamp(20px, 6.4cqw, 32px); right: clamp(20px, 6.4cqw, 32px); bottom: clamp(20px, 6.4cqw, 32px); display: flex; flex-direction: column; align-items: flex-start }
+.cc-new { display: inline-block; margin-bottom: 10px; padding: 6px 8px; border-radius: 6px; background: var(--sun); color: #14183A; font-size: 10.5px; font-weight: 800; line-height: 1; letter-spacing: .14em; text-transform: uppercase; font-size: clamp(10.5px, 2.6cqw, 12px) }
+.cc-eb { margin-bottom: 9px; font-size: 11.5px; font-size: clamp(11px, 2.9cqw, 13.5px); font-weight: 600; line-height: 1.3; letter-spacing: .2em; text-transform: uppercase; color: rgb(255 255 255 / .86) }
+.cc-t { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 3.6vw, 44px); font-size: clamp(34px, 12cqw, 62px); line-height: .95 }
+.cc-meta { margin-top: 10px; font-size: 14.5px; font-size: clamp(14px, 3.7cqw, 17.5px); font-weight: 500; color: rgb(255 255 255 / .86) }
 .cc-row { align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / .18) }
-.cc-price { font-family: var(--serif); font-weight: 600; font-size: 30px; line-height: 1 }
-.cc-price small { margin-left: 6px; font-family: "Golos Text", system-ui, sans-serif; font-size: 12px; font-weight: 500; color: rgb(255 255 255 / .7) }
-.cc-go { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--sun); color: #14183A; transition: transform .25s var(--ease) }
+.cc-price { font-family: var(--serif); font-weight: 600; font-size: 30px; font-size: clamp(28px, 8.4cqw, 40px); line-height: 1 }
+.cc-price small { margin-left: 6px; font-family: "Golos Text", system-ui, sans-serif; font-size: 12px; font-size: clamp(12px, 3cqw, 14px); font-weight: 500; color: rgb(255 255 255 / .7) }
+.cc-go { display: grid; place-items: center; flex: none; width: 46px; height: 46px; width: clamp(46px, 12.6cqw, 58px); height: clamp(46px, 12.6cqw, 58px); border-radius: 50%; background: var(--sun); color: #14183A; transition: transform .25s var(--ease) }
 .cc:hover .cc-go { transform: translateX(3px) }
 /* Появление как у карточек каталога: фото проявляется сверху вниз, строки — по очереди */
 .js-reveal [data-items] > .cc:not(.done) .cc-ph { transition: clip-path .9s var(--out3) }

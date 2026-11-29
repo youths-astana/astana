@@ -2274,9 +2274,14 @@
       '<span class="cat-txt"><span class="cat-serif">' + esc(T.cx_tile_k.replace('{y}', campYear())) + '</span><b>' + esc(T.cx_tile_b) + '</b><small>' + esc(T.cx_tile_s) + '</small></span></a>';
   }
   function igLink(h) { return 'https://instagram.com/' + encodeURIComponent(h); }
-  function waLink(p, L) {
+  // Первое сообщение организатору всегда начинается с «я от Qosyl» — чтобы было видно, откуда пришёл человек.
+  function campGreet(p, L) {
     var T = STR[L];
-    return 'https://wa.me/' + String(p.wa || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(T.cx_greet.replace('{t}', tr(p.title, L)).replace('{w}', p.wa_word || ''));
+    if (!p) return T.cx_greet_all;
+    return T.cx_greet.replace('{t}', tr(p.title, L)).replace(p.wa_word ? '{w}' : ' — {w}', p.wa_word || '');
+  }
+  function waLink(p, L) {
+    return 'https://wa.me/' + String(p.wa || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(campGreet(p, L));
   }
   // Небо за заголовком: тонкие пунктирные маршруты, по ним медленно летят огоньки.
   function campSky() {
@@ -2523,6 +2528,11 @@
       if (how === 'instagram' || how === 'telegram') {
         var T2 = STR[state.lang];
         copyText(T2.greet).then(function () { toast(T2.greet_copied); }, function () {});
+      }
+      // В Директ Instagram текст не передать ссылкой — кладём в буфер «Я от Qosyl…».
+      if (how === 'camp-ig') {
+        var L3 = state.lang;
+        copyText(campGreet(r.screen === 'camp' ? campBy(r.id) : null, L3)).then(function () { toast(STR[L3].cx_copied); }, function () {});
       }
     }
     // Меню разделов: нажали на раздел, где уже стоишь, — просто плавно наверх.
