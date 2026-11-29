@@ -891,6 +891,22 @@
     return String(text || '').split(/\n+/).map(function (p) { return p.trim(); }).filter(Boolean)
       .map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
   }
+  // То же для страницы сообщества: первый абзац — вводный (крупнее), подряд идущие
+  // строки «— …» собираются в список с метками цвета направления.
+  function aboutRich(text) {
+    var lines = String(text || '').split(/\n+/).map(function (p) { return p.trim(); }).filter(Boolean);
+    var out = '', list = [], first = true;
+    var flush = function () { if (list.length) { out += '<ul class="cp-list">' + list.join('') + '</ul>'; list = []; } };
+    lines.forEach(function (p) {
+      var m = p.match(/^[—–\-•·]\s*(.+)$/);
+      if (m) { list.push('<li>' + esc(m[1].replace(/[;,.]$/, '')) + '</li>'); return; }
+      flush();
+      out += '<p' + (first ? ' class="lead"' : '') + '>' + esc(p) + '</p>';
+      first = false;
+    });
+    flush();
+    return out;
+  }
 
   function clubView(id) {
     var L = state.lang, T = STR[L];
@@ -913,7 +929,8 @@
       .concat(ALL.filter(function (s) { return s.cat !== c.cat && s.beginner && s.id !== c.id; }))
       .slice(0, 3);
 
-    var facts = [['user', T.f_age, c.age], ['tenge', T.f_cost, c.cost[L]], ['clock', T.f_sched, c.sched[L]], ['pin', T.f_addr, c.addr[L]]];
+    // Цена и возраст — главное, их показываем крупными плитками первыми.
+    var facts = [['tenge', T.f_cost, c.cost[L], 'key' + (isFree(c) ? ' free' : '')], ['user', T.f_age, c.age, 'key'], ['clock', T.f_sched, c.sched[L]], ['pin', T.f_addr, c.addr[L]]];
     if (c.dist) facts.push(['map', T.f_dist, distLabel(c.dist, L)]);
     facts.push(['talk', T.f_langs, c.langs[L]]);
     facts = facts.filter(function (f) { return f[2] && f[2] !== '—' && !/^нет$/i.test(String(f[2]).trim()); });
@@ -946,10 +963,10 @@
     }).join('') + '</div>' : '';
 
     var factsHTML = facts.length ? '<dl class="cp-facts">' + facts.map(function (f) {
-      return '<div class="cp-fact"><span class="ic">' + icon(f[0], 20) + '</span><div><dt>' + esc(f[1]) + '</dt><dd>' + esc(f[2]) + '</dd></div></div>';
+      return '<div class="cp-fact' + (f[3] ? ' ' + f[3] + (String(f[2]).length > 22 ? ' long' : '') : '') + '"><span class="ic">' + icon(f[0], 20) + '</span><div><dt>' + esc(f[1]) + '</dt><dd>' + esc(f[2]) + '</dd></div></div>';
     }).join('') + '</dl>' : '';
 
-    var about = c.about[L] ? '<section class="cp-sec cp-about-sec"><h2>' + esc(T.about_h2) + '</h2><div class="cp-about">' + aboutParas(c.about[L]) + '</div></section>' : '';
+    var about = c.about[L] ? '<section class="cp-sec cp-about-sec"><h2>' + esc(T.about_h2) + '</h2><div class="cp-about">' + aboutRich(c.about[L]) + '</div></section>' : '';
 
     var mediaSec = '<section class="cp-sec cp-media-sec"><h2>' + esc(T.media_h) + '</h2>' +
       (media.length
@@ -1011,13 +1028,13 @@
 
     var upd = isOpen(c) ? '' : '<a class="upd-link" href="#/join/' + slug + '">' + icon('plus', 16) + esc(T.update_link) + '</a>';
 
-    return '<article class="screen tight wrap" style="--h:' + h + '">' +
+    return '<article class="screen tight wrap cp-page" style="--h:' + h + '">' +
       '<a class="back" href="#/">' + esc(T.back) + '</a>' +
       '<div class="cp">' + cover +
       // Блоки страницы выезжают по очереди, каждый — когда доходит до экрана.
       // Именно data-items, а не data-kids: на телефоне у колонок display: contents,
       // и следить можно только за самими блоками.
-      '<div class="cp-main" data-items>' + head + dirs + factsHTML + about + mediaSec + mapSec + '</div>' +
+      '<div class="cp-main" data-items>' + head + dirs + factsHTML + about + mapSec + mediaSec + '</div>' +
       '<aside class="cp-side" data-items>' + openNote + join + trust + share + upd + '</aside>' +
       '</div>' +
       (similar.length ? '<section class="sec"><div class="sec-head" data-reveal><h2 class="sec-h">' + esc(T.similar_h) + '</h2></div>' +
@@ -2281,12 +2298,16 @@
       var w = 24, h = 16, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
       var cx = cv.getContext('2d'); cx.drawImage(img, 0, 0, w, h);
       var d = cx.getImageData(0, 0, w, h).data;
+      var alpha = 0;
       var avg = function (x) {
         var r = 0, g = 0, b = 0;
-        for (var y = 0; y < h; y++) { var i = (y * w + x) * 4; r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+        for (var y = 0; y < h; y++) { var i = (y * w + x) * 4; r += d[i]; g += d[i + 1]; b += d[i + 2]; alpha += d[i + 3]; }
         return 'rgb(' + Math.round(r / h) + ',' + Math.round(g / h) + ',' + Math.round(b / h) + ')';
       };
-      img.parentNode.style.background = 'linear-gradient(90deg, ' + avg(0) + ' 50%, ' + avg(w - 1) + ' 50%)';
+      var left = avg(0), right = avg(w - 1);
+      // Браузер не отдал пиксели (пустой холст) — оставляем обычный фон, а не чёрные поля.
+      if (alpha < h * 2 * 200) return;
+      img.parentNode.style.background = 'linear-gradient(90deg, ' + left + ' 50%, ' + right + ' 50%)';
     } catch (e) { /* картинка с чужого сайта — оставляем обычный фон */ }
   };
   // Первое сообщение организатору сообщества: «Я от Qosyl… хочу присоединиться к «Название»».
@@ -2581,6 +2602,8 @@
     renderChrome(r);
     syncNav(r);
     document.documentElement.setAttribute('data-screen', r.screen);
+    var pc = r.screen === 'club' && findClub(r.id);
+    if (pc) document.documentElement.style.setProperty('--page-h', hueOf(pc.cat));
     var app = document.getElementById('app');
     // Прямая ссылка «подтвердить/дополнить карточку»: каталог мог догрузиться
     // уже после первой отрисовки — тогда подставляем данные сообщества сейчас.

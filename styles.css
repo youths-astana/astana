@@ -538,8 +538,8 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
 .join-card { order: 3 }
 .cp-facts { order: 4 }
 .cp-about-sec { order: 5 }
-.cp-media-sec { order: 6 }
-.cp-map-sec { order: 7 }
+.cp-map-sec { order: 6 }
+.cp-media-sec { order: 7 }
 .trust { order: 8 }
 .share { order: 9 }
 .upd-link { order: 10 }
@@ -1427,3 +1427,94 @@ html[data-screen^="camp"] .pnav-h .pn-new { box-shadow: 0 0 0 2px var(--night), 
 .ring-card.camp .float-tile .ic-svg { filter: drop-shadow(0 4px 8px rgb(150 80 0 / .3)) }
 .ring-card.camp .float-tile .n { background: #14183A; color: var(--sun); font-size: 10px; letter-spacing: .04em; text-transform: uppercase }
 .ring-card.camp .ring-back { background: linear-gradient(155deg, #B07A12 0%, #6B4708 100%) }
+
+/* ---------- Страница сообщества в цвете направления ----------
+   Один оттенок направления (--h, как в фильтрах: спорт — зелёный, искусство — малиновый…)
+   ведёт всю страницу: фон, метка направления, главные цифры, заголовки разделов, блок
+   «Как присоединиться». Белые карточки лежат на тонированном фоне — меньше «белой простыни»,
+   а важное (цена, возраст, как написать) видно сразу. Зелёный «Бесплатно» и зелёный WhatsApp
+   остаются своими — это смысловые цвета. */
+.cp-page {
+  --c-50: oklch(0.975 0.016 var(--h)); --c-100: oklch(0.95 0.042 var(--h)); --c-150: oklch(0.925 0.06 var(--h));
+  --c-200: oklch(0.89 0.08 var(--h)); --c-300: oklch(0.8 0.12 var(--h)); --c-500: oklch(0.63 0.16 var(--h));
+  --c-600: oklch(0.55 0.16 var(--h)); --c-700: oklch(0.46 0.14 var(--h)); --c-800: oklch(0.37 0.11 var(--h));
+  --c-900: oklch(0.24 0.06 var(--h));
+  --c-line: oklch(0.88 0.05 var(--h) / .75);
+  --c-shadow: 0 1px 2px oklch(0.4 0.1 var(--h) / .06), 0 14px 34px oklch(0.45 0.12 var(--h) / .10);
+}
+html[data-screen="club"] body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(1100px 560px at 88% -160px, oklch(0.91 0.075 var(--page-h, 255) / .8), transparent 70%),
+    linear-gradient(180deg, oklch(0.958 0.035 var(--page-h, 255)) 0, oklch(0.976 0.016 var(--page-h, 255)) 720px, var(--paper) 1500px);
+  background-repeat: no-repeat;
+}
+.cp-page .back { color: var(--c-800) }
+.cp-page .back:hover { background: rgb(255 255 255 / .8); color: var(--c-900) }
+.cp-page .cp-cover { box-shadow: 0 2px 6px oklch(0.4 0.1 var(--h) / .08), 0 18px 44px oklch(0.45 0.13 var(--h) / .16) }
+
+/* шапка: метка направления — сплошным цветом, заголовок — глубоким оттенком того же цвета */
+.cp-page .cp-cat { background: var(--c-600); color: #fff; box-shadow: 0 6px 16px oklch(0.5 0.15 var(--h) / .28) }
+.cp-page .cp-title { color: var(--c-900) }
+.cp-page .cp-tag { color: oklch(0.4 0.05 var(--h)) }
+.cp-page .cp-badges .m { background: #fff; color: var(--muted); box-shadow: 0 1px 2px oklch(0.4 0.1 var(--h) / .08), inset 0 0 0 1px var(--c-line) }
+.cp-page .cp-badges .m.free, .cp-page .cp-badges .m.ok { background: var(--ok-bg); color: var(--ok); box-shadow: none }
+.cp-page .cp-badges .m.best { background: linear-gradient(135deg, #F9E3AC 0%, #E9C271 100%); color: var(--gold-dk); box-shadow: none }
+.cp-page .cp-badges .m.beg { background: var(--c-100); color: var(--c-800); box-shadow: none }
+
+/* факты: цена и возраст — крупные цветные плитки, остальное — аккуратные карточки */
+.cp-page .cp-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; overflow: visible; border: 0; border-radius: 0; background: none }
+.cp-page .cp-fact { border: 1px solid var(--c-line); border-radius: 18px; background: #fff }
+.cp-page .cp-fact .ic { background: var(--c-100); color: var(--c-700) }
+.cp-page .cp-fact.key { flex-direction: column; gap: 14px; padding: 18px 20px 20px; border-color: transparent; background: linear-gradient(150deg, var(--c-100) 0%, var(--c-150) 100%) }
+.cp-page .cp-fact.key .ic { width: 42px; height: 42px; background: #fff; color: var(--c-600); box-shadow: 0 4px 12px oklch(0.45 0.12 var(--h) / .14) }
+.cp-page .cp-fact.key dt { color: var(--c-700) }
+.cp-page .cp-fact.key dd { margin-top: 6px; font-family: var(--display); font-weight: 700; font-size: clamp(19px, 2.4vw, 25px); line-height: 1.15; letter-spacing: -0.03em; color: var(--c-900) }
+.cp-page .cp-fact.key.long dd { font-family: inherit; font-size: 17px; font-weight: 700; line-height: 1.35; letter-spacing: 0 }
+.cp-page .cp-fact.key.free { background: linear-gradient(150deg, #E3F7EB 0%, #CBEFD8 100%) }
+.cp-page .cp-fact.key.free .ic { color: var(--ok) }
+.cp-page .cp-fact.key.free dt { color: #1F7A47 }
+.cp-page .cp-fact.key.free dd { color: #0C5530 }
+@media (max-width: 559px) {
+  .cp-page .cp-fact:not(.key) { grid-column: 1 / -1 }
+  .cp-page .cp-fact.key { padding: 14px 14px 16px; gap: 10px }
+  .cp-page .cp-fact.key .ic { width: 36px; height: 36px }
+  .cp-page .cp-fact.key dd { font-size: 16px; letter-spacing: -0.02em }
+  .cp-page .cp-fact.key.long dd { font-size: 14.5px }
+}
+.cp-page .cp-fact.key dd { overflow-wrap: anywhere; hyphens: auto }
+
+/* разделы: цветная метка у заголовка, текст — на белой карточке */
+.cp-page .cp-sec h2 { display: flex; align-items: center; gap: 10px; color: var(--c-900) }
+.cp-page .cp-sec h2::before { content: ""; flex: none; width: 8px; height: 22px; border-radius: 4px; background: linear-gradient(180deg, var(--c-500), var(--c-700)) }
+.cp-page .cp-about { padding: 24px 26px; border: 1px solid var(--c-line); border-radius: 24px; background: #fff; box-shadow: var(--c-shadow) }
+.cp-page .cp-about p { color: #2A3150 }
+.cp-page .cp-about p.lead { font-size: 18px; font-weight: 500; line-height: 1.55; color: var(--c-900) }
+.cp-page .cp-about p.lead:not(:last-child) { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px dashed var(--c-200) }
+.cp-list { display: grid; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; max-width: 38em }
+.cp-list:last-child { margin-bottom: 0 }
+.cp-list li { position: relative; padding: 11px 14px 11px 42px; border-radius: 14px; background: var(--c-50); font-size: 16px; line-height: 1.45; color: #2A3150 }
+.cp-list li::before { content: ""; position: absolute; left: 17px; top: 18px; width: 9px; height: 9px; border-radius: 50%; background: var(--c-500); box-shadow: 0 0 0 4px var(--c-150) }
+@media (max-width: 559px) { .cp-page .cp-about { padding: 18px 16px } .cp-page .cp-about p.lead { font-size: 17px } }
+
+/* «Как присоединиться» — главный блок: цветная шапка, тёплая тень */
+.cp-page .join-card { overflow: hidden; padding: 0 20px 20px; border-color: var(--c-line);
+  box-shadow: 0 2px 6px oklch(0.4 0.1 var(--h) / .08), 0 22px 50px oklch(0.45 0.13 var(--h) / .18) }
+.cp-page .join-card > h2 { margin: 0 -20px 18px; padding: 18px 20px 16px; background: linear-gradient(135deg, var(--c-700) 0%, var(--c-500) 100%); color: #fff; font-size: 20px }
+.cp-page .join-note { background: var(--c-100); color: var(--c-800) }
+.cp-page .soc a { border-color: var(--c-line) }
+.cp-page .soc a:hover { background: var(--c-50); border-color: var(--c-300) }
+.cp-page .open-note { border-color: var(--c-300); background: rgb(255 255 255 / .9) }
+.cp-page .open-note .claim { background: var(--c-700) }
+.cp-page .open-note .claim:hover { background: var(--c-800) }
+.cp-page .open-note .src-list a { color: var(--c-700) }
+
+/* карта, фото, доверие, ссылка */
+.cp-page .mini-map { border-color: var(--c-line); box-shadow: var(--c-shadow) }
+.cp-page .maplink { border-color: var(--c-line) }
+.cp-page .maplink:hover { background: var(--c-50); border-color: var(--c-300) }
+.cp-page .media-empty { border-color: var(--c-300); background: rgb(255 255 255 / .75) }
+.cp-page .trust, .cp-page .share { border-color: var(--c-line); background: rgb(255 255 255 / .9) }
+.cp-page .share-actions button, .cp-page .upd-link { color: var(--c-700) }
+.cp-page .share-actions button:hover, .cp-page .upd-link:hover { color: var(--c-900) }
+
