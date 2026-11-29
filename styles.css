@@ -1547,3 +1547,48 @@ html[data-screen="club"][data-card-theme="yellow"] body {
 .cp-page.t-yellow .cp-list li::before { background: var(--c-900); box-shadow: 0 0 0 4px var(--c-500) }
 .cp-page.t-yellow .cp-about p.lead:not(:last-child) { border-bottom-color: var(--c-300) }
 
+/* «navy» — тёмно-синий с золотом, как логотип Tumar.global (#00325C и #D8C090).
+   Страница тёмная, блоки с текстом — белые, акценты — золотом. */
+.cp-page.t-navy {
+  --c-50: #F3F6FB; --c-100: #E6EDF6; --c-150: #D6E1EE; --c-200: #C2D1E4; --c-300: #D8C090;
+  --c-500: #D8C090; --c-600: #C4A66A; --c-700: #00325C; --c-800: #00284B; --c-900: #001A33;
+  --c-line: rgb(0 50 92 / .14);
+  --c-shadow: 0 2px 6px rgb(0 0 0 / .18), 0 20px 50px rgb(0 0 0 / .32);
+}
+html[data-screen="club"][data-card-theme="navy"] body { background-color: #001B36;
+  background-image: radial-gradient(1100px 600px at 85% -150px, rgb(16 92 160 / .5), transparent 70%),
+                    linear-gradient(180deg, #00325C 0, #00264A 760px, #001B36 1600px); background-repeat: no-repeat }
+html[data-screen="club"][data-card-theme="navy"] header.top { background: rgb(0 38 74 / .88); border-bottom-color: rgb(255 255 255 / .08) }
+html[data-screen="club"][data-card-theme="navy"] .brand, html[data-screen="club"][data-card-theme="navy"] .brand:hover { color: #fff }
+html[data-screen="club"][data-card-theme="navy"] .nav-link { color: rgb(255 255 255 / .72) }
+html[data-screen="club"][data-card-theme="navy"] .nav-link:hover { color: #fff; background: rgb(255 255 255 / .08) }
+html[data-screen="club"][data-card-theme="navy"] .top-cta { background: #fff; color: #00325C }
+html[data-screen="club"][data-card-theme="navy"] .langs { background: rgb(255 255 255 / .08) }
+html[data-screen="club"][data-card-theme="navy"] .langs button { color: rgb(255 255 255 / .6) }
+html[data-screen="club"][data-card-theme="navy"] .langs button[aria-pressed="true"] { background: #fff; color: #00325C }
+html[data-screen="club"][data-card-theme="navy"] .pnav-h .pn-bar { background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1) }
+html[data-screen="club"][data-card-theme="navy"] .pnav-h .pn-item:not(.camp) { background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); color: rgb(255 255 255 / .74) }
+html[data-screen="club"][data-card-theme="navy"] .pnav-h .pn-item:not(.camp):hover { color: #fff }
+.cp-page.t-navy .back { color: rgb(255 255 255 / .8) }
+.cp-page.t-navy .back:hover { background: rgb(255 255 255 / .1); color: #fff }
+.cp-page.t-navy .cp-cover { box-shadow: 0 0 0 1px rgb(216 192 144 / .35), 0 24px 60px rgb(0 0 0 / .4) }
+.cp-page.t-navy .cp-cat { background: #D8C090; color: #00325C; box-shadow: 0 6px 18px rgb(0 0 0 / .3) }
+.cp-page.t-navy .cp-title { color: #fff }
+.cp-page.t-navy .cp-tag { color: rgb(255 255 255 / .76) }
+.cp-page.t-navy .cp-badges .m { box-shadow: none }
+.cp-page.t-navy .cp-sec h2, .cp-page.t-navy .sec-h { color: #fff }
+.cp-page.t-navy .cp-sec h2::before { background: linear-gradient(180deg, #F0DDB4, #C4A66A) }
+.cp-page.t-navy .cp-fact { border-color: transparent; box-shadow: var(--c-shadow) }
+.cp-page.t-navy .cp-fact.key, .cp-page.t-navy .cp-fact.key.free { background: linear-gradient(150deg, #F7EFDD 0%, #E6D3A8 100%) }
+.cp-page.t-navy .cp-fact.key dt, .cp-page.t-navy .cp-fact.key.free dt { color: #7A5F2A }
+.cp-page.t-navy .cp-fact.key dd, .cp-page.t-navy .cp-fact.key.free dd { color: #00325C }
+.cp-page.t-navy .cp-fact.key .ic, .cp-page.t-navy .cp-fact.key.free .ic { color: #00325C }
+.cp-page.t-navy .cp-about { border-color: transparent }
+.cp-page.t-navy .cp-list li::before { background: #C4A66A; box-shadow: 0 0 0 4px #F1E6CC }
+.cp-page.t-navy .join-card { border-color: transparent }
+.cp-page.t-navy .join-card > h2 { background: linear-gradient(135deg, #D8C090 0%, #EBDAB4 100%); color: #00325C }
+.cp-page.t-navy .trust, .cp-page.t-navy .share { border-color: transparent; background: #fff }
+.cp-page.t-navy .upd-link { color: #D8C090 }
+.cp-page.t-navy .upd-link:hover { color: #F0DDB4 }
+.cp-page.t-navy .media-empty { border-color: rgb(216 192 144 / .7); background: rgb(255 255 255 / .96) }
+
