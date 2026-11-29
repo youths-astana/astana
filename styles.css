@@ -341,6 +341,9 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
 /* Выбрана секция — остальные приглушаем, чтобы выбор читался издалека. */
 .cats:has(.cat[aria-pressed="true"]:not([data-id="all"])) .cat[aria-pressed="false"] { opacity: .5; filter: saturate(.6) }
 .cats:has(.cat[aria-pressed="true"]:not([data-id="all"])) .cat[aria-pressed="false"]:hover { opacity: 1; filter: none }
+/* Плитка «Лагеря» — ссылка, а не кнопка-фильтр: гасим её вместе с остальными, когда выбрано направление */
+.cats:has(.cat[aria-pressed="true"]:not([data-id="all"])) .cat.camp { opacity: .5; filter: saturate(.6) }
+.cats:has(.cat[aria-pressed="true"]:not([data-id="all"])) .cat.camp:hover { opacity: 1; filter: none }
 .cat.is-empty { background: rgb(255 255 255 / .05); color: #fff; box-shadow: none; outline: 1.5px dashed rgb(255 255 255 / .22); outline-offset: -1.5px }
 .cat.is-empty .cat-art { color: rgb(255 255 255 / .06) }
 .cat.is-empty b { color: rgb(255 255 255 / .78); text-shadow: none }

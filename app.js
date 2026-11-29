@@ -1340,9 +1340,15 @@
     setTimeout(function () { el.classList.add('done'); if (el.style) el.style.transitionDelay = ''; }, RISE_MS + delay + 40);
   }
   function showKids(box) {
-    Array.prototype.forEach.call(box.children, function (k, i) { k.style.setProperty('--k', i); });
+    // Очередь — в том порядке, в каком дети видны на экране (CSS order), а не в разметке:
+    // на телефоне плитка «Лагеря» стоит второй, хотя в разметке последняя, и появлялась позже всех.
+    // Больше 8 шагов не ждём — длинный ряд не должен проявляться секунду.
+    var kids = Array.prototype.map.call(box.children, function (k, i) {
+      return { el: k, i: i, o: parseInt(window.getComputedStyle(k).order, 10) || 0 };
+    }).sort(function (a, b) { return a.o - b.o || a.i - b.i; });
+    kids.forEach(function (x, n) { x.el.style.setProperty('--k', Math.min(n, 8)); });
     box.classList.add('in');
-    settle(box, (box.children.length - 1) * STAGGER);
+    settle(box, Math.min(box.children.length - 1, 8) * STAGGER);
   }
   function reveal(root, instant) {
     if (!root) return;
