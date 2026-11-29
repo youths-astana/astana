@@ -2324,7 +2324,7 @@
       // Карточки собраны по организаторам: у каждого свой логотип и Instagram.
       var order = [];
       list.forEach(function (p) { if (order.indexOf(p.provider) < 0) order.push(p.provider); });
-      body = '<div class="cx-head" data-kids><p class="cx-eb">' + esc(T.cx_sec_k) + '</p><h2 class="cx-h2">' + esc(T.cx_sec_h) + '</h2></div>' +
+      body = '<div class="cx-head" data-kids><h2 class="cx-h2">' + esc(T.cx_sec_h) + '</h2></div>' +
         order.map(function (id) {
           var prov = campProv({ provider: id }), items = list.filter(function (p) { return p.provider === id; });
           return '<section class="cx-prov">' +

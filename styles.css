@@ -1209,7 +1209,7 @@ html[data-screen^="camp"] .pn-dot { opacity: 0 !important }
   .cx-grid { width: min(calc(100vw - 56px), 1400px); margin-left: calc(50% - min(50vw - 28px, 700px)); gap: 24px }
   .cx-grid > .cc { aspect-ratio: 3 / 4 }
   /* Заголовок раздела — по центру над широкой лентой карточек */
-  .cx-head { justify-items: center; text-align: center; margin-top: 40px }
+  .cx-head { justify-items: center; text-align: center; margin-top: 16px }
   .cx-h2 { font-size: clamp(52px, 5.4vw, 76px) }
   .cx-from { justify-content: center; margin-bottom: 34px }
   .cx-prov > .cx-note, .cx-prov > .cd-credit { margin-left: auto; margin-right: auto; text-align: center }
