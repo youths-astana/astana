@@ -3181,6 +3181,8 @@
   // The creator panel is for the admin, so it is not counted.
   function trackPage(r) {
     if (r.screen === 'add') return;
+    // Перезагрузка ради новой версии — не новый визит: эту страницу уже посчитали.
+    try { if (sessionStorage.getItem('qosyl.updSkip')) { sessionStorage.removeItem('qosyl.updSkip'); return; } } catch (e) {}
     var path = r.screen === 'home' ? '/' : r.screen === 'club' ? '/club/' + r.id : r.screen === 'camp' ? '/camps/' + r.id : '/' + r.screen;
     statsSend({ path: path, title: document.title });
   }
@@ -3211,6 +3213,46 @@
     track: statsSend,
     toast: toast
   };
+
+  // ---------- свежая версия сайта ----------
+  // Браузер и GitHub держат старые файлы до ~10 минут, а вкладка на телефоне может висеть
+  // открытой днями. Сайт сверяет свою версию (?v= у app.js) с version.json, который пишет
+  // build.py, и если вышла новая — один раз перезагружается. Посреди ввода текста не трогаем.
+  var APP_V = (function () {
+    var el = document.querySelector('script[src*="app.js"]'), m = el && /[?&]v=(\d+)/.exec(el.src);
+    return m ? Number(m[1]) : 0;
+  })();
+  var updLast = 0;
+  function busyTyping() {
+    var a = document.activeElement;
+    if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return true;
+    var s = route().screen;
+    if (s === 'add' || s === 'join') return true;
+    return [].some.call(document.querySelectorAll('form textarea, form input:not([type=search]):not([type=hidden]):not([type=checkbox]):not([type=radio])'), function (el) { return !!el.value; });
+  }
+  function checkUpdate(force) {
+    if (!APP_V || location.protocol === 'file:' || !window.fetch) return;
+    var now = Date.now();
+    if (!force && now - updLast < 5 * 60 * 1000) return;
+    updLast = now;
+    fetch('version.json?t=' + now, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var v = d ? Number(d.v) : 0;
+        if (!(v > APP_V)) return;            // та же или (из старого кэша) более ранняя — ничего не делаем
+        var tried = '';
+        try { tried = sessionStorage.getItem('qosyl.upd') || ''; } catch (e) {}
+        if (tried === String(v)) return;     // уже перезагружались ради неё — не крутимся по кругу
+        if (busyTyping()) return;            // человек что-то пишет — проверим в следующий раз
+        try { sessionStorage.setItem('qosyl.upd', String(v)); sessionStorage.setItem('qosyl.updSkip', '1'); } catch (e) { return; }
+        location.reload();
+      })
+      .catch(function () { /* нет сети — проверим позже */ });
+  }
+  setTimeout(function () { checkUpdate(true); }, 2500);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') checkUpdate(false); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) checkUpdate(true); });
+  window.addEventListener('hashchange', function () { checkUpdate(false); });
 
   statsSwitch();
   loadStats();
