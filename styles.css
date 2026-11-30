@@ -548,14 +548,14 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
 .back:hover { color: var(--ink); background: var(--card) }
 .cp { display: flex; flex-direction: column; gap: 22px }
 /* На телефоне обе колонки «растворяются» в одну ленту, и порядок задаёт order:
-   сначала обложка и название, сразу за ними — как написать, а QR и
-   «сообщить об ошибке» — в самом конце. */
+   обложка и название, цена и возраст, «О сообществе», за ним — как написать
+   (с 30.11.2026 по просьбе Дамира), а QR и «сообщить об ошибке» — в самом конце. */
 .cp-main, .cp-side { display: contents }
 .cp-cover { order: 1 }
 .cp-head { order: 2 }
-.join-card { order: 3 }
-.cp-facts { order: 4 }
-.cp-about-sec { order: 5 }
+.cp-facts { order: 3 }
+.cp-about-sec { order: 4 }
+.join-card { order: 5 }
 .cp-map-sec { order: 6 }
 .cp-media-sec { order: 7 }
 .trust { order: 8 }
