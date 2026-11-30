@@ -475,6 +475,12 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
 .m.km { background: var(--ink); color: #fff }
 .m.best { background: linear-gradient(135deg, #F9E3AC 0%, #E9C271 100%); color: var(--gold-dk) }
 .m .ic-svg { width: 13px; height: 13px }
+/* «Популярное» и «Международное» (поле marks): цвет + иконка, чтобы смысл читался не только цветом */
+.m.pop { background: #FFF1D6; color: #7A4A00 }
+.m.intl { background: #E1F3F8; color: #0B5E78 }
+.cp-page .cp-badges .m.pop { background: linear-gradient(135deg, #FFE3A8 0%, #FFC766 100%); color: #5A3600; box-shadow: none }
+.cp-page .cp-badges .m.intl { background: #E1F3F8; color: #0B5E78; box-shadow: inset 0 0 0 1px rgb(27 127 156 / .22) }
+.cp-page.t-midnight .cp-badges .m.intl { background: rgb(27 127 156 / .25); color: #9FE3F5; box-shadow: none }
 /* Карточка: адрес, другие направления, пометка «открытые данные» */
 .club-addr { display: flex; align-items: flex-start; gap: 6px; font-size: 13px; line-height: 1.4; color: var(--soft) }
 .club-addr .ic-svg { flex: none; margin-top: 1px; color: var(--faint) }
@@ -617,6 +623,10 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
 .btn-wa { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 18px; border-radius: 17px; background: var(--wa); color: #fff; font-size: 16.5px; font-weight: 700; box-shadow: 0 8px 20px rgb(20 143 78 / .28); transition: background .15s, transform .15s var(--ease) }
 .btn-wa:hover { background: var(--wa-dk); color: #fff; transform: translateY(-1px) }
 .btn-wa small { font-size: 13.5px; font-weight: 500; opacity: .85 }
+.btn-cta { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; margin-bottom: 12px; padding: 0 18px; border-radius: 17px; background: oklch(0.42 0.13 var(--h)); color: #fff; font-size: 16.5px; font-weight: 700; box-shadow: 0 8px 20px oklch(0.42 0.13 var(--h) / .28); transition: background .15s, transform .15s var(--ease) }
+.btn-cta:hover { background: oklch(0.36 0.12 var(--h)); color: #fff; transform: translateY(-1px) }
+.cp-page.t-ocean .btn-cta { background: #0C4A63; box-shadow: 0 10px 24px rgb(12 74 99 / .3) }
+.cp-page.t-ocean .btn-cta:hover { background: #12688A }
 .chat { margin-top: 14px; padding: 14px 12px 12px; border-radius: 18px; background: #EFE7DD; background-image: radial-gradient(rgb(0 0 0 / .035) 1px, transparent 1px); background-size: 14px 14px }
 .chat-lbl { margin: 0 4px 10px; font-size: 12.5px; font-weight: 600; color: #6B6356 }
 .bubble { position: relative; margin-left: auto; width: fit-content; max-width: 94%; padding: 9px 12px 20px; border-radius: 14px 14px 4px 14px; background: #D9FDD3; color: #111B21; font-size: 14.5px; line-height: 1.45; box-shadow: 0 1px .5px rgb(0 0 0 / .13) }
@@ -1718,4 +1728,36 @@ html[data-screen="club"][data-card-theme="midnight"] .pnav-h .pn-item:not(.camp)
 .cp-page.t-midnight .linkish, .cp-page.t-midnight .share-url { color: var(--mn-muted) }
 .cp-page.t-midnight .share-actions button, .cp-page.t-midnight .upd-link { color: #93BAFF }
 .cp-page.t-midnight .share-actions button:hover, .cp-page.t-midnight .upd-link:hover { color: #fff }
+
+/* «ocean» — цвета mymun: глубокий сине-бирюзовый #0C4A63, бирюзовый #1B7F9C и оранжевый #FAA419.
+   Светлая, как их сайт: белые блоки, тёмно-бирюзовый текст, оранжевым — цена, возраст и метки
+   у заголовков. На оранжевом только тёмный текст (#08374A — контраст 8:1, белый был бы 2:1). */
+.cp-page.t-ocean {
+  --c-50: #F2F8FA; --c-100: #E3F1F6; --c-150: #CDE6EF; --c-200: #A9D3E2; --c-300: #5FAFC9;
+  --c-500: #1B7F9C; --c-600: #12688A; --c-700: #0C4A63; --c-800: #0A3D52; --c-900: #08303F;
+  --c-line: rgb(12 74 99 / .13);
+  --c-shadow: 0 1px 2px rgb(12 74 99 / .06), 0 16px 38px rgb(12 74 99 / .11);
+}
+html[data-screen="club"][data-card-theme="ocean"] body { background-color: #F6FAFC;
+  background-image: radial-gradient(900px 480px at 92% -140px, rgb(250 164 25 / .22), transparent 70%),
+                    radial-gradient(1100px 620px at 4% -220px, rgb(27 127 156 / .2), transparent 70%),
+                    linear-gradient(180deg, #E6F2F6 0, #F1F7FA 760px, #F6FAFC 1500px); background-repeat: no-repeat }
+.cp-page.t-ocean .back { color: #0C4A63 }
+.cp-page.t-ocean .cp-cover { box-shadow: 0 0 0 1px rgb(12 74 99 / .1), 0 22px 50px rgb(12 74 99 / .16) }
+.cp-page.t-ocean .cp-cat { background: #0C4A63; color: #fff; box-shadow: 0 6px 16px rgb(12 74 99 / .28) }
+.cp-page.t-ocean .cp-title { color: #0C4A63 }
+.cp-page.t-ocean .cp-tag { color: #3D5A68 }
+.cp-page.t-ocean .cp-sec h2 { color: #0C4A63 }
+.cp-page.t-ocean .cp-sec h2::before { background: linear-gradient(180deg, #FFC766, #F08C00) }
+.cp-page.t-ocean .cp-fact.key, .cp-page.t-ocean .cp-fact.key.free { background: linear-gradient(150deg, #FFD27A 0%, #FAA419 100%); box-shadow: 0 12px 28px rgb(240 140 0 / .22) }
+.cp-page.t-ocean .cp-fact.key dt, .cp-page.t-ocean .cp-fact.key.free dt { color: #5A3600 }
+.cp-page.t-ocean .cp-fact.key dd, .cp-page.t-ocean .cp-fact.key.free dd { color: #08374A }
+.cp-page.t-ocean .cp-fact.key .ic, .cp-page.t-ocean .cp-fact.key.free .ic { background: #fff; color: #0C4A63; box-shadow: 0 4px 12px rgb(120 70 0 / .16) }
+.cp-page.t-ocean .cp-about p.lead { color: #0C4A63 }
+.cp-page.t-ocean .cp-list li { background: #F2F8FA }
+.cp-page.t-ocean .cp-list li::before { background: #FAA419; box-shadow: 0 0 0 4px #FFE9C2 }
+.cp-page.t-ocean .join-card > h2 { background: linear-gradient(135deg, #0C4A63 0%, #12688A 60%, #1B7F9C 100%); color: #fff }
+.cp-page.t-ocean .join-note { background: #E3F1F6; color: #0A3D52 }
+.cp-page.t-ocean .upd-link, .cp-page.t-ocean .share-actions button { color: #12688A }
+.cp-page.t-ocean .media-empty { border-color: rgb(27 127 156 / .4); background: rgb(255 255 255 / .85) }
 

@@ -1303,6 +1303,72 @@
   "kw": "IDEdu Project IDEdu айдиэду английский english ағылшын бесплатно волонтёрство волонтерство преподавание менторство медиа сертификат портфолио онлайн 9 10 11 класс idedu_2026 IELTS"
  },
  {
+  "id": "mymun3011",
+  "cat": "debate",
+  "slug": "mymun",
+  "verified": true,
+  "beginner": true,
+  "featured": false,
+  "free": false,
+  "marks": [
+   "popular",
+   "intl"
+  ],
+  "checked": "2026-11-30",
+  "name": {
+   "ru": "mymun",
+   "kz": "mymun",
+   "en": "mymun"
+  },
+  "tag": {
+   "ru": "Крупнейшая в мире платформа Model UN: найди конференцию в Астане или в любой точке мира",
+   "kz": "Әлемдегі ең ірі Model UN платформасы: Астанадан немесе әлемнің кез келген жерінен конференция тап",
+   "en": "The world's largest Model UN platform: find a conference in Astana or anywhere in the world"
+  },
+  "about": {
+   "ru": "mymun — крупнейшая в мире платформа Model UN. По данным mymun, с 2014 года это больше 460 тысяч пользователей, больше 12 000 конференций и 171 страна. Сейчас там больше тысячи предстоящих конференций: можно выбрать конференцию, подать заявку и оплатить участие в одном месте.\n\nЧто здесь есть для школьников из Астаны:\n— больше 900 конференций, куда берут старшеклассников; обычный взнос — €40–93;\n— больше 280 конференций без взноса, из них больше 200 онлайн: можно участвовать из дома;\n— конференции в Казахстане: чаще всего их проводят в Астане, Алматы и Шымкенте, пик сезона — апрель;\n— у многих конференций есть комитеты для новичков;\n— заявка делегатом, председателем (chair) или целой делегацией от школы.\n\nЧаще всего делегатам 14–18 лет, а участвовать можно с 13.\n\nЕсли ты ещё ни разу не был на MUN, начни с бесплатных гайдов на сайте, каждый примерно на 15 минут: что такое Model UN, как изучить позицию своей страны, как сказать первую речь. Есть и бесплатный видеокурс.\n\nУ mymun больше 100 тысяч подписчиков в Instagram: новые конференции анонсируют на странице @mymunofficial.",
+   "kz": "mymun — әлемдегі ең ірі Model UN платформасы. mymun деректері бойынша, 2014 жылдан бері бұл 460 мыңнан астам пайдаланушы, 12 000-нан астам конференция және 171 ел. Қазір онда мыңнан астам алдағы конференция бар: конференцияны таңдап, өтінім беріп, қатысу ақысын бір жерде төлеуге болады.\n\nАстана оқушыларына мұнда не бар:\n— жоғары сынып оқушыларын қабылдайтын 900-ден астам конференция; әдеттегі жарна — €40–93;\n— жарнасыз 280-нен астам конференция, оның 200-ден астамы онлайн: үйден қатысуға болады;\n— Қазақстандағы конференциялар: олар көбіне Астанада, Алматыда және Шымкентте өтеді, маусымның шыңы — сәуір;\n— көп конференцияда жаңадан бастағандарға арналған комитеттер бар;\n— делегат, төраға (chair) ретінде немесе мектептен тұтас делегация болып өтінім беру.\n\nДелегаттардың көбі 14–18 жаста, ал қатысуға 13 жастан болады.\n\nЕгер MUN-ға әлі қатыспаған болсаң, сайттағы тегін нұсқаулықтардан баста, әрқайсысы шамамен 15 минуттық: Model UN деген не, өз еліңнің ұстанымын қалай зерттеу керек, алғашқы сөзді қалай айту керек. Тегін бейнекурс та бар.\n\nmymun-ның Instagram-да 100 мыңнан астам жазылушысы бар: жаңа конференциялар @mymunofficial парақшасында жарияланады.",
+   "en": "mymun is the world's largest Model UN platform. According to mymun, since 2014 that means 460,000+ users, 12,000+ conferences and 171 countries. Right now it lists more than a thousand upcoming conferences: you can pick a conference, apply and pay in one place.\n\nWhat's here for students in Astana:\n— 900+ conferences that accept high school students; the typical fee is €40–93;\n— 280+ conferences with no fee, more than 200 of them online, so you can take part from home;\n— conferences in Kazakhstan: most are held in Astana, Almaty and Shymkent, and the season peaks in April;\n— many conferences have beginner committees;\n— apply as a delegate, a chair or a whole delegation from your school.\n\nMost delegates are 14–18, and you can take part from 13.\n\nIf you've never been to a MUN, start with the free guides on the site, about 15 minutes each: what Model UN is, how to research your country's position, how to give your first speech. There's also a free video masterclass.\n\nmymun has more than 100,000 followers on Instagram: new conferences are announced at @mymunofficial."
+  },
+  "age": "13+",
+  "cost": {
+   "ru": "Обычно €40–93, 280+ без взноса",
+   "kz": "Әдетте €40–93, 280+ жарнасыз",
+   "en": "Usually €40–93; 280+ with no fee"
+  },
+  "sched": {
+   "ru": "Конференции круглый год, в Казахстане пик сезона — апрель",
+   "kz": "Конференциялар жыл бойы өтеді, Қазақстанда маусымның шыңы — сәуір",
+   "en": "Conferences all year round; in Kazakhstan the season peaks in April"
+  },
+  "addr": {
+   "ru": "Онлайн и офлайн: в Астане и по всему миру",
+   "kz": "Онлайн және офлайн: Астанада және бүкіл әлемде",
+   "en": "Online and in person: in Astana and worldwide"
+  },
+  "langs": {
+   "ru": "Чаще всего английский, бывают и другие языки",
+   "kz": "Көбіне ағылшын тілі, басқа тілдер де бар",
+   "en": "Mostly English, some in other languages too"
+  },
+  "tel": "",
+  "ig": "mymunofficial",
+  "tg": "",
+  "web": "https://mymun.com",
+  "cta": {
+   "url": "https://mymun.com/conferences",
+   "label": {
+    "ru": "Найти конференцию",
+    "kz": "Конференция табу",
+    "en": "Find a conference"
+   }
+  },
+  "photo": "photos/mymun.jpg",
+  "fit": "cover",
+  "kw": "mymun MyMUN Model UN MUN модель ООН конференции дебаты дипломатия делегат chair председатель английский международные конференции Астана",
+  "theme": "ocean"
+ },
+ {
   "id": "bstgu2611",
   "cat": "vol",
   "slug": "backstage-union",

@@ -108,6 +108,15 @@
   };
 
   var STAR = '<svg class="star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 14.9 9l6.6.7-4.9 4.5 1.4 6.5L12 17.4 6 20.7l1.4-6.5L2.5 9.7 9.1 9z"/></svg>';
+  // Метки «Популярное» и «Международное» (поле marks в communities.json). Не платные:
+  // ставим только по фактам — большая аудитория, конференции в разных странах.
+  var MARKS = { popular: ['pop', 'flame', 'mark_popular'], intl: ['intl', 'globe', 'mark_intl'] };
+  function marksHTML(c, T) {
+    return (Array.isArray(c.marks) ? c.marks : []).filter(function (k) { return MARKS[k]; }).map(function (k) {
+      var m = MARKS[k];
+      return '<span class="m ' + m[0] + '">' + icon(m[1], 13) + esc(T[m[2]]) + '</span>';
+    }).join('');
+  }
 
   // ---------- иконки ----------
   // Свои линейные иконки 24×24 с одной толщиной линии — без внешних библиотек.
@@ -153,6 +162,7 @@
     plane: '<path d="m21 3-6.8 18-3.9-8.3L2 8.8z"/><path d="M21 3 10.3 12.7"/>',
     photo: '<rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-4.5 3.5 3 2.5-2 5 4"/>',
     filter: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+    flame: '<path d="M12 21c-3.7 0-6.5-2.6-6.5-6.2 0-3.3 2.3-5.2 3.6-7.6.5 1.5 1.4 2.5 2.5 3.1.3-2.8 1.6-5.3 3.7-7.1-.2 2.8.9 4.8 2.2 6.6.8 1.1 1.5 2.4 1.5 4.1 0 4.2-3 7.1-7 7.1z"/>',
     cal: '<rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/><path d="M12 13.5v4M10 15.5h4"/>'
   };
   function icon(name, size) {
@@ -530,7 +540,7 @@
       (c.tag[L] ? '<span class="club-tag">' + esc(c.tag[L]) + '</span>' : '') +
       (addr ? '<span class="club-addr">' + icon('pin', 14) + esc(addr) + '</span>' : '') +
       '<span class="club-meta">' +
-      (c.featured ? '<span class="m best">' + STAR + esc(T.featured) + '</span>' : '') +
+      (c.featured ? '<span class="m best">' + STAR + esc(T.featured) + '</span>' : '') + marksHTML(c, T) +
       (d != null ? '<span class="m km">' + esc(kmText(d, L)) + '</span>' : '') +
       (c.age && c.age !== '—' ? '<span class="m">' + esc(c.age) + '</span>' : '') +
       (isFree(c) ? '<span class="m free">' + esc(T.f_free) + '</span>'
@@ -959,7 +969,7 @@
       '<h1 class="cp-title">' + esc(c.name[L]) + '</h1>' +
       (c.tag[L] ? '<p class="cp-tag">' + esc(c.tag[L]) + '</p>' : '') +
       '<div class="cp-badges">' +
-      (c.featured ? '<span class="m best">' + STAR + esc(T.featured) + '</span>' : '') +
+      (c.featured ? '<span class="m best">' + STAR + esc(T.featured) + '</span>' : '') + marksHTML(c, T) +
       (isFree(c) ? '<span class="m free">' + esc(T.f_free) + '</span>' : '') +
       (c.beginner ? '<span class="m beg">' + esc(T.beginner) + '</span>' : '') +
       (c.verified ? '<span class="m ok">' + icon('check', 13) + esc(T.verified) + '</span>'
@@ -998,6 +1008,7 @@
 
     var hasContact = tel || c.ig || c.tg;
     var web = safeUrl(c.web);
+    var cta = c.cta ? safeUrl(c.cta.url) : '';
     // Карточка из открытых данных: телефонов в ней нет, только ссылка на сайт
     // организации и честная пометка, откуда взяты сведения.
     var openNote = isOpen(c) ? '<div class="open-note"><h2>' + icon('shield', 18) + esc(T.open_note_h) + '</h2><p>' + esc(T.open_note_p) + '</p>' +
@@ -1012,6 +1023,8 @@
         '<p class="join-note">' + esc(T.open_contact) + '</p>' +
         (c.beginner ? '<p class="join-note">' + icon('spark', 18) + esc(T.beg_note) + '</p>' : '') + '</div>'
       : '<div class="join-card"><h2>' + esc(T.join_h) + '</h2>' +
+      // Своя главная кнопка (поле cta: {url, label}) — для платформ и сайтов без WhatsApp.
+      (cta ? '<a class="btn-cta" data-track="website" href="' + esc(cta) + '" target="_blank" rel="noopener">' + icon('search', 21) + esc(tr(c.cta.label, L) || T.web_link) + '</a>' : '') +
       (tel ? '<a class="btn-wa" data-track="whatsapp" href="https://wa.me/' + tel + '?text=' + encodeURIComponent(clubGreet(c, L)) + '" target="_blank" rel="noopener">' + icon('wa', 22) + 'WhatsApp <small>· ' + esc(T.write) + '</small></a>' : '') +
       (hasContact
         ? '<div class="chat"><p class="chat-lbl">' + esc(T.bubble_lbl) + '</p>' +
