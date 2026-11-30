@@ -439,7 +439,7 @@
     if (parts[0] === 'club' && parts[1]) return { screen: 'club', id: parts[1] };
     if (parts[0] === 'join') return { screen: 'join', id: parts[1] || '' };
     if (parts[0] === 'camps') return parts[1] ? { screen: 'camp', id: parts[1] } : { screen: 'camps' };
-    if (parts[0] === 'about' || parts[0] === 'map' || parts[0] === 'add' || parts[0] === 'catalog' || parts[0] === 'contests') return { screen: parts[0] };
+    if (parts[0] === 'about' || parts[0] === 'map' || parts[0] === 'add' || parts[0] === 'catalog' || parts[0] === 'contests' || parts[0] === 'privacy') return { screen: parts[0] };
     return { screen: 'home' };
   }
 
@@ -963,7 +963,7 @@
     // размытой подложки: тёмный логотип на белом размывался бы в серые полосы.
     var cover = '<div class="cp-cover" data-reveal>' + (photo
       ? (c.fit === 'cover'
-        ? '<img class="cp-img fill" src="' + esc(photo) + '" alt="' + esc(c.name[L]) + '" onload="QOSYL_edge(this)">'
+        ? '<img class="cp-img fill" src="' + esc(photo) + '" alt="' + esc(c.name[L]) + '">'
         : '<img class="cp-bg" src="' + esc(photo) + '" alt="" aria-hidden="true"><img class="cp-img" src="' + esc(photo) + '" alt="' + esc(c.name[L]) + '">')
       : coverArt(c)) +
       '</div>';
@@ -1084,6 +1084,18 @@
       '<a class="cta-w" href="#/join">' + esc(T.cta_b1) + '</a>' +
       '<a class="cta-o" href="#/">' + esc(T.cta_b2) + '</a></div></div>' +
       '</div></article>';
+  }
+
+  // Политика конфиденциальности (#/privacy): что собираем, зачем, где храним и как удалить.
+  // Тексты — в i18n.js (priv_*), по закону РК о персональных данных.
+  function privacyView() {
+    var T = STR[state.lang];
+    return '<article class="screen wrap"><div class="about priv"><div class="about-hero">' + LOGO(58) +
+      '<h1>' + esc(T.priv_h) + '</h1>' +
+      '<p class="lead-lg">' + esc(T.priv_lead) + '</p><p class="priv-upd">' + esc(T.priv_upd) + '</p></div>' +
+      '<div class="about-list">' + T.priv_s.map(function (x) {
+        return '<section data-reveal><h2>' + esc(x.h) + '</h2><p>' + esc(x.p) + '</p></section>';
+      }).join('') + '</div></div></article>';
   }
 
   // ---------- форма для организаторов (#/join) ----------
@@ -1217,6 +1229,7 @@
         '</div></div>' +
         '<button type="button" class="jf-check' + (state.joinErr.consent ? ' bad' : '') + '" data-action="j-consent" aria-pressed="' + !!d.consent + '"><i>' + (d.consent ? icon('check', 15) : '') + '</i><span>' + esc(T.j_consent) + '</span></button>' +
         jfNote('consent') +
+        '<a class="priv-link" href="#/privacy" target="_blank" rel="noopener">' + esc(T.priv_more) + '</a>' +
         '<label class="hp" aria-hidden="true">Website<input data-j="hp" type="text" tabindex="-1" autocomplete="off"></label>';
     }
     var sending = state.joinStatus === 'sending';
@@ -1307,11 +1320,14 @@
     return head.join('\n') + '\n\n' + String(d.about || '').trim() + '\n\n' + tail.join('\n\n');
   }
 
+  // Защита от ботов по времени: отправка быстрее TOO_FAST после открытия формы — не человек.
+  var TOO_FAST = 2500, joinOpenedAt = Date.now();
   function joinSubmit() {
     var F = CFG.form, d = state.join;
     if (state.joinStatus === 'sending') return;
     // Скрытое поле заполняют только роботы: делаем вид, что всё отправилось.
     if (d.hp) { state.joinStatus = 'sent'; paintWiz(true); return; }
+    if (Date.now() - joinOpenedAt < TOO_FAST) { toast(STR[state.lang].too_fast); return; }
     if (!F || !F.action || !window.fetch) { state.joinStatus = 'fail'; paintWiz(); return; }
     var E = F.entries, p = new URLSearchParams();
     p.append(E.name, d.name.trim());
@@ -1959,6 +1975,7 @@
     }).join('');
     document.getElementById('foot-note').textContent = T.foot_note;
     document.getElementById('foot-about').textContent = T.nav_about;
+    var fp = document.getElementById('foot-privacy'); if (fp) fp.textContent = T.priv_link;
     document.getElementById('foot-map').textContent = T.nav_map;
     document.getElementById('foot-priv').textContent = T.foot_priv;
     // The creator panel is for the site owner, so its link is hidden unless config says otherwise.
@@ -1975,6 +1992,7 @@
     if (r.screen === 'camps') return T.title_camps;
     if (r.screen === 'camp') { var cp = campBy(r.id); return cp ? tr(cp.title, state.lang) + ' — ' + T.nav_camps + ' · ' + site : T.title_camps; }
     if (r.screen === 'add') return 'Панель создателя — ' + site;
+    if (r.screen === 'privacy') return T.priv_h + ' — ' + site;
     if (r.screen === 'join') return T.join_h1 + ' — ' + site;
     return T.title_home;
   }
@@ -2328,6 +2346,12 @@
   function igLink(h) { return 'https://instagram.com/' + encodeURIComponent(h); }
   // Логотип-обложка на ноутбуке показывается целиком в невысокой полосе, а поля по бокам
   // заливаем цветом левого и правого края картинки — так красный фон JAS остаётся красным.
+  // Цвет полей у обложки считаем, когда картинка загрузилась. Слушаем событие на всём
+  // документе (load не всплывает, поэтому capture): атрибут onload в разметке запретила бы CSP.
+  document.addEventListener('load', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG' && t.classList.contains('cp-img') && t.classList.contains('fill')) window.QOSYL_edge(t);
+  }, true);
   window.QOSYL_edge = function (img) {
     try {
       var w = 24, h = 16, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
@@ -2491,7 +2515,7 @@
     var opt = function (v, t) { return '<option value="' + esc(v) + '">' + esc(t) + '</option>'; };
     return '<section class="cd-req" id="cd-req" data-reveal>' +
       '<div class="cl-txt"><h2>' + esc(T.cx_lead_h) + '</h2><p>' + esc(T.cx_lead_p.replace('{p}', prov.name)) + '</p></div>' +
-      '<form class="cl-form" data-camp-lead="' + esc(p.slug) + '" novalidate>' +
+      '<form class="cl-form" data-camp-lead="' + esc(p.slug) + '" data-t0="' + Date.now() + '" novalidate>' +
       '<div class="cl-row">' +
       '<label class="cl-f"><span>' + esc(T.cx_lead_name) + '</span><input name="name" type="text" autocomplete="name" maxlength="80"></label>' +
       '<label class="cl-f"><span>' + esc(T.cx_lead_tel) + '</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="+7 7__ ___ __ __"></label></div>' +
@@ -2503,6 +2527,7 @@
       '<label class="cl-f"><span>' + esc(T.cx_lead_q) + '</span><textarea name="q" rows="3" maxlength="600"></textarea></label>' +
       '<label class="hp" aria-hidden="true">Website<input name="hp" type="text" tabindex="-1" autocomplete="off"></label>' +
       '<label class="cl-ok"><input name="ok" type="checkbox"><span>' + esc(T.cx_lead_ok.replace('{p}', prov.name)) + '</span></label>' +
+      '<a class="priv-link" href="#/privacy" target="_blank" rel="noopener">' + esc(T.priv_more) + '</a>' +
       '<p class="cl-err" role="alert" hidden></p>' +
       '<button class="cd-b1 cl-send" type="submit">' + esc(T.cx_lead_send) + '</button>' +
       '</form></section>';
@@ -2530,6 +2555,8 @@
     var done = function () { campLeadDone(f, T.cx_lead_done_h, T.cx_lead_done_p.replace('{p}', prov.name).replace('{t}', d.tel)); };
     // Скрытое поле заполняют только роботы: делаем вид, что всё отправилось.
     if (v('hp')) { done(); return; }
+    // Человек не успеет заполнить форму быстрее пары секунд, а бот отправляет сразу.
+    if (Date.now() - Number(f.getAttribute('data-t0') || 0) < TOO_FAST) { toast(T.too_fast); return; }
     var C = CFG.campLead;
     if (C && C.action && C.entries && window.fetch) {
       var E = C.entries, q = new URLSearchParams();
@@ -2647,6 +2674,7 @@
     var html = r.screen === 'club' ? clubView(r.id)
       : r.screen === 'join' ? joinView()
       : r.screen === 'about' ? aboutView()
+      : r.screen === 'privacy' ? privacyView()
       : r.screen === 'map' ? mapView()
       : r.screen === 'add' ? addView()
       : r.screen === 'catalog' ? catalogView()
@@ -2657,6 +2685,7 @@
     if (changedPage) app.setAttribute('data-enter', ''); else app.removeAttribute('data-enter');
     app.innerHTML = html;
     document.title = pageTitle(r);
+    if (changedPage && r.screen === 'join') joinOpenedAt = Date.now();
     if (changedPage) trackPage(r);
 
     if (r.screen === 'map') mountViewMap();
