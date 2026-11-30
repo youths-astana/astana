@@ -1348,5 +1348,64 @@
   "fit": "cover",
   "kw": "Жеңіс жастары Jenis Jastary Zhenis Жениc ФК Жеңіс футбольный клуб футбол волонтерство волонтеры матчи стадион STAFF ивенты болельщики",
   "pin": 1
+ },
+ {
+  "id": "onsit2911",
+  "cat": "vol",
+  "also": [
+   "sport",
+   "art",
+   "media"
+  ],
+  "slug": "onsite",
+  "verified": true,
+  "beginner": true,
+  "featured": false,
+  "free": true,
+  "checked": "2026-11-30",
+  "name": {
+   "ru": "OnSite",
+   "kz": "OnSite",
+   "en": "OnSite"
+  },
+  "tag": {
+   "ru": "Волонтёры на выставках, форумах, матчах и фестивалях",
+   "kz": "Көрмелер, форумдар, матчтар мен фестивальдердегі еріктілер",
+   "en": "Volunteers at expos, forums, matches and festivals"
+  },
+  "about": {
+   "ru": "OnSite — волонтёры на мероприятиях. Главный фокус — выставки и международные события, а ещё матчи, фестивали и городские проекты.\n\nЧем занимаются волонтёры:\n— встречают гостей и помогают с регистрацией;\n— помогают сориентироваться на площадке;\n— поддерживают организаторов: логистика, медиа, помощь с языками.\n\nУ OnSite своя платформа прямо в Telegram: личный бейдж, зона и время смены, отметка по QR-коду и подтверждённые часы участия.\n\nПринимают с 14 лет, опыт не нужен: важно желание помогать и ответственность. Роли назначают после рассмотрения заявки. Заявка — на сайте onsitekz.com.",
+   "kz": "OnSite — іс-шаралардағы еріктілер. Басты бағыты — көрмелер мен халықаралық іс-шаралар, сондай-ақ матчтар, фестивальдер және қалалық жобалар.\n\nЕріктілер немен айналысады:\n— қонақтарды қарсы алып, тіркелуге көмектеседі;\n— алаңда бағдар табуға көмектеседі;\n— ұйымдастырушыларға қолдау көрсетеді: логистика, медиа, тілдік көмек.\n\nOnSite-тың Telegram ішінде жұмыс істейтін өз платформасы бар: жеке бейдж, ауысымның аймағы мен уақыты, QR-код арқылы белгілену және расталған қатысу сағаттары.\n\n14 жастан қабылдайды, тәжірибе қажет емес: көмектесуге ниет пен жауапкершілік маңызды. Рөлдер өтінім қаралғаннан кейін беріледі. Өтінім — onsitekz.com сайтында.",
+   "en": "OnSite: volunteers at events. The main focus is expos and international events, plus matches, festivals and city projects.\n\nWhat volunteers do:\n— welcome guests and help with registration;\n— help people find their way around the venue;\n— support the organisers: logistics, media, language help.\n\nOnSite has its own platform right inside Telegram: a personal badge, your zone and shift time, QR check-in and confirmed volunteer hours.\n\nOpen from age 14, no experience needed: what matters is wanting to help and being responsible. Roles are assigned after your application is reviewed. Apply on onsitekz.com."
+  },
+  "age": "14+",
+  "cost": {
+   "ru": "Бесплатно",
+   "kz": "Тегін",
+   "en": "Free"
+  },
+  "sched": {
+   "ru": "Смены на мероприятиях — в выходные, будни или по договорённости",
+   "kz": "Іс-шаралардағы ауысымдар — демалыста, жұмыс күндері немесе келісім бойынша",
+   "en": "Event shifts on weekends, weekdays or by arrangement"
+  },
+  "addr": {
+   "ru": "Астана",
+   "kz": "Астана",
+   "en": "Astana"
+  },
+  "langs": {
+   "ru": "—",
+   "kz": "—",
+   "en": "—"
+  },
+  "tel": "+7 777 803 55 35",
+  "ig": "",
+  "tg": "onsitekz",
+  "web": "https://onsitekz.com",
+  "photo": "photos/onsite.jpg",
+  "fit": "cover",
+  "kw": "OnSite онсайт волонтёры волонтерство мероприятия ивенты выставки EXPO форумы матчи фестивали регистрация навигация встреча гостей бейдж QR",
+  "theme": "midnight"
  }
 ]

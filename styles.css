@@ -1636,3 +1636,78 @@ html[data-screen="club"][data-card-theme="burgundy"] .pnav-h .pn-item:not(.camp)
 .cp-page.t-burgundy .upd-link:hover { color: #fff }
 .cp-page.t-burgundy .media-empty { border-color: rgb(255 179 179 / .7); background: rgb(255 255 255 / .96) }
 
+/* «midnight» — сине-чёрный, как сайт OnSite (фон #0B111B, голубой #93BAFF, синий #2D65C8).
+   В отличие от navy и burgundy здесь и блоки тёмные: страница целиком в ночной гамме,
+   голубым выделено важное — цена, возраст, заголовки, кнопки. */
+.cp-page.t-midnight {
+  --c-50: #172538; --c-100: #1B2B42; --c-150: #22324A; --c-200: #2B3E5A; --c-300: #93BAFF;
+  --c-500: #3E83FB; --c-600: #2D65C8; --c-700: #93BAFF; --c-800: #C9DBFF; --c-900: #EDF3FC;
+  --c-line: #22324A;
+  --c-shadow: 0 2px 6px rgb(0 0 0 / .25), 0 20px 50px rgb(1 5 18 / .45);
+  --mn-panel: #131F31; --mn-text: #C3D0E2; --mn-muted: #A6B7CB;
+}
+html[data-screen="club"][data-card-theme="midnight"] body { background-color: #0B111B;
+  background-image: radial-gradient(1100px 620px at 85% -160px, rgb(45 101 200 / .42), transparent 70%),
+                    linear-gradient(180deg, #101A2B 0, #0D1522 760px, #0B111B 1600px); background-repeat: no-repeat }
+html[data-screen="club"][data-card-theme="midnight"] header.top { background: rgb(11 17 27 / .88); border-bottom-color: rgb(147 186 255 / .1) }
+html[data-screen="club"][data-card-theme="midnight"] .brand, html[data-screen="club"][data-card-theme="midnight"] .brand:hover { color: #EDF3FC }
+html[data-screen="club"][data-card-theme="midnight"] .nav-link { color: rgb(237 243 252 / .7) }
+html[data-screen="club"][data-card-theme="midnight"] .nav-link:hover { color: #fff; background: rgb(147 186 255 / .1) }
+html[data-screen="club"][data-card-theme="midnight"] .top-cta { background: #93BAFF; color: #071426 }
+html[data-screen="club"][data-card-theme="midnight"] .langs { background: rgb(147 186 255 / .08) }
+html[data-screen="club"][data-card-theme="midnight"] .langs button { color: rgb(237 243 252 / .6) }
+html[data-screen="club"][data-card-theme="midnight"] .langs button[aria-pressed="true"] { background: #93BAFF; color: #071426 }
+html[data-screen="club"][data-card-theme="midnight"] .pnav-h .pn-bar { background: rgb(147 186 255 / .07); box-shadow: inset 0 0 0 1px rgb(147 186 255 / .12) }
+html[data-screen="club"][data-card-theme="midnight"] .pnav-h .pn-item:not(.camp) { background: rgb(147 186 255 / .06); box-shadow: inset 0 0 0 1px rgb(147 186 255 / .1); color: rgb(237 243 252 / .74) }
+html[data-screen="club"][data-card-theme="midnight"] .pnav-h .pn-item:not(.camp):hover { color: #fff }
+.cp-page.t-midnight .back { color: rgb(237 243 252 / .8) }
+.cp-page.t-midnight .back:hover { background: rgb(147 186 255 / .1); color: #fff }
+.cp-page.t-midnight .cp-cover { box-shadow: 0 0 0 1px rgb(147 186 255 / .16), 0 24px 60px rgb(0 0 0 / .5) }
+.cp-page.t-midnight .cp-cat { background: #93BAFF; color: #071426; box-shadow: 0 6px 18px rgb(45 101 200 / .35) }
+.cp-page.t-midnight .cp-title { color: #EDF3FC }
+.cp-page.t-midnight .cp-tag { color: var(--mn-muted) }
+.cp-page.t-midnight .cp-badges .m { background: var(--c-100); color: #C9DBFF; box-shadow: none }
+.cp-page.t-midnight .cp-badges .m.free, .cp-page.t-midnight .cp-badges .m.ok { background: #123830; color: #77E8C1 }
+.cp-page.t-midnight .cp-badges .m.beg { background: #202F51; color: #B3C9FF }
+.cp-page.t-midnight .dir { background: rgb(147 186 255 / .08); color: #C9DBFF; box-shadow: inset 0 0 0 1px rgb(147 186 255 / .12) }
+.cp-page.t-midnight .dir:hover { background: rgb(147 186 255 / .16) }
+.cp-page.t-midnight .cp-fact { border-color: var(--c-line); background: var(--mn-panel) }
+.cp-page.t-midnight .cp-fact dt { color: var(--mn-muted) }
+.cp-page.t-midnight .cp-fact dd { color: #EDF3FC }
+.cp-page.t-midnight .cp-fact .ic { background: var(--c-100); color: #93BAFF }
+.cp-page.t-midnight .cp-fact.key, .cp-page.t-midnight .cp-fact.key.free { border-color: transparent; background: linear-gradient(150deg, #3E83FB 0%, #2D65C8 55%, #1F4C9E 100%); box-shadow: 0 14px 34px rgb(45 101 200 / .35) }
+.cp-page.t-midnight .cp-fact.key dt, .cp-page.t-midnight .cp-fact.key.free dt { color: #D6E4FF }
+.cp-page.t-midnight .cp-fact.key dd, .cp-page.t-midnight .cp-fact.key.free dd { color: #fff }
+.cp-page.t-midnight .cp-fact.key .ic, .cp-page.t-midnight .cp-fact.key.free .ic { background: rgb(255 255 255 / .16); color: #fff; box-shadow: none }
+.cp-page.t-midnight .cp-sec h2, .cp-page.t-midnight .sec-h { color: #EDF3FC }
+.cp-page.t-midnight .cp-sec h2::before { background: linear-gradient(180deg, #6FAFFF, #B3BDFF 56%, #83E7D8) }
+.cp-page.t-midnight .cp-about { border-color: var(--c-line); background: var(--mn-panel) }
+.cp-page.t-midnight .cp-about p { color: var(--mn-text) }
+.cp-page.t-midnight .cp-about p.lead { color: #EDF3FC }
+.cp-page.t-midnight .cp-about p.lead:not(:last-child) { border-bottom-color: #2B3E5A }
+.cp-page.t-midnight .cp-about a { color: #93BAFF }
+.cp-page.t-midnight .cp-list li { background: #172538; color: var(--mn-text) }
+.cp-page.t-midnight .cp-list li::before { background: #93BAFF; box-shadow: 0 0 0 4px rgb(147 186 255 / .18) }
+.cp-page.t-midnight .media-empty { border-color: rgb(147 186 255 / .35); background: rgb(19 31 49 / .9); color: var(--mn-text) }
+.cp-page.t-midnight .media-empty b { color: #EDF3FC }
+.cp-page.t-midnight .media-empty a { color: #93BAFF }
+.cp-page.t-midnight .join-card { border-color: var(--c-line); background: var(--mn-panel); color: #EDF3FC; box-shadow: var(--c-shadow) }
+.cp-page.t-midnight .join-card > h2 { background: linear-gradient(135deg, #2D65C8 0%, #3E83FB 100%); color: #fff }
+/* готовое сообщение — как WhatsApp в тёмной теме */
+.cp-page.t-midnight .chat { background-color: #0B141A; background-image: radial-gradient(rgb(255 255 255 / .04) 1px, transparent 1px) }
+.cp-page.t-midnight .chat-lbl { color: #8696A0 }
+.cp-page.t-midnight .bubble { background: #005C4B; color: #E9EDEF }
+.cp-page.t-midnight .bubble span { color: #E9EDEF }
+.cp-page.t-midnight .bubble time { color: rgb(233 237 239 / .6) }
+.cp-page.t-midnight .chat-copy { background: rgb(255 255 255 / .08); color: #C9DBFF }
+.cp-page.t-midnight .chat-copy:hover { background: rgb(255 255 255 / .14) }
+.cp-page.t-midnight .soc a { border-color: #2B3E5A; background: #172538; color: #EDF3FC }
+.cp-page.t-midnight .soc a:hover { border-color: #93BAFF; background: #1B2B42 }
+.cp-page.t-midnight .tel { color: var(--mn-muted) }
+.cp-page.t-midnight .join-note { background: #202F51; color: #C9DBFF }
+.cp-page.t-midnight .trust, .cp-page.t-midnight .share { border-color: var(--c-line); background: var(--mn-panel); color: #EDF3FC }
+.cp-page.t-midnight .trust .date { color: #77E8C1 }
+.cp-page.t-midnight .linkish, .cp-page.t-midnight .share-url { color: var(--mn-muted) }
+.cp-page.t-midnight .share-actions button, .cp-page.t-midnight .upd-link { color: #93BAFF }
+.cp-page.t-midnight .share-actions button:hover, .cp-page.t-midnight .upd-link:hover { color: #fff }
+
