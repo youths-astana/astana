@@ -152,6 +152,7 @@
     sort: '<path d="M7 4v16M3.5 16.5 7 20l3.5-3.5M17 20V4M13.5 7.5 17 4l3.5 3.5"/>',
     plane: '<path d="m21 3-6.8 18-3.9-8.3L2 8.8z"/><path d="M21 3 10.3 12.7"/>',
     photo: '<rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-4.5 3.5 3 2.5-2 5 4"/>',
+    filter: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
     cal: '<rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/><path d="M12 13.5v4M10 15.5h4"/>'
   };
   function icon(name, size) {
@@ -794,7 +795,9 @@
       '<label class="sr-only" for="cq">' + esc(T.search_label) + '</label>' +
       '<input id="cq" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(state.q) + '" placeholder="' + esc(T.cs_search_ph) + '"></form>' +
       '</div>' +
-      '<div class="wrap"><div class="cats" id="chips" role="group" aria-label="' + esc(T.cat_k) + '" data-kids>' + catsHTML() + '</div></div></div>' +
+      '<div class="wrap"><p class="cats-h" id="cats-h"><span class="cats-ic">' + icon('filter', 20) + '</span><b>' + esc(T.cats_h) + '</b>' +
+      '<span class="cats-hint">' + esc(T.cats_hint) + '</span></p>' +
+      '<div class="cats" id="chips" role="group" aria-labelledby="cats-h" data-kids>' + catsHTML() + '</div></div></div>' +
       '<div class="wrap cs-body">' +
       '<div class="cs-sent" aria-hidden="true"></div>' +
       '<div class="cs-bar" id="dist-wrap">' + distRowHTML() + '</div>' +
