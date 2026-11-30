@@ -3112,6 +3112,7 @@
   // Список конкурсов ждём до перехода (обычно он уже загружен заранее):
   // иначе страница сначала появится пустой, а потом резко перерисуется.
   window.addEventListener('hashchange', function () {
+    if (statsSwitch()) { render({ focus: true }); return; }
     var go = function () { render({ focus: true }); };
     var rs = route().screen;
     var wait = rs === 'contests' && !CONTESTS ? loadContests() : (rs === 'camps' || rs === 'camp') && !CAMPS ? loadCamps() : null;
@@ -3131,6 +3132,23 @@
     if (!CFG.goatcounter) return;
     if (stats.ready && window.goatcounter && window.goatcounter.count) window.goatcounter.count(opts);
     else stats.queue.push(opts);
+  }
+  // Свои визиты не считаем: ссылка qosyl.club/#/stats-off один раз на каждом браузере
+  // ставит отметку skipgc. Её читает сам count.js GoatCounter и тогда ничего не отправляет:
+  // ни просмотры (здесь и на c-*.html), ни нажатия «написать». #/stats-on снимает отметку.
+  // Ссылка сразу уходит на главную, чтобы её не было в истории и в статистике.
+  function statsSwitch() {
+    var m = /^#\/stats-(off|on)$/.exec(window.location.hash);
+    if (!m) return false;
+    var ok = false;
+    try {
+      if (m[1] === 'off') localStorage.setItem('skipgc', 't'); else localStorage.removeItem('skipgc');
+      ok = (localStorage.getItem('skipgc') === 't') === (m[1] === 'off');
+    } catch (e) { ok = false; }
+    history.replaceState(null, '', window.location.pathname + window.location.search + '#/');
+    var T = STR[state.lang];
+    setTimeout(function () { toast(ok ? T['stats_' + m[1] + '_t'] : T.stats_fail_t); }, 900);
+    return true;
   }
   function loadStats() {
     var code = String(CFG.goatcounter || '').trim();
@@ -3178,6 +3196,7 @@
     toast: toast
   };
 
+  statsSwitch();
   loadStats();
   // Первую отрисовку ждём до загрузки каталога (но не дольше 1,5 с): иначе
   // страница появится пустой и тут же перерисуется, и плавного появления не будет.
