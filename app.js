@@ -611,6 +611,9 @@
 
   // Направления — цветные плитки, как полки в магазине приложений: сразу видно,
   // что это каталог и что в нём есть. Сначала те, где уже есть сообщества.
+  // Длинное слово на плитке переносим только в одном месте: «програм-мирование».
+  // Остальные названия помещаются целиком, а автоматические переносы Safari выглядят рвано.
+  function softLabel(t) { return esc(t).replace(/программирование/g, 'програм&shy;мирование'); }
   function catsHTML() {
     var L = state.lang, T = STR[L], cnt = {}, ALL = allClubs();
     CATS.forEach(function (k) { cnt[k.id] = ALL.filter(function (c) { return inCat(c, k.id); }).length; });
@@ -622,7 +625,7 @@
       return '<button class="cat' + (n ? '' : ' is-empty') + '" data-action="cat" data-id="' + id + '" aria-pressed="' + (state.cat === id) + '" style="--h:' + hueOf(id) + '">' +
         '<span class="cat-art" aria-hidden="true">' + icon(id, 64) + '</span>' +
         '<span class="gi" aria-hidden="true"><span class="gi-plate"></span><span class="gi-glass"></span><span class="gi-face">' + icon(id, 26) + '</span></span>' +
-        '<span class="cat-txt"><b>' + esc(label) + '</b>' +
+        '<span class="cat-txt"><b>' + softLabel(label) + '</b>' +
         '<small>' + (n ? n + ' ' + esc(plural(n, L)) : esc(T.cat_none)) + '</small></span></button>';
     }
     return tile('all', T.all, ALL.length) + full.concat(empty).map(function (c) { return tile(c.id, c[L], cnt[c.id] || 0); }).join('') + campTileHTML();

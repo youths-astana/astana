@@ -340,11 +340,16 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
 .cat-art .ic-svg { width: 86px; height: 86px; stroke-width: 1.5 }
 .cat:hover .cat-art { transform: rotate(-4deg) scale(1.08) }
 .cat-txt { position: relative; display: grid; gap: 3px }
-.cat b { font-size: 16.5px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; text-shadow: 0 1px 2px oklch(0.3 0.1 var(--h) / .3); -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word }
+/* Переносы только там, где их разрешили мягким дефисом (Safari иначе режет «олим-пиады»). */
+.cat b { font-size: 16.5px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; text-shadow: 0 1px 2px oklch(0.3 0.1 var(--h) / .3); -webkit-hyphens: manual; hyphens: manual; overflow-wrap: break-word }
 .cat small { font-size: 14px; font-weight: 600; color: rgb(255 255 255 / .88) }
 /* На телефоне значок чуть меньше: место отдаём подписи, а плитка остаётся прежнего размера */
 @media (max-width: 999px) { .cat .gi { width: 46px; height: 46px } .cat .gi-plate, .cat .gi-glass, .cat .gi-face { border-radius: 15px } .cat .gi-face .ic-svg { width: 24px; height: 24px } }
-@media (min-width: 1000px) { .cat b { font-size: 18px } .cat small { font-size: 14.5px } }
+@media (min-width: 1000px) { .cat b { font-size: 18px } .cat small { font-size: 14.5px }
+  /* Оба ряда одной высоты; у жёлтой плитки лагерей без подзаголовка, чтобы она не тянула ряд вниз */
+  .cats { grid-auto-rows: 1fr } }
+/* У жёлтой плитки лагерей без подзаголовка: иначе она одна тянет весь ряд плиток вниз */
+.cat.camp small { display: none }
 .cat[aria-pressed="true"] { box-shadow: 0 0 0 3px #fff, 0 14px 30px rgb(0 0 0 / .3) }
 .cat[aria-pressed="true"]::after { content: "✓"; position: absolute; right: 10px; top: 10px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: oklch(0.45 0.16 var(--h)); font-size: 13px; font-weight: 800 }
 /* Выбрана секция — остальные приглушаем, чтобы выбор читался издалека. */
