@@ -1016,112 +1016,6 @@
   ]
  },
  {
-  "id": "ffacd2611",
-  "cat": "vol",
-  "slug": "freeflow-academy",
-  "verified": true,
-  "beginner": true,
-  "featured": false,
-  "free": true,
-  "checked": "2026-11-23",
-  "name": {
-   "ru": "FreeFlow Academy",
-   "kz": "FreeFlow Academy",
-   "en": "FreeFlow Academy"
-  },
-  "tag": {
-   "ru": "Волонтёры-наставники бесплатно занимаются с детьми с особыми образовательными потребностями и воспитанниками центров поддержки детей",
-   "kz": "Ерікті тәлімгерлер ерекше білім беру қажеттіліктері бар балалармен және балаларды қолдау орталықтарының тәрбиеленушілерімен тегін сабақ өткізеді",
-   "en": "Volunteer mentors run free lessons for children with special educational needs and children from support centres"
-  },
-  "about": {
-   "ru": "FreeFlow Academy — волонтёрская инициатива в Астане. Команда бесплатно занимается с детьми с особыми образовательными потребностями (ООП) и воспитанниками центров поддержки детей.\n\nЧто делаем:\n— регулярные занятия по школьным предметам (английский, математика и другие) и творческим дисциплинам — индивидуально и в мини-группах, в основном онлайн;\n— выездные мастер-классы на разных площадках Астаны;\n— подстраиваем материалы под темп и особенности каждого ребёнка;\n— наставничество: помогаем детям общаться, учиться дальше и верить в себя.\n\nСейчас набираем волонтёров-преподавателей от 16 лет. Опыт преподавания не нужен: команда обучает с нуля и помогает с программой. Напишите в Instagram — расскажем, как присоединиться.",
-   "kz": "FreeFlow Academy — Астанадағы еріктілер бастамасы. Команда ерекше білім беру қажеттіліктері (ЕБҚ) бар балалармен және балаларды қолдау орталықтарының тәрбиеленушілерімен тегін айналысады.\n\nНе істейміз:\n— мектеп пәндері (ағылшын тілі, математика және т.б.) мен шығармашылық бойынша тұрақты сабақтар — жеке және шағын топпен, негізінен онлайн;\n— Астананың түрлі алаңдарында шеберлік сыныптары;\n— материалдарды әр баланың қарқыны мен ерекшелігіне бейімдейміз;\n— тәлімгерлік: балаларға қарым-қатынас жасауға, оқуды жалғастыруға және өзіне сенуге көмектесеміз.\n\nҚазір 16 жастан бастап ерікті-оқытушыларды жинап жатырмыз. Сабақ беру тәжірибесі қажет емес: команда нөлден үйретеді және бағдарламамен көмектеседі. Instagram-ға жазыңыз — қалай қосылуға болатынын айтамыз.",
-   "en": "FreeFlow Academy is a volunteer initiative in Astana. The team runs free lessons for children with special educational needs (SEN) and children from support centres.\n\nWhat we do:\n— regular lessons in school subjects (English, maths and more) and creative subjects, one-to-one and in small groups, mostly online;\n— workshops at venues around Astana;\n— adapt materials to each child's pace and needs;\n— mentoring: helping children communicate, keep learning and believe in themselves.\n\nWe are recruiting volunteer teachers aged 16+. No teaching experience needed: the team trains you from scratch and helps with the programme. Message us on Instagram to find out how to join."
-  },
-  "age": "16+",
-  "cost": {
-   "ru": "Бесплатно",
-   "kz": "Тегін",
-   "en": "Free"
-  },
-  "sched": {
-   "ru": "Расписание — у команды в Instagram",
-   "kz": "Кесте — командадан Instagram арқылы",
-   "en": "Ask the team on Instagram for the schedule"
-  },
-  "addr": {
-   "ru": "Астана · занятия в основном онлайн, мастер-классы — на разных площадках города",
-   "kz": "Астана · сабақтар негізінен онлайн, шеберлік сыныптары — қаланың түрлі алаңдарында",
-   "en": "Astana · lessons mostly online, workshops at venues around the city"
-  },
-  "langs": {
-   "ru": "Русский, казахский, английский — зависит от предмета и запроса ученика",
-   "kz": "Орыс, қазақ, ағылшын тілдері — пәнге және оқушының сұранысына байланысты",
-   "en": "Russian, Kazakh, English — depends on the subject and the student"
-  },
-  "tel": "",
-  "ig": "freeflow.kz",
-  "tg": "",
-  "photo": "photos/freeflow-academy.jpg",
-  "kw": "ООП особые дети инклюзия наставничество наставник волонтёр преподаватель репетитор английский математика детский дом центр поддержки детей FreeFlow Free Flow онлайн для новичков без опыта"
- },
- {
-  "id": "bstgu2611",
-  "cat": "vol",
-  "slug": "backstage-union",
-  "verified": true,
-  "beginner": false,
-  "featured": false,
-  "free": true,
-  "checked": "2026-11-24",
-  "name": {
-   "ru": "The Backstage Union",
-   "kz": "The Backstage Union",
-   "en": "The Backstage Union"
-  },
-  "tag": {
-   "ru": "Волонтёрское направление Stage Craft Group",
-   "kz": "Stage Craft Group еріктілер бағыты",
-   "en": "Volunteer branch of Stage Craft Group"
-  },
-  "about": {
-   "ru": "The Backstage Union — волонтёрское направление Stage Craft Group. Мы помогаем организаторам проводить концерты, форумы и другие события. Волонтёры получают опыт работы на площадке и знакомятся с тем, как устроены мероприятия изнутри.\n\nВозраст участников — от 14 лет. В команде есть волонтёры 25 лет и старше. Для отдельных проектов действует ограничение 18+, которое указывается при наборе.",
-   "kz": "The Backstage Union — Stage Craft Group-тың еріктілер бағыты. Біз ұйымдастырушыларға концерттерді, форумдарды және басқа да іс-шараларды өткізуге көмектесеміз. Еріктілер алаңда жұмыс тәжірибесін алып, іс-шаралардың іштей қалай құрылғанымен танысады.\n\nҚатысушылардың жасы — 14-тен бастап. Командада 25 жастан асқан еріктілер де бар. Кейбір жобаларда 18+ шектеуі бар, ол жинау кезінде айтылады.",
-   "en": "The Backstage Union is the volunteer branch of Stage Craft Group. We help organisers run concerts, forums and other events. Volunteers gain on-site experience and see how events work from the inside.\n\nParticipants are 14+. The team also includes volunteers aged 25 and over. Some projects are 18+, which is stated when recruiting."
-  },
-  "age": "14+",
-  "cost": {
-   "ru": "Бесплатно",
-   "kz": "Тегін",
-   "en": "Free"
-  },
-  "sched": {
-   "ru": "Зависит от мероприятия — условия уточняются под каждый проект",
-   "kz": "Іс-шараға байланысты — шарттар әр жобаға бөлек нақтыланады",
-   "en": "Depends on the event — set for each project"
-  },
-  "addr": {
-   "ru": "ул. Сыганак, 60 — главный офис и хаб в Казахстане",
-   "kz": "Сығанақ көшесі, 60 — Қазақстандағы бас кеңсе мен хаб",
-   "en": "60 Syganak St — main office and hub in Kazakhstan"
-  },
-  "langs": {
-   "ru": "—",
-   "kz": "—",
-   "en": "—"
-  },
-  "tel": "+7 707 668 62 14",
-  "ig": "",
-  "tg": "",
-  "photo": "photos/backstage-union.jpg",
-  "kw": "Backstage Union Stage Craft Group волонтёры волонтерство концерты форумы мероприятия события площадка за кулисами бэкстейдж",
-  "dist": "esil",
-  "lat": 51.12242,
-  "lng": 71.42819,
-  "fit": "cover"
- },
- {
   "id": "jasvl2511",
   "cat": "vol",
   "slug": "jas-volunteers",
@@ -1238,61 +1132,6 @@
   ]
  },
  {
-  "id": "idedu2911",
-  "cat": "vol",
-  "also": [
-   "lang"
-  ],
-  "slug": "idedu-project",
-  "verified": true,
-  "beginner": true,
-  "featured": false,
-  "free": true,
-  "checked": "2026-11-29",
-  "name": {
-   "ru": "IDEdu Project",
-   "kz": "IDEdu Project",
-   "en": "IDEdu Project"
-  },
-  "tag": {
-   "ru": "Бесплатный онлайн-проект по английскому: школьники 9–11 классов преподают, менторят и ведут медиа",
-   "kz": "Ағылшын тілін тегін оқытатын онлайн-жоба: 9–11 сынып оқушылары сабақ береді, тәлімгер және медиа-ерікті болады",
-   "en": "Free online English project: students in grades 9–11 teach, mentor and run the media"
-  },
-  "about": {
-   "ru": "IDEdu Project — образовательный онлайн-проект, где бесплатно учат английскому языку. Цель — давать качественные знания и практику, помогать преодолеть языковой барьер и сделать обучение доступным для всех.\n\nПроект набирает в команду школьников 9–11 классов:\n— преподавателей английского;\n— менторов;\n— медиа-волонтёров.\nДля менторов и медиа знать английский не обязательно.\n\nНужно всего 2 часа в неделю в течение 1,5–2 месяцев. Взамен — официальный сертификат и благодарственное письмо в портфолио, опыт лидерства, новые знакомства и поддержка команды.\n\nЗанятия идут на русском и английском, общение в команде — на русском.\n\nЧтобы вступить, напишите в Telegram @IDEduProject или в Instagram @idedu_2026.",
-   "kz": "IDEdu Project — ағылшын тілін тегін үйрететін онлайн білім беру жобасы. Мақсаты — сапалы білім мен тәжірибе беру, тілдік кедергіні жеңуге көмектесу және оқуды бәріне қолжетімді ету.\n\nЖоба командаға 9–11 сынып оқушыларын қабылдайды:\n— ағылшын тілі оқытушыларын;\n— тәлімгерлерді;\n— медиа-еріктілерді.\nТәлімгерлер мен медиа-еріктілерге ағылшын тілін білу міндетті емес.\n\nАптасына небәрі 2 сағат, 1,5–2 ай бойы. Оның орнына — портфолиоға ресми сертификат пен алғыс хат, көшбасшылық тәжірибесі, жаңа таныстар және команданың қолдауы.\n\nСабақтар орыс және ағылшын тілдерінде өтеді, командадағы қарым-қатынас — орыс тілінде.\n\nҚосылу үшін Telegram-да @IDEduProject немесе Instagram-да @idedu_2026 жазыңыз.",
-   "en": "IDEdu Project is an online education project that teaches English for free. The goal is to give quality knowledge and real practice, help people get past the language barrier and make learning accessible to everyone.\n\nThe project is recruiting students in grades 9–11 for its team:\n— English teachers;\n— mentors;\n— media volunteers.\nMentors and media volunteers don't need to know English.\n\nIt takes just 2 hours a week for 1.5–2 months. In return you get an official certificate and a letter of thanks for your portfolio, leadership experience, new friends and a supportive team.\n\nLessons are in Russian and English; the team communicates in Russian.\n\nTo join, message @IDEduProject on Telegram or @idedu_2026 on Instagram."
-  },
-  "age": "14–17",
-  "cost": {
-   "ru": "Бесплатно",
-   "kz": "Тегін",
-   "en": "Free"
-  },
-  "sched": {
-   "ru": "Онлайн, 2 часа в неделю, 1,5–2 месяца",
-   "kz": "Онлайн, аптасына 2 сағат, 1,5–2 ай",
-   "en": "Online, 2 hours a week for 1.5–2 months"
-  },
-  "addr": {
-   "ru": "Онлайн",
-   "kz": "Онлайн",
-   "en": "Online"
-  },
-  "langs": {
-   "ru": "Русский, английский",
-   "kz": "Орыс, ағылшын тілдері",
-   "en": "Russian, English"
-  },
-  "tel": "",
-  "ig": "idedu_2026",
-  "tg": "IDEduProject",
-  "photo": "photos/idedu-project.jpg",
-  "fit": "cover",
-  "kw": "IDEdu Project IDEdu айдиэду английский english ағылшын бесплатно волонтёрство волонтерство преподавание менторство медиа сертификат портфолио онлайн 9 10 11 класс idedu_2026 IELTS"
- },
- {
   "id": "jenis2911",
   "cat": "vol",
   "also": [
@@ -1407,5 +1246,166 @@
   "fit": "cover",
   "kw": "OnSite онсайт волонтёры волонтерство мероприятия ивенты выставки EXPO форумы матчи фестивали регистрация навигация встреча гостей бейдж QR",
   "theme": "midnight"
+ },
+ {
+  "id": "idedu2911",
+  "cat": "vol",
+  "also": [
+   "lang"
+  ],
+  "slug": "idedu-project",
+  "verified": true,
+  "beginner": true,
+  "featured": false,
+  "free": true,
+  "checked": "2026-11-29",
+  "name": {
+   "ru": "IDEdu Project",
+   "kz": "IDEdu Project",
+   "en": "IDEdu Project"
+  },
+  "tag": {
+   "ru": "Бесплатный онлайн-проект по английскому: школьники 9–11 классов преподают, менторят и ведут медиа",
+   "kz": "Ағылшын тілін тегін оқытатын онлайн-жоба: 9–11 сынып оқушылары сабақ береді, тәлімгер және медиа-ерікті болады",
+   "en": "Free online English project: students in grades 9–11 teach, mentor and run the media"
+  },
+  "about": {
+   "ru": "IDEdu Project — образовательный онлайн-проект, где бесплатно учат английскому языку. Цель — давать качественные знания и практику, помогать преодолеть языковой барьер и сделать обучение доступным для всех.\n\nПроект набирает в команду школьников 9–11 классов:\n— преподавателей английского;\n— менторов;\n— медиа-волонтёров.\nДля менторов и медиа знать английский не обязательно.\n\nНужно всего 2 часа в неделю в течение 1,5–2 месяцев. Взамен — официальный сертификат и благодарственное письмо в портфолио, опыт лидерства, новые знакомства и поддержка команды.\n\nЗанятия идут на русском и английском, общение в команде — на русском.\n\nЧтобы вступить, напишите в Telegram @IDEduProject или в Instagram @idedu_2026.",
+   "kz": "IDEdu Project — ағылшын тілін тегін үйрететін онлайн білім беру жобасы. Мақсаты — сапалы білім мен тәжірибе беру, тілдік кедергіні жеңуге көмектесу және оқуды бәріне қолжетімді ету.\n\nЖоба командаға 9–11 сынып оқушыларын қабылдайды:\n— ағылшын тілі оқытушыларын;\n— тәлімгерлерді;\n— медиа-еріктілерді.\nТәлімгерлер мен медиа-еріктілерге ағылшын тілін білу міндетті емес.\n\nАптасына небәрі 2 сағат, 1,5–2 ай бойы. Оның орнына — портфолиоға ресми сертификат пен алғыс хат, көшбасшылық тәжірибесі, жаңа таныстар және команданың қолдауы.\n\nСабақтар орыс және ағылшын тілдерінде өтеді, командадағы қарым-қатынас — орыс тілінде.\n\nҚосылу үшін Telegram-да @IDEduProject немесе Instagram-да @idedu_2026 жазыңыз.",
+   "en": "IDEdu Project is an online education project that teaches English for free. The goal is to give quality knowledge and real practice, help people get past the language barrier and make learning accessible to everyone.\n\nThe project is recruiting students in grades 9–11 for its team:\n— English teachers;\n— mentors;\n— media volunteers.\nMentors and media volunteers don't need to know English.\n\nIt takes just 2 hours a week for 1.5–2 months. In return you get an official certificate and a letter of thanks for your portfolio, leadership experience, new friends and a supportive team.\n\nLessons are in Russian and English; the team communicates in Russian.\n\nTo join, message @IDEduProject on Telegram or @idedu_2026 on Instagram."
+  },
+  "age": "14–17",
+  "cost": {
+   "ru": "Бесплатно",
+   "kz": "Тегін",
+   "en": "Free"
+  },
+  "sched": {
+   "ru": "Онлайн, 2 часа в неделю, 1,5–2 месяца",
+   "kz": "Онлайн, аптасына 2 сағат, 1,5–2 ай",
+   "en": "Online, 2 hours a week for 1.5–2 months"
+  },
+  "addr": {
+   "ru": "Онлайн",
+   "kz": "Онлайн",
+   "en": "Online"
+  },
+  "langs": {
+   "ru": "Русский, английский",
+   "kz": "Орыс, ағылшын тілдері",
+   "en": "Russian, English"
+  },
+  "tel": "",
+  "ig": "idedu_2026",
+  "tg": "IDEduProject",
+  "photo": "photos/idedu-project.jpg",
+  "fit": "cover",
+  "kw": "IDEdu Project IDEdu айдиэду английский english ағылшын бесплатно волонтёрство волонтерство преподавание менторство медиа сертификат портфолио онлайн 9 10 11 класс idedu_2026 IELTS"
+ },
+ {
+  "id": "bstgu2611",
+  "cat": "vol",
+  "slug": "backstage-union",
+  "verified": true,
+  "beginner": false,
+  "featured": false,
+  "free": true,
+  "checked": "2026-11-24",
+  "name": {
+   "ru": "The Backstage Union",
+   "kz": "The Backstage Union",
+   "en": "The Backstage Union"
+  },
+  "tag": {
+   "ru": "Волонтёрское направление Stage Craft Group",
+   "kz": "Stage Craft Group еріктілер бағыты",
+   "en": "Volunteer branch of Stage Craft Group"
+  },
+  "about": {
+   "ru": "The Backstage Union — волонтёрское направление Stage Craft Group. Мы помогаем организаторам проводить концерты, форумы и другие события. Волонтёры получают опыт работы на площадке и знакомятся с тем, как устроены мероприятия изнутри.\n\nВозраст участников — от 14 лет. В команде есть волонтёры 25 лет и старше. Для отдельных проектов действует ограничение 18+, которое указывается при наборе.",
+   "kz": "The Backstage Union — Stage Craft Group-тың еріктілер бағыты. Біз ұйымдастырушыларға концерттерді, форумдарды және басқа да іс-шараларды өткізуге көмектесеміз. Еріктілер алаңда жұмыс тәжірибесін алып, іс-шаралардың іштей қалай құрылғанымен танысады.\n\nҚатысушылардың жасы — 14-тен бастап. Командада 25 жастан асқан еріктілер де бар. Кейбір жобаларда 18+ шектеуі бар, ол жинау кезінде айтылады.",
+   "en": "The Backstage Union is the volunteer branch of Stage Craft Group. We help organisers run concerts, forums and other events. Volunteers gain on-site experience and see how events work from the inside.\n\nParticipants are 14+. The team also includes volunteers aged 25 and over. Some projects are 18+, which is stated when recruiting."
+  },
+  "age": "14+",
+  "cost": {
+   "ru": "Бесплатно",
+   "kz": "Тегін",
+   "en": "Free"
+  },
+  "sched": {
+   "ru": "Зависит от мероприятия — условия уточняются под каждый проект",
+   "kz": "Іс-шараға байланысты — шарттар әр жобаға бөлек нақтыланады",
+   "en": "Depends on the event — set for each project"
+  },
+  "addr": {
+   "ru": "ул. Сыганак, 60 — главный офис и хаб в Казахстане",
+   "kz": "Сығанақ көшесі, 60 — Қазақстандағы бас кеңсе мен хаб",
+   "en": "60 Syganak St — main office and hub in Kazakhstan"
+  },
+  "langs": {
+   "ru": "—",
+   "kz": "—",
+   "en": "—"
+  },
+  "tel": "+7 707 668 62 14",
+  "ig": "",
+  "tg": "",
+  "photo": "photos/backstage-union.jpg",
+  "kw": "Backstage Union Stage Craft Group волонтёры волонтерство концерты форумы мероприятия события площадка за кулисами бэкстейдж",
+  "dist": "esil",
+  "lat": 51.12242,
+  "lng": 71.42819,
+  "fit": "cover"
+ },
+ {
+  "id": "ffacd2611",
+  "cat": "vol",
+  "slug": "freeflow-academy",
+  "verified": true,
+  "beginner": true,
+  "featured": false,
+  "free": true,
+  "checked": "2026-11-23",
+  "name": {
+   "ru": "FreeFlow Academy",
+   "kz": "FreeFlow Academy",
+   "en": "FreeFlow Academy"
+  },
+  "tag": {
+   "ru": "Волонтёры-наставники бесплатно занимаются с детьми с особыми образовательными потребностями и воспитанниками центров поддержки детей",
+   "kz": "Ерікті тәлімгерлер ерекше білім беру қажеттіліктері бар балалармен және балаларды қолдау орталықтарының тәрбиеленушілерімен тегін сабақ өткізеді",
+   "en": "Volunteer mentors run free lessons for children with special educational needs and children from support centres"
+  },
+  "about": {
+   "ru": "FreeFlow Academy — волонтёрская инициатива в Астане. Команда бесплатно занимается с детьми с особыми образовательными потребностями (ООП) и воспитанниками центров поддержки детей.\n\nЧто делаем:\n— регулярные занятия по школьным предметам (английский, математика и другие) и творческим дисциплинам — индивидуально и в мини-группах, в основном онлайн;\n— выездные мастер-классы на разных площадках Астаны;\n— подстраиваем материалы под темп и особенности каждого ребёнка;\n— наставничество: помогаем детям общаться, учиться дальше и верить в себя.\n\nСейчас набираем волонтёров-преподавателей от 16 лет. Опыт преподавания не нужен: команда обучает с нуля и помогает с программой. Напишите в Instagram — расскажем, как присоединиться.",
+   "kz": "FreeFlow Academy — Астанадағы еріктілер бастамасы. Команда ерекше білім беру қажеттіліктері (ЕБҚ) бар балалармен және балаларды қолдау орталықтарының тәрбиеленушілерімен тегін айналысады.\n\nНе істейміз:\n— мектеп пәндері (ағылшын тілі, математика және т.б.) мен шығармашылық бойынша тұрақты сабақтар — жеке және шағын топпен, негізінен онлайн;\n— Астананың түрлі алаңдарында шеберлік сыныптары;\n— материалдарды әр баланың қарқыны мен ерекшелігіне бейімдейміз;\n— тәлімгерлік: балаларға қарым-қатынас жасауға, оқуды жалғастыруға және өзіне сенуге көмектесеміз.\n\nҚазір 16 жастан бастап ерікті-оқытушыларды жинап жатырмыз. Сабақ беру тәжірибесі қажет емес: команда нөлден үйретеді және бағдарламамен көмектеседі. Instagram-ға жазыңыз — қалай қосылуға болатынын айтамыз.",
+   "en": "FreeFlow Academy is a volunteer initiative in Astana. The team runs free lessons for children with special educational needs (SEN) and children from support centres.\n\nWhat we do:\n— regular lessons in school subjects (English, maths and more) and creative subjects, one-to-one and in small groups, mostly online;\n— workshops at venues around Astana;\n— adapt materials to each child's pace and needs;\n— mentoring: helping children communicate, keep learning and believe in themselves.\n\nWe are recruiting volunteer teachers aged 16+. No teaching experience needed: the team trains you from scratch and helps with the programme. Message us on Instagram to find out how to join."
+  },
+  "age": "16+",
+  "cost": {
+   "ru": "Бесплатно",
+   "kz": "Тегін",
+   "en": "Free"
+  },
+  "sched": {
+   "ru": "Расписание — у команды в Instagram",
+   "kz": "Кесте — командадан Instagram арқылы",
+   "en": "Ask the team on Instagram for the schedule"
+  },
+  "addr": {
+   "ru": "Астана · занятия в основном онлайн, мастер-классы — на разных площадках города",
+   "kz": "Астана · сабақтар негізінен онлайн, шеберлік сыныптары — қаланың түрлі алаңдарында",
+   "en": "Astana · lessons mostly online, workshops at venues around the city"
+  },
+  "langs": {
+   "ru": "Русский, казахский, английский — зависит от предмета и запроса ученика",
+   "kz": "Орыс, қазақ, ағылшын тілдері — пәнге және оқушының сұранысына байланысты",
+   "en": "Russian, Kazakh, English — depends on the subject and the student"
+  },
+  "tel": "",
+  "ig": "freeflow.kz",
+  "tg": "",
+  "photo": "photos/freeflow-academy.jpg",
+  "kw": "ООП особые дети инклюзия наставничество наставник волонтёр преподаватель репетитор английский математика детский дом центр поддержки детей FreeFlow Free Flow онлайн для новичков без опыта"
  }
 ]
