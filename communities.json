@@ -52,58 +52,6 @@
   "fit": "cover"
  },
  {
-  "id": "umupw0lcj",
-  "cat": "vol",
-  "slug": "qadam-volunteers",
-  "verified": true,
-  "beginner": true,
-  "featured": false,
-  "checked": "2026-10-01",
-  "name": {
-   "ru": "Qadam Volunteers",
-   "kz": "Qadam Volunteers",
-   "en": "Qadam Volunteers"
-  },
-  "tag": {
-   "ru": "Объединяем волонтёров для участия в крупных международных, культурных, спортивных и образовательных мероприятиях.",
-   "kz": "Ірі халықаралық, мәдени, спорттық және білім беру іс-шараларына қатысу үшін еріктілерді біріктіреміз.",
-   "en": "We bring volunteers together to take part in major international, cultural, sports and educational events."
-  },
-  "about": {
-   "ru": "Кто может прийти?\nЖдём всех активных ребят, которым интересны новый опыт и новое окружение.\n\nКак проходит первая встреча?\nНа первой встрече мы знакомимся друг с другом и рассказываем о Qadam, будущих проектах и возможностях.\n\nМожно ли прийти одному?\nКонечно! Даже если у тебя нет знакомых, приходи один — познакомишься с новыми людьми и станешь частью Qadam. 🤍",
-   "kz": "Кімдер келе алады?\nБелсенді, жаңа тәжірибе мен ортаға қызығушылық танытатын жастардың барлығын күтеміз.\n\nАлғашқы кездесу қалай өтеді?\nАлғашқы кездесуде бір-бірімізбен танысып, Qadam туралы, алдағы жобалар мен мүмкіндіктер туралы сөйлесеміз.\n\nЖалғыз келуге бола ма?\nӘрине! Таныстарың болмаса да, жалғыз келе бер — жаңа адамдармен бірге танысып, Qadam-ның бір бөлігі боласың. 🤍",
-   "en": "Who can join?\nWe welcome all active young people who are curious about new experiences and new surroundings.\n\nWhat happens at the first meeting?\nAt the first meeting we get to know each other and talk about Qadam, upcoming projects and opportunities.\n\nCan I come alone?\nOf course! Even if you don’t know anyone, come on your own — you’ll meet new people and become part of Qadam. 🤍"
-  },
-  "age": "14-20",
-  "cost": {
-   "ru": "Бесплатное",
-   "kz": "Тегін",
-   "en": "Free"
-  },
-  "sched": {
-   "ru": "Время встреч и мероприятий зависит от проекта. О датах и времени мы заранее сообщаем в наших социальных сетях и чатах.",
-   "kz": "Кездесулер мен іс-шаралардың уақыты жобаға байланысты. Күні мен уақытын әлеуметтік желілерде және чаттарда алдын ала хабарлаймыз.",
-   "en": "Meeting and event times depend on the project. We announce dates and times in advance on our social media and in our chats."
-  },
-  "addr": {
-   "ru": "—",
-   "kz": "—",
-   "en": "—"
-  },
-  "langs": {
-   "ru": "Русский, Казахский, Английский",
-   "kz": "Орыс, қазақ, ағылшын тілдері",
-   "en": "Russian, Kazakh, English"
-  },
-  "tel": "+7 702 495 41 80",
-  "ig": "akniymsol",
-  "tg": "akniymsol",
-  "photo": "photos/qadam-volunteers.jpg",
-  "lat": 51.12823,
-  "lng": 71.43049,
-  "kw": "akniymsol волонтерство Qadam Volunteers"
- },
- {
   "id": "open-dvorets-shkolnikov-al-farabi",
   "cat": "eng",
   "slug": "dvorets-shkolnikov-al-farabi",
@@ -316,7 +264,8 @@
    }
   ],
   "web": "https://dvorets.edu.kz/ru/",
-  "fit": "cover"
+  "fit": "cover",
+  "pin": 4
  },
  {
   "id": "open-tsentr-tehnicheskogo-tvorchestva",
@@ -1067,7 +1016,7 @@
   "fit": "cover",
   "kw": "JAS Volunteers Jas Жас волонтёры волонтерство соцпомощь социальная помощь образование ивенты мероприятия экология Earth Ambassadors",
   "theme": "burgundy",
-  "pin": 2
+  "pin": 3
  },
  {
   "id": "istna2611",
@@ -1186,7 +1135,7 @@
   "photo": "photos/jenis-jastary.jpg",
   "fit": "cover",
   "kw": "Жеңіс жастары Jenis Jastary Zhenis Жениc ФК Жеңіс футбольный клуб футбол волонтерство волонтеры матчи стадион STAFF ивенты болельщики",
-  "pin": 1
+  "pin": 2
  },
  {
   "id": "onsit2911",
@@ -1366,7 +1315,60 @@
   "photo": "photos/mymun.jpg",
   "fit": "cover",
   "kw": "mymun MyMUN Model UN MUN модель ООН конференции дебаты дипломатия делегат chair председатель английский международные конференции Астана",
-  "theme": "ocean"
+  "theme": "ocean",
+  "pin": 1
+ },
+ {
+  "id": "umupw0lcj",
+  "cat": "vol",
+  "slug": "qadam-volunteers",
+  "verified": true,
+  "beginner": true,
+  "featured": false,
+  "checked": "2026-10-01",
+  "name": {
+   "ru": "Qadam Volunteers",
+   "kz": "Qadam Volunteers",
+   "en": "Qadam Volunteers"
+  },
+  "tag": {
+   "ru": "Объединяем волонтёров для участия в крупных международных, культурных, спортивных и образовательных мероприятиях.",
+   "kz": "Ірі халықаралық, мәдени, спорттық және білім беру іс-шараларына қатысу үшін еріктілерді біріктіреміз.",
+   "en": "We bring volunteers together to take part in major international, cultural, sports and educational events."
+  },
+  "about": {
+   "ru": "Кто может прийти?\nЖдём всех активных ребят, которым интересны новый опыт и новое окружение.\n\nКак проходит первая встреча?\nНа первой встрече мы знакомимся друг с другом и рассказываем о Qadam, будущих проектах и возможностях.\n\nМожно ли прийти одному?\nКонечно! Даже если у тебя нет знакомых, приходи один — познакомишься с новыми людьми и станешь частью Qadam. 🤍",
+   "kz": "Кімдер келе алады?\nБелсенді, жаңа тәжірибе мен ортаға қызығушылық танытатын жастардың барлығын күтеміз.\n\nАлғашқы кездесу қалай өтеді?\nАлғашқы кездесуде бір-бірімізбен танысып, Qadam туралы, алдағы жобалар мен мүмкіндіктер туралы сөйлесеміз.\n\nЖалғыз келуге бола ма?\nӘрине! Таныстарың болмаса да, жалғыз келе бер — жаңа адамдармен бірге танысып, Qadam-ның бір бөлігі боласың. 🤍",
+   "en": "Who can join?\nWe welcome all active young people who are curious about new experiences and new surroundings.\n\nWhat happens at the first meeting?\nAt the first meeting we get to know each other and talk about Qadam, upcoming projects and opportunities.\n\nCan I come alone?\nOf course! Even if you don’t know anyone, come on your own — you’ll meet new people and become part of Qadam. 🤍"
+  },
+  "age": "14-20",
+  "cost": {
+   "ru": "Бесплатное",
+   "kz": "Тегін",
+   "en": "Free"
+  },
+  "sched": {
+   "ru": "Время встреч и мероприятий зависит от проекта. О датах и времени мы заранее сообщаем в наших социальных сетях и чатах.",
+   "kz": "Кездесулер мен іс-шаралардың уақыты жобаға байланысты. Күні мен уақытын әлеуметтік желілерде және чаттарда алдын ала хабарлаймыз.",
+   "en": "Meeting and event times depend on the project. We announce dates and times in advance on our social media and in our chats."
+  },
+  "addr": {
+   "ru": "—",
+   "kz": "—",
+   "en": "—"
+  },
+  "langs": {
+   "ru": "Русский, Казахский, Английский",
+   "kz": "Орыс, қазақ, ағылшын тілдері",
+   "en": "Russian, Kazakh, English"
+  },
+  "tel": "+7 702 495 41 80",
+  "ig": "akniymsol",
+  "tg": "akniymsol",
+  "photo": "photos/qadam-volunteers.jpg",
+  "lat": 51.12823,
+  "lng": 71.43049,
+  "kw": "akniymsol волонтерство Qadam Volunteers"
  },
  {
   "id": "bstgu2611",
