@@ -49,7 +49,8 @@
   "photo": "photos/tumar-global.jpg",
   "kw": "Волонтерство друзья Tumar",
   "theme": "navy",
-  "fit": "cover"
+  "fit": "cover",
+  "added": "2026-10-01"
  },
  {
   "id": "open-dvorets-shkolnikov-al-farabi",
@@ -127,7 +128,8 @@
     "n": "Акимат Астаны, gov.kz",
     "u": "https://www.gov.kz/memleket/entities/astana/press/news/details/532145?lang=ru"
    }
-  ]
+  ],
+  "added": "2026-11-04"
  },
  {
   "id": "open-debatnye-kluby-shkol-astany",
@@ -192,7 +194,8 @@
     "n": "Казинформ — республиканский турнир WSDC",
     "u": "https://www.inform.kz/ru/luchshih-spikerov-i-oratorov-vibrali-sredi-shkolnikov-kazahstana-f95dd3"
    }
-  ]
+  ],
+  "added": "2026-11-04"
  },
  {
   "id": "open-dvorets-shkolnikov-utemisova",
@@ -265,7 +268,8 @@
   ],
   "web": "https://dvorets.edu.kz/ru/",
   "fit": "cover",
-  "pin": 4
+  "pin": 4,
+  "added": "2026-11-04"
  },
  {
   "id": "open-tsentr-tehnicheskogo-tvorchestva",
@@ -332,7 +336,8 @@
     "n": "qosymsha.kz — реестр кружков Астаны",
     "u": "https://qosymsha.kz/ru/view/428"
    }
-  ]
+  ],
+  "added": "2026-11-04"
  },
  {
   "id": "open-tanym-nura",
@@ -399,7 +404,8 @@
     "n": "qosymsha.kz — реестр кружков Астаны",
     "u": "https://qosymsha.kz/ru/view/849"
    }
-  ]
+  ],
+  "added": "2026-11-04"
  },
  {
   "id": "open-tanym-art",
@@ -465,7 +471,8 @@
     "n": "qosymsha.kz — реестр кружков Астаны",
     "u": "https://qosymsha.kz/ru/view/973"
    }
-  ]
+  ],
+  "added": "2026-11-04"
  },
  {
   "id": "open-tanym-sport",
@@ -528,7 +535,8 @@
     "n": "qosymsha.kz — реестр кружков Астаны",
     "u": "https://qosymsha.kz/ru/view/974"
    }
-  ]
+  ],
+  "added": "2026-11-04"
  },
  {
   "id": "open-tsentr-turizma-i-kraevedeniya",
@@ -593,7 +601,8 @@
     "n": "qosymsha.kz — реестр кружков Астаны",
     "u": "https://qosymsha.kz/ru/view/429"
    }
-  ]
+  ],
+  "added": "2026-11-04"
  },
  {
   "id": "open-orken",
@@ -654,7 +663,8 @@
     "n": "qosymsha.kz — реестр кружков Астаны",
     "u": "https://qosymsha.kz/ru/view/424"
    }
-  ]
+  ],
+  "added": "2026-11-04"
  },
  {
   "id": "open-arka-alan",
@@ -715,7 +725,8 @@
     "n": "qosymsha.kz — реестр кружков Астаны",
     "u": "https://qosymsha.kz/ru/view/850"
    }
-  ]
+  ],
+  "added": "2026-11-04"
  },
  {
   "id": "open-debat-eli",
@@ -776,7 +787,8 @@
     "n": "debateli.kz — сайт фонда",
     "u": "https://debateli.kz"
    }
-  ]
+  ],
+  "added": "2026-11-04"
  },
  {
   "id": "open-american-corner-astana",
@@ -842,7 +854,8 @@
     "n": "Научная библиотека ЕНУ — страница центра",
     "u": "https://lib.enu.kz/en/page/about-us/library-divisions/information-and-resource-center-american-corner-and-maker-space-astana"
    }
-  ]
+  ],
+  "added": "2026-11-04"
  },
  {
   "id": "open-qazvolunteer",
@@ -901,7 +914,8 @@
     "n": "qazvolunteer.kz",
     "u": "https://qazvolunteer.kz/ru"
    }
-  ]
+  ],
+  "added": "2026-11-04"
  },
  {
   "id": "open-society-astana",
@@ -962,7 +976,8 @@
     "n": "Digital Business, 27.07.2026",
     "u": "https://digitalbusiness.kz/2026-07-27/shkolniki-iz-astani-sozdali-ekosistemu-dlya-podderzhki-podrostkov-kotorie-delayut-it-proekti/"
    }
-  ]
+  ],
+  "added": "2026-11-04"
  },
  {
   "id": "jasvl2511",
@@ -1016,7 +1031,8 @@
   "fit": "cover",
   "kw": "JAS Volunteers Jas Жас волонтёры волонтерство соцпомощь социальная помощь образование ивенты мероприятия экология Earth Ambassadors",
   "theme": "burgundy",
-  "pin": 3
+  "pin": 3,
+  "added": "2026-11-25"
  },
  {
   "id": "istna2611",
@@ -1078,7 +1094,8 @@
   "media": [
    "https://www.instagram.com/reel/DgAcfaBRwue/",
    "https://www.instagram.com/p/Df7Lgl2DAfG/"
-  ]
+  ],
+  "added": "2026-11-26"
  },
  {
   "id": "jenis2911",
@@ -1135,7 +1152,8 @@
   "photo": "photos/jenis-jastary.jpg",
   "fit": "cover",
   "kw": "Жеңіс жастары Jenis Jastary Zhenis Жениc ФК Жеңіс футбольный клуб футбол волонтерство волонтеры матчи стадион STAFF ивенты болельщики",
-  "pin": 2
+  "pin": 2,
+  "added": "2026-11-29"
  },
  {
   "id": "onsit2911",
@@ -1194,7 +1212,8 @@
   "photo": "photos/onsite.jpg",
   "fit": "cover",
   "kw": "OnSite онсайт волонтёры волонтерство мероприятия ивенты выставки EXPO форумы матчи фестивали регистрация навигация встреча гостей бейдж QR",
-  "theme": "midnight"
+  "theme": "midnight",
+  "added": "2026-11-30"
  },
  {
   "id": "idedu2911",
@@ -1249,7 +1268,8 @@
   "tg": "IDEduProject",
   "photo": "photos/idedu-project.jpg",
   "fit": "cover",
-  "kw": "IDEdu Project IDEdu айдиэду английский english ағылшын бесплатно волонтёрство волонтерство преподавание менторство медиа сертификат портфолио онлайн 9 10 11 класс idedu_2026 IELTS"
+  "kw": "IDEdu Project IDEdu айдиэду английский english ағылшын бесплатно волонтёрство волонтерство преподавание менторство медиа сертификат портфолио онлайн 9 10 11 класс idedu_2026 IELTS",
+  "added": "2026-11-29"
  },
  {
   "id": "mymun3011",
@@ -1316,7 +1336,8 @@
   "fit": "cover",
   "kw": "mymun MyMUN Model UN MUN модель ООН конференции дебаты дипломатия делегат chair председатель английский международные конференции Астана",
   "theme": "ocean",
-  "pin": 1
+  "pin": 1,
+  "added": "2026-11-30"
  },
  {
   "id": "umupw0lcj",
@@ -1368,7 +1389,8 @@
   "photo": "photos/qadam-volunteers.jpg",
   "lat": 51.12823,
   "lng": 71.43049,
-  "kw": "akniymsol волонтерство Qadam Volunteers"
+  "kw": "akniymsol волонтерство Qadam Volunteers",
+  "added": "2026-10-02"
  },
  {
   "id": "bstgu2611",
@@ -1423,7 +1445,8 @@
   "dist": "esil",
   "lat": 51.12242,
   "lng": 71.42819,
-  "fit": "cover"
+  "fit": "cover",
+  "added": "2026-11-24"
  },
  {
   "id": "ffacd2611",
@@ -1474,6 +1497,7 @@
   "ig": "freeflow.kz",
   "tg": "",
   "photo": "photos/freeflow-academy.jpg",
-  "kw": "ООП особые дети инклюзия наставничество наставник волонтёр преподаватель репетитор английский математика детский дом центр поддержки детей FreeFlow Free Flow онлайн для новичков без опыта"
+  "kw": "ООП особые дети инклюзия наставничество наставник волонтёр преподаватель репетитор английский математика детский дом центр поддержки детей FreeFlow Free Flow онлайн для новичков без опыта",
+  "added": "2026-11-24"
  }
 ]

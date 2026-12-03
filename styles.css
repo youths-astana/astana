@@ -1774,3 +1774,101 @@ html[data-screen="club"][data-card-theme="ocean"] body { background-color: #F6FA
 .priv-link { display: inline-block; margin: 6px 0 2px; font-size: 13.5px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
 .priv-link:hover { color: var(--accent-dk) }
 .cd-req .priv-link { color: inherit; opacity: .8 }
+
+/* ---------- Сохранённые, «Новое», дедлайны на главной, «Следить за новыми» (3.12.2026) ---------- */
+/* Закладки в шапке: значок с числом, появляется после первого «Сохранить». */
+.nav-saved { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 12px 0 10px; margin-left: 2px; border-radius: 999px; background: var(--accent-bg); color: var(--accent-dk); font-size: 13.5px; font-weight: 700; white-space: nowrap; transition: background .15s, color .15s }
+.nav-saved[hidden] { display: none }
+.nav-saved:hover, .nav-saved[aria-current="page"] { background: var(--accent); color: #fff }
+.nav-saved .ic-svg { width: 17px; height: 17px; flex: none }
+
+/* «Новое» — малиновая метка: не спорит ни с золотым «Лучшим», ни с зелёным «Бесплатно». */
+.m.new { background: #FDE7EF; color: #A3204D }
+.m.new .ic-svg { flex: none }
+.club-fav { position: absolute; right: 12px; bottom: 12px; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgb(255 255 255 / .94); color: var(--accent-dk); box-shadow: 0 2px 8px rgb(16 34 92 / .16) }
+
+/* Кнопка «Сохранить» на странице сообщества — в гамме карточки. */
+.cp-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px }
+.cp-save { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 18px 0 14px; border: 0; border-radius: 999px; background: #fff; color: var(--c-700); font-size: 14.5px; font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--c-300); cursor: pointer; transition: background .15s, color .15s, box-shadow .15s, transform .15s var(--ease) }
+.cp-save:hover { background: var(--c-50) }
+.cp-save:active { transform: scale(.97) }
+.cp-save[aria-pressed="true"] { background: var(--c-700); color: #fff; box-shadow: none }
+.cp-save .ic-svg { flex: none }
+.cp-acts .m.new { min-height: 32px; padding: 4px 12px; border-radius: 10px; font-size: 13.5px }
+.cp-page.t-navy .cp-save[aria-pressed="true"] { background: #D8C090; color: #00325C }
+.cp-page.t-midnight .cp-save { background: rgb(147 186 255 / .08); color: #C9DBFF; box-shadow: inset 0 0 0 1.5px rgb(147 186 255 / .35) }
+.cp-page.t-midnight .cp-save:hover { background: rgb(147 186 255 / .16) }
+.cp-page.t-midnight .cp-save[aria-pressed="true"] { background: #93BAFF; color: #071426; box-shadow: none }
+
+/* Полоса на главной: новое с прошлого визита + ближайшие дедлайны. */
+.hp-strip { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 26px }
+.hp-strip > * { min-width: 0 }
+.since { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 14px; border-radius: var(--r-l); background: #FFF2F6; box-shadow: inset 0 0 0 1px #F7D5E1 }
+.since-h { display: inline-flex; align-items: center; gap: 7px; margin: 0; font-size: 14px; font-weight: 700; color: #A3204D }
+.since-h .ic-svg { flex: none }
+.since-list { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0 }
+.since-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; max-width: 100%; padding: 0 14px 0 11px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 13.5px; font-weight: 600; box-shadow: 0 1px 2px rgb(16 34 92 / .06), 0 4px 12px rgb(16 34 92 / .06); transition: transform .15s var(--ease), color .15s }
+.since-chip:hover { color: var(--accent-dk); transform: translateY(-1px) }
+.since-chip .ic-svg { flex: none; color: oklch(0.5 0.15 var(--h)) }
+.since-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 240px }
+.since-chip.ct .ic-svg { color: var(--gold-dk) }
+.since-chip.more { color: var(--muted) }
+.dl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px }
+.dl-h { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(19px, 2.6vw, 24px); line-height: 1.15; letter-spacing: -0.03em }
+.dl-all { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; font-size: 14px; font-weight: 600; color: var(--accent-dk); white-space: nowrap }
+.dl-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+.dl-card { position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; overflow: hidden; padding: 15px 14px 12px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--card); color: var(--ink); box-shadow: var(--sh-1); transition: transform .2s var(--ease), box-shadow .2s var(--ease) }
+.dl-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, oklch(0.62 0.16 var(--h)), oklch(0.74 0.13 calc(var(--h) + 40))) }
+.dl-card:hover { transform: translateY(-2px); box-shadow: var(--sh-2); color: var(--ink) }
+.dl-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0 }
+.dl-type { display: inline-flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; font-size: 12px; font-weight: 700; color: oklch(0.45 0.14 var(--h)); white-space: nowrap; text-overflow: ellipsis }
+.dl-type .ic-svg { flex: none }
+.dl-new, .ct-new { display: inline-flex; align-items: center; gap: 4px; flex: none; padding: 2px 8px; border-radius: 999px; background: #FDE7EF; color: #A3204D; font-size: 11.5px; font-weight: 700 }
+.dl-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15.5px; font-weight: 700; line-height: 1.3 }
+.dl-due { display: grid; gap: 1px; margin-top: auto; padding: 7px 10px 8px; border-radius: 12px; background: var(--accent-bg); color: var(--accent-dk) }
+.dl-due b { font-size: 14.5px; line-height: 1.25 }
+.dl-due span { font-size: 12.5px; line-height: 1.3; opacity: .92 }
+.dl-due.due-hot { background: #FDECEA; color: #B42318 }
+.dl-due.due-warm { background: #FFF4E0; color: #94560A }
+@media (max-width: 759px) {
+  .hp-strip { padding-top: 20px }
+  .dl-list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(232px, 78%); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 18px; margin: 0 -18px; padding: 2px 18px 8px; scrollbar-width: none }
+  .since { display: grid; gap: 10px; padding: 12px 0 12px 14px }
+  .since-h { padding-right: 14px }
+  .since-list { flex-wrap: nowrap; overflow-x: auto; margin-left: -14px; padding: 2px 14px 4px; scroll-padding-inline: 14px; scrollbar-width: none }
+  .since-list::-webkit-scrollbar { display: none }
+  .since-chip { flex: none }
+  .since-chip span { max-width: 200px }
+  .dl-list::-webkit-scrollbar { display: none }
+  .dl-card { scroll-snap-align: start }
+}
+
+/* Конкурс, до которого доехали с главной, коротко подсвечивается. */
+.ct-card.flash { animation: ct-flash 2.2s var(--ease) }
+@keyframes ct-flash {
+  0%, 45% { box-shadow: 0 0 0 4px #FFD166, 0 26px 50px -22px rgb(0 0 0 / .6) }
+  100% { box-shadow: 0 18px 40px -20px rgb(0 0 0 / .55) }
+}
+
+/* «Следить за новыми». */
+.follow { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; padding: 20px 22px; border-radius: var(--r-xl); background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%); color: #fff }
+.follow-ic { display: grid; place-items: center; flex: none; width: 50px; height: 50px; border-radius: 15px; background: rgb(255 255 255 / .12); color: #CFE0FF }
+.follow-txt { flex: 1 1 240px; min-width: 0 }
+.follow-txt h2 { margin: 0 0 4px; font-family: var(--display); font-weight: 600; font-size: clamp(18px, 2.6vw, 22px); letter-spacing: -0.025em }
+.follow-txt p { margin: 0; font-size: 14.5px; color: rgb(255 255 255 / .78) }
+.follow-btns { display: flex; flex-wrap: wrap; gap: 8px }
+.follow-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 46px; padding: 0 18px 0 14px; border-radius: 999px; background: #fff; color: var(--navy); font-size: 14.5px; font-weight: 700; transition: background .15s, transform .15s var(--ease) }
+.follow-btn:hover { background: var(--accent-bg); color: var(--navy); transform: translateY(-1px) }
+.ct .follow { margin-top: 26px; border: 1px solid rgb(255 255 255 / .14); background: rgb(22 40 104 / .88) }
+
+/* Страница «Сохранённые». */
+.saved-head { margin: 4px 0 22px }
+.saved-h { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(26px, 4.4vw, 38px); line-height: 1.1; letter-spacing: -0.035em }
+.saved-h .ic-svg { flex: none; color: var(--accent) }
+.saved-n { display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding: 0 9px; border-radius: 999px; background: var(--accent-bg); color: var(--accent-dk); font-family: "Golos Text", system-ui, sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 0 }
+.saved-p { max-width: 620px; margin: 10px 0 0; color: var(--muted) }
+/* Значок «Сохранённые» в тёмной шапке карточек Tumar (navy) и OnSite (midnight). */
+html[data-screen="club"][data-card-theme="navy"] .nav-saved { background: rgb(255 255 255 / .1); color: #fff }
+html[data-screen="club"][data-card-theme="navy"] .nav-saved:hover { background: #fff; color: #00325C }
+html[data-screen="club"][data-card-theme="midnight"] .nav-saved { background: rgb(147 186 255 / .12); color: #C9DBFF }
+html[data-screen="club"][data-card-theme="midnight"] .nav-saved:hover { background: #93BAFF; color: #071426 }

@@ -42,7 +42,8 @@
         }
       ],
       "url": "https://local-nomad.vercel.app/",
-      "src": "balamap"
+      "src": "balamap",
+      "added": "2026-11-23"
     },
     {
       "id": "kysn",
@@ -79,7 +80,8 @@
         }
       ],
       "url": "https://instagram.com/kysn.kz",
-      "src": "balamap"
+      "src": "balamap",
+      "added": "2026-11-23"
     },
     {
       "id": "cassconf-2027",
@@ -112,7 +114,8 @@
         }
       ],
       "url": "https://caass-edu.github.io/CASSResearchConference2027/",
-      "src": "balamap"
+      "src": "balamap",
+      "added": "2026-11-23"
     },
     {
       "id": "nfte-wsi",
@@ -141,7 +144,8 @@
         }
       ],
       "url": "https://innovation.nfte.com/",
-      "src": "balamap"
+      "src": "balamap",
+      "added": "2026-11-23"
     },
     {
       "id": "yygs-2027",
@@ -179,7 +183,8 @@
         "kz": "Нью-Йорк уақытымен 23:59-ға дейін — Астанада бұл 7 қаңтар, 09:59.",
         "en": "Closes 11:59 pm New York time — 9:59 am on 7 January in Astana."
       },
-      "url": "https://globalscholars.yale.edu/how-apply/application-deadlines"
+      "url": "https://globalscholars.yale.edu/how-apply/application-deadlines",
+      "added": "2026-11-23"
     },
     {
       "id": "diana-award-2027",
@@ -213,7 +218,8 @@
         "en": "Closes 5 pm UK time — 10 pm in Astana. Self-nominations are not accepted."
       },
       "url": "https://diana-award.org.uk/award/nomination-centre/",
-      "src": "balamap"
+      "src": "balamap",
+      "added": "2026-11-23"
     },
     {
       "id": "izho-2027",
@@ -250,7 +256,8 @@
         "kz": "Математика, физика не информатика мұғалімінен мектебіңнің командасы баратынын сұра.",
         "en": "Ask your maths, physics or CS teacher whether your school is sending a team."
       },
-      "url": "https://izho.kz/"
+      "url": "https://izho.kz/",
+      "added": "2026-11-23"
     },
     {
       "id": "diamond-challenge-2027",
@@ -283,7 +290,8 @@
         "kz": "Нью-Йорк уақытымен 17:00-ге дейін — Астанада 15 қаңтар, 03:00.",
         "en": "Closes 5 pm New York time — 3 am on 15 January in Astana."
       },
-      "url": "https://horn.udel.edu/deadlines2627"
+      "url": "https://horn.udel.edu/deadlines2627",
+      "added": "2026-11-23"
     },
     {
       "id": "blue-ocean-2027",
@@ -311,7 +319,8 @@
           "d": "2027-02-21"
         }
       ],
-      "url": "https://blueoceancompetition.org/"
+      "url": "https://blueoceancompetition.org/",
+      "added": "2026-11-23"
     },
     {
       "id": "swift-student-challenge-2027",
@@ -349,7 +358,8 @@
         "en": "Before it opens, Apple runs free online sessions on 10 December, 14 January and 4 February."
       },
       "url": "https://developer.apple.com/swift-student-challenge/",
-      "src": "balamap"
+      "src": "balamap",
+      "added": "2026-11-23"
     },
     {
       "id": "technovation-girls-2027",
@@ -381,7 +391,8 @@
           "d": "2027-05-05"
         }
       ],
-      "url": "https://technovationchallenge.org/get-involved/students/"
+      "url": "https://technovationchallenge.org/get-involved/students/",
+      "added": "2026-11-23"
     },
     {
       "id": "battlecode-2027",
@@ -418,7 +429,8 @@
           "to": "2027-01-31"
         }
       ],
-      "url": "https://battlecode.org/"
+      "url": "https://battlecode.org/",
+      "added": "2026-11-29"
     },
     {
       "id": "earth-prize-2027",
@@ -459,7 +471,8 @@
         "kz": "Командаларға The Earth Foundation-ның Discord қауымдастығындағы тәлімгерлер көмектеседі.",
         "en": "Mentors support teams in The Earth Foundation's Discord community."
       },
-      "url": "https://www.theearthprize.org/competition"
+      "url": "https://www.theearthprize.org/competition",
+      "added": "2026-11-29"
     },
     {
       "id": "bl4s-2027",
@@ -492,7 +505,8 @@
         "kz": "Өтінімдер 2026 жылғы желтоқсаннан қабылданады. Жеңімпаздардың жол мен тұру шығынын төлейді; командаларға онлайн-кездесулер өтеді.",
         "en": "Proposals open in December 2026. Winners' travel and accommodation are covered; online events run for teams."
       },
-      "url": "https://beamlineforschools.cern/"
+      "url": "https://beamlineforschools.cern/",
+      "added": "2026-11-29"
     },
     {
       "id": "purple-comet-2027",
@@ -526,7 +540,8 @@
         "kz": "Команданы ересек жетекші — мұғалім немесе ата-ана тіркейді.",
         "en": "An adult supervisor — a teacher or parent — registers the team."
       },
-      "url": "https://purplecomet.org/information"
+      "url": "https://purplecomet.org/information",
+      "added": "2026-11-29"
     }
   ]
 }

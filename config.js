@@ -14,6 +14,13 @@ window.QOSYL_CONFIG = {
   // false = the link is hidden; the panel still opens at <site>#/add
   creatorLink: false,
 
+  // Кнопка «Следить за новыми» (главная, «Конкурсы», «Сохранённые»): аккаунты самого Qosyl.
+  // Пиши ник без @, например instagram: 'qosyl.club'. Пусто — кнопка спрятана.
+  follow: {
+    instagram: '',
+    telegram: ''
+  },
+
   // Заявки «перезвоните мне» со страниц лагерей (#/camps/<программа>).
   // Если action пустой, заявка открывается в WhatsApp организатора. Форма подключена 29.11.2026.
   // Форму создаёт скрипт launch-kit/google-form-zayavki-lagerya.gs — он же печатает,

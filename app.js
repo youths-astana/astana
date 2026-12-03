@@ -14,6 +14,8 @@
   var LANG_KEY = 'youths.lang';
   var REPORT_KEY = 'youths.reported';
   var DRAFT_KEY = 'qosyl.join.v1'; // черновик заявки организатора
+  var SAVED_KEY = 'qosyl.saved';   // сохранённые сообщества — только в этом браузере
+  var SEEN_KEY = 'qosyl.seen';     // день прошлого визита — для метки «Новое»
   var LANGS = [{ id: 'ru', label: 'РУ', html: 'ru' }, { id: 'kz', label: 'ҚАЗ', html: 'kk' }, { id: 'en', label: 'EN', html: 'en' }];
   var CENTER = [51.128, 71.43];
 
@@ -163,7 +165,11 @@
     photo: '<rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-4.5 3.5 3 2.5-2 5 4"/>',
     filter: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
     flame: '<path d="M12 21c-3.7 0-6.5-2.6-6.5-6.2 0-3.3 2.3-5.2 3.6-7.6.5 1.5 1.4 2.5 2.5 3.1.3-2.8 1.6-5.3 3.7-7.1-.2 2.8.9 4.8 2.2 6.6.8 1.1 1.5 2.4 1.5 4.1 0 4.2-3 7.1-7 7.1z"/>',
-    cal: '<rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/><path d="M12 13.5v4M10 15.5h4"/>'
+    cal: '<rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10.5h16M8.5 3.5v4M15.5 3.5v4"/><path d="M12 13.5v4M10 15.5h4"/>',
+    // Закладка, а не сердце: сердце уже занято «Волонтёрством».
+    bookmark: '<path d="M7.5 3.5h9A1.5 1.5 0 0 1 18 5v15.5l-6-4.2-6 4.2V5a1.5 1.5 0 0 1 1.5-1.5z"/>',
+    bookmarkf: '<path fill="currentColor" d="M7.5 3.5h9A1.5 1.5 0 0 1 18 5v15.5l-6-4.2-6 4.2V5a1.5 1.5 0 0 1 1.5-1.5z"/>',
+    bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>'
   };
   function icon(name, size) {
     var s = size || 22;
@@ -224,8 +230,72 @@
     join: loadDraft(),   // заявка организатора с сайта (#/join)
     joinStep: 0,
     joinErr: {},
-    joinStatus: ''       // '' | 'sending' | 'sent' | 'fail'
+    joinStatus: '',      // '' | 'sending' | 'sent' | 'fail'
+    saved: (function () { var s = load(SAVED_KEY, []); return Array.isArray(s) ? s.filter(function (x) { return typeof x === 'string'; }) : []; })(),
+    ctFocus: null        // конкурс, к которому надо доехать на странице «Конкурсы» (#/contests/<id>)
   };
+
+  // ---------- «новое с прошлого визита» ----------
+  // Браузер помнит день прошлого захода (localStorage). Всё, что появилось на сайте
+  // позже (поле added у сообществ и конкурсов), помечаем «Новое». Порог на этот заход
+  // держим в sessionStorage: перезагрузка — в том числе ради новой версии сайта — его
+  // не сдвигает. В первый визит не помечаем ничего: новым было бы всё.
+  var SINCE = (function () {
+    var since = null;
+    try { since = window.sessionStorage.getItem('qosyl.since'); } catch (e) {}
+    if (since !== null) return since;
+    var prev = load(SEEN_KEY, '');
+    since = typeof prev === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(prev) ? prev : '';
+    try { window.sessionStorage.setItem('qosyl.since', since); } catch (e) {}
+    save(SEEN_KEY, today());
+    return since;
+  })();
+  function isNewIso(iso) { return !!(SINCE && iso && iso > SINCE); }
+  function isNew(c) { return isNewIso(c.added); }
+
+  // ---------- сохранённые ----------
+  // Закладки без регистрации: список адресов карточек в этом браузере, новые — в начало.
+  function isSaved(c) { return !!c && state.saved.indexOf(c.slug) !== -1; }
+  function savedClubs() { return state.saved.map(function (s) { return findClub(s); }).filter(Boolean); }
+  function toggleSaved(slug) {
+    var c = findClub(slug);
+    if (!c) return null;
+    var i = state.saved.indexOf(c.slug), on = i === -1;
+    if (on) state.saved.unshift(c.slug); else state.saved.splice(i, 1);
+    save(SAVED_KEY, state.saved);
+    statsSend({ path: 'saved/' + (on ? 'add' : 'remove') + '/' + c.slug, title: c.name.ru + (on ? ' — сохранили' : ' — убрали из сохранённых'), event: true });
+    return on;
+  }
+  function favInner(on, T) { return icon(on ? 'bookmarkf' : 'bookmark', 19) + '<span>' + esc(on ? T.fav_on : T.fav_add) + '</span>'; }
+  function syncSavedNav() {
+    var a = document.getElementById('nav-saved');
+    if (!a) return;
+    var T = STR[state.lang], n = CLUBS.length ? savedClubs().length : state.saved.length;
+    a.hidden = !n;
+    a.innerHTML = icon('bookmarkf', 18) + '<span class="n">' + n + '</span>';
+    a.setAttribute('aria-label', T.nav_saved + ': ' + n);
+    a.title = T.nav_saved;
+    if (route().screen === 'saved') a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  }
+
+  // ---------- «Следить за новыми» ----------
+  // Аккаунты Qosyl задаются в config.js (follow). Пока ника нет, блок не показываем.
+  function followLinks() {
+    var f = CFG.follow || {}, out = [];
+    var ig = String(f.instagram || '').trim().replace(/^@/, ''), tg = String(f.telegram || '').trim().replace(/^@/, '');
+    if (/^[A-Za-z0-9._]{1,30}$/.test(ig)) out.push(['instagram', 'https://instagram.com/' + ig, 'ig', 'Instagram']);
+    if (/^[A-Za-z0-9_]{4,32}$/.test(tg)) out.push(['telegram', 'https://t.me/' + tg, 'tg', 'Telegram']);
+    return out;
+  }
+  function followHTML(where) {
+    var links = followLinks(), T = STR[state.lang];
+    if (!links.length) return '';
+    return '<section class="follow" data-reveal><span class="follow-ic">' + icon('bell', 24) + '</span>' +
+      '<div class="follow-txt"><h2>' + esc(T.follow_h) + '</h2><p>' + esc(T.follow_p) + '</p></div>' +
+      '<div class="follow-btns">' + links.map(function (l) {
+        return '<a class="follow-btn ' + l[0] + '" href="' + esc(l[1]) + '" target="_blank" rel="noopener" data-follow="' + l[0] + '/' + where + '">' + icon(l[2], 19) + esc(l[3]) + '</a>';
+      }).join('') + '</div></section>';
+  }
 
   function normalizeUser(u) {
     return {
@@ -439,7 +509,9 @@
     if (parts[0] === 'club' && parts[1]) return { screen: 'club', id: parts[1] };
     if (parts[0] === 'join') return { screen: 'join', id: parts[1] || '' };
     if (parts[0] === 'camps') return parts[1] ? { screen: 'camp', id: parts[1] } : { screen: 'camps' };
-    if (parts[0] === 'about' || parts[0] === 'map' || parts[0] === 'add' || parts[0] === 'catalog' || parts[0] === 'contests' || parts[0] === 'privacy') return { screen: parts[0] };
+    // #/contests/<id> — та же страница «Конкурсы», но с прокруткой к нужному конкурсу.
+    if (parts[0] === 'contests') return { screen: 'contests', id: parts[1] || '' };
+    if (parts[0] === 'about' || parts[0] === 'map' || parts[0] === 'add' || parts[0] === 'catalog' || parts[0] === 'privacy' || parts[0] === 'saved') return { screen: parts[0] };
     return { screen: 'home' };
   }
 
@@ -534,12 +606,14 @@
       '<span class="club-cover">' +
       (photo ? '<img src="' + esc(photo) + '" alt="" loading="lazy" decoding="async">' : coverArt(c)) +
       '<span class="club-cat">' + icon(c.cat, 16) + esc(catLabel(c.cat, L)) + '</span>' + alsoHTML +
+      (isSaved(c) ? '<span class="club-fav" role="img" aria-label="' + esc(T.fav_on) + '" title="' + esc(T.fav_on) + '">' + icon('bookmarkf', 17) + '</span>' : '') +
       '</span>' +
       '<span class="club-body">' +
       '<span class="club-name">' + esc(c.name[L]) + '</span>' +
       (c.tag[L] ? '<span class="club-tag">' + esc(c.tag[L]) + '</span>' : '') +
       (addr ? '<span class="club-addr">' + icon('pin', 14) + esc(addr) + '</span>' : '') +
       '<span class="club-meta">' +
+      (isNew(c) ? '<span class="m new">' + icon('spark', 13) + esc(T.new_badge) + '</span>' : '') +
       (c.featured ? '<span class="m best">' + STAR + esc(T.featured) + '</span>' : '') + marksHTML(c, T) +
       (d != null ? '<span class="m km">' + esc(kmText(d, L)) + '</span>' : '') +
       (c.age && c.age !== '—' ? '<span class="m">' + esc(c.age) + '</span>' : '') +
@@ -887,9 +961,68 @@
 
     // Сначала сам каталог, потом подбор и «как это работает»: за списком приходят,
     // а объяснения нужны тем, кто уже долистал до конца.
-    return '<div class="home">' + hero + catalog +
+    return '<div class="home">' + hero + '<div id="home-pulse">' + homePulseHTML() + '</div>' + catalog +
       (helper ? '<div class="sec wrap" data-reveal>' + helper + '</div>' : '') +
-      how + '<div class="sec wrap">' + ownBlock() + '</div></div>';
+      how + (followLinks().length ? '<div class="sec wrap">' + followHTML('home') + '</div>' : '') +
+      '<div class="sec wrap">' + ownBlock() + '</div></div>';
+  }
+
+  // Полоса под бренд-блоком: что появилось с прошлого визита и ближайшие дедлайны.
+  // Ради неё и возвращаются: каталог меняется медленно, а сроки идут каждую неделю.
+  function homePulseHTML() {
+    var L = state.lang, T = STR[L];
+    var newClubs = SINCE ? allClubs().filter(isNew).sort(function (a, b) { return String(b.added).localeCompare(String(a.added)); }) : [];
+    var live = liveContests();
+    var newCt = SINCE ? live.filter(function (x) { return isNewIso(x.c.added); }) : [];
+    var soon = live.filter(function (x) { return !x.m.closed; }).slice(0, 3);
+    if (!newClubs.length && !newCt.length && !soon.length) return '';
+    var since = '';
+    if (newClubs.length || newCt.length) {
+      var chips = newClubs.slice(0, 6).map(function (c) {
+        return '<a class="since-chip" href="#/club/' + esc(encodeURIComponent(c.slug)) + '" style="--h:' + hueOf(c.cat) + '">' + icon(c.cat, 15) + '<span>' + esc(c.name[L]) + '</span></a>';
+      });
+      if (newClubs.length > 6) chips.push('<a class="since-chip more" href="#/catalog">+' + (newClubs.length - 6) + '</a>');
+      if (newCt.length) chips.push('<a class="since-chip ct" href="#/contests">' + icon('trophy', 15) + '<span>' + esc('+' + newCt.length + ' ' + ctWord(newCt.length, L)) + '</span></a>');
+      since = '<div class="since"><p class="since-h">' + icon('spark', 16) + esc(T.since_h.replace('{d}', longDate(SINCE, L))) + '</p>' +
+        '<div class="since-list">' + chips.join('') + '</div></div>';
+    }
+    var dl = soon.length ? '<div class="dl"><div class="dl-head"><h2 class="dl-h">' + esc(T.dl_h) + '</h2>' +
+      '<a class="dl-all" href="#/contests">' + esc(T.dl_all) + icon('arrow', 15) + '</a></div>' +
+      '<div class="dl-list">' + soon.map(function (x) { return dlCardHTML(x, L, T); }).join('') + '</div></div>' : '';
+    return '<section class="hp-strip wrap" data-reveal>' + since + dl + '</section>';
+  }
+  function ctWord(n, L) {
+    if (!pluralRules[L]) pluralRules[L] = new Intl.PluralRules({ ru: 'ru', kz: 'kk', en: 'en' }[L]);
+    var T = STR[L];
+    return T['ct_w_' + pluralRules[L].select(n)] || T.ct_w_many;
+  }
+  // Короткая карточка дедлайна на главной: ведёт на «Конкурсы» и доезжает до своего конкурса.
+  function dlCardHTML(x, L, T) {
+    var c = x.c, m = x.m, t = CT_TYPES[c.type] || CT_TYPES.biz;
+    var hot = m.n <= 7 ? 'hot' : m.n <= 21 ? 'warm' : 'calm';
+    var left = m.n < 0 ? T.dl_now : leftText(m.n, L);
+    return '<a class="dl-card" href="#/contests/' + esc(encodeURIComponent(c.id)) + '" style="--h:' + t[0] + '">' +
+      '<span class="dl-top"><span class="dl-type">' + icon(t[1], 14) + esc(T['ct_t_' + c.type] || '') + '</span>' +
+      (isNewIso(c.added) ? '<span class="dl-new">' + esc(T.new_badge) + '</span>' : '') + '</span>' +
+      '<span class="dl-name">' + esc(tr(c.name, L)) + '</span>' +
+      '<span class="dl-due due-' + hot + '"><b>' + esc(left.charAt(0).toUpperCase() + left.slice(1)) + '</b>' +
+      '<span>' + esc(T['ct_k_' + m.k] + ' ' + longDate(m.d, L) + (m.to ? ' – ' + longDate(m.to, L) : '')) + '</span></span></a>';
+  }
+
+  // Сохранённые сообщества (#/saved): те же карточки, что в каталоге.
+  function savedView() {
+    var L = state.lang, T = STR[L], list = savedClubs();
+    return '<section class="screen wrap saved-pg">' +
+      '<a class="back" href="#/">' + esc(T.back) + '</a>' +
+      '<div class="saved-head" data-kids><h1 class="saved-h">' + icon('bookmarkf', 28) + '<span>' + esc(T.saved_h) + '</span>' +
+      (list.length ? '<span class="saved-n">' + list.length + '</span>' : '') + '</h1>' +
+      '<p class="saved-p">' + esc(T.saved_p) + '</p></div>' +
+      (list.length
+        ? '<div class="grid" data-items>' + list.map(function (c) { return cardHTML(c, L, T); }).join('') + '</div>'
+        : '<div class="empty"><span class="ic">' + icon('bookmark', 28) + '</span><h2>' + esc(T.saved_empty_h) + '</h2><p>' + esc(T.saved_empty_p) + '</p>' +
+          '<div class="empty-btns"><a class="btn-solid" href="#/catalog">' + esc(T.saved_empty_b) + '</a></div></div>') +
+      (followLinks().length ? '<div class="sec">' + followHTML('saved') + '</div>' : '') +
+      '</section>';
   }
 
   // Каталог отдельной страницей (#/catalog): та же выдача, что на главной,
@@ -977,7 +1110,11 @@
       (c.beginner ? '<span class="m beg">' + esc(T.beginner) + '</span>' : '') +
       (c.verified ? '<span class="m ok">' + icon('check', 13) + esc(T.verified) + '</span>'
         : isOpen(c) ? '<span class="m src">' + esc(T.open_badge) + '</span>' : '') +
-      '</div></header>';
+      '</div>' +
+      // «Сохранить» — закладка в этом браузере; список открывается значком в шапке.
+      '<div class="cp-acts"><button class="cp-save" type="button" data-action="fav" data-id="' + esc(c.slug) + '" aria-pressed="' + isSaved(c) + '">' + favInner(isSaved(c), T) + '</button>' +
+      (isNew(c) ? '<span class="m new">' + icon('spark', 13) + esc(T.new_badge) + '</span>' : '') + '</div>' +
+      '</header>';
 
     // Все направления центра — кнопками: нажал и попал в каталог этой секции.
     var dirs = alsoOf(c).length ? '<div class="cp-dirs"><h2 class="sr-only">' + esc(T.also_h) + '</h2>' + [c.cat].concat(alsoOf(c)).map(function (id) {
@@ -1980,6 +2117,7 @@
     document.getElementById('foot-priv').textContent = T.foot_priv;
     // The creator panel is for the site owner, so its link is hidden unless config says otherwise.
     document.getElementById('foot-add').hidden = !CFG.creatorLink;
+    syncSavedNav();
   }
 
   function pageTitle(r) {
@@ -1993,6 +2131,7 @@
     if (r.screen === 'camp') { var cp = campBy(r.id); return cp ? tr(cp.title, state.lang) + ' — ' + T.nav_camps + ' · ' + site : T.title_camps; }
     if (r.screen === 'add') return 'Панель создателя — ' + site;
     if (r.screen === 'privacy') return T.priv_h + ' — ' + site;
+    if (r.screen === 'saved') return T.saved_h + ' — ' + site;
     if (r.screen === 'join') return T.join_h1 + ' — ' + site;
     return T.title_home;
   }
@@ -2105,13 +2244,19 @@
   // Олимпиады, стартап-батлы, конференции и программы на ближайшие месяцы.
   // Список лежит в contests.json; прошедшие конкурсы прячутся сами по дате.
   var CONTESTS = null, contestsLoading = null;
-  var CT_TYPES = { biz: [82, 'biz'], sci: [212, 'stem'], olymp: [262, 'trophy'], it: [285, 'it'], social: [174, 'vol'], program: [20, 'globe'] };
+  // mun — MUN-конференции и дебатные турниры; вид появляется в фильтре, только когда такие конкурсы есть.
+  var CT_TYPES = { biz: [82, 'biz'], sci: [212, 'stem'], olymp: [262, 'trophy'], it: [285, 'it'], social: [174, 'vol'], program: [20, 'globe'], mun: [20, 'debate'] };
   function loadContests() {
     if (contestsLoading) return contestsLoading;
     contestsLoading = fetch('contests.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) { CONTESTS = data && Array.isArray(data.items) ? data : { updated: '', items: [] }; })
-      .catch(function () { CONTESTS = { updated: '', items: [] }; });
+      .catch(function () { CONTESTS = { updated: '', items: [] }; })
+      .then(function () {
+        // Главная уже нарисована без конкурсов — дорисовываем полосу дедлайнов на месте.
+        var hp = document.getElementById('home-pulse');
+        if (hp && route().screen === 'home') { hp.innerHTML = homePulseHTML(); reveal(hp); }
+      });
     return contestsLoading;
   }
   function tr(v, L) { return v == null ? '' : typeof v === 'string' ? v : (v[L] || v.ru || ''); }
@@ -2177,8 +2322,9 @@
     else if (c.cost) meta.push('<li>' + icon('tenge', 15) + esc(tr(c.cost, L)) + '</li>');
     if (c.prize) meta.push('<li class="prize">' + icon('trophy', 15) + esc(tr(c.prize, L)) + '</li>');
     var url = safeUrl(c.url);
-    return '<article class="ct-card" style="--h:' + t[0] + '">' +
+    return '<article class="ct-card" id="ct-' + esc(c.id) + '" style="--h:' + t[0] + '">' +
       '<div class="ct-card-top"><span class="ct-type">' + icon(t[1], 15) + esc(T['ct_t_' + c.type] || '') + '</span>' +
+      (isNewIso(c.added) ? '<span class="ct-new">' + icon('spark', 13) + esc(T.new_badge) + '</span>' : '') +
       (c.where ? '<span class="ct-where">' + icon(/^(онлайн|online)/i.test(tr(c.where, 'ru')) ? 'globe' : 'pin', 14) + esc(tr(c.where, L)) + '</span>' : '') + '</div>' +
       '<h3 class="ct-name">' + esc(tr(c.name, L)) + '</h3>' +
       '<p class="ct-desc">' + esc(tr(c.desc, L)) + '</p>' +
@@ -2252,6 +2398,7 @@
       '<div id="ct-list">' + ctListHTML() + '</div>' +
       '<p class="ct-note">' + icon('shield', 18) + '<span>' + esc(T.ct_note) + ' ' +
       '<a href="https://instagram.com/botagoz07_89" target="_blank" rel="noopener">BalaMap (@botagoz07_89)</a>.</span></p>' +
+      followHTML('contests') +
       '<section class="ct-suggest" data-reveal><div><h2>' + esc(T.ct_sug_h) + '</h2><p>' + esc(T.ct_sug_p) + '</p></div>' +
       '<a class="own-btn" href="https://instagram.com/_zhagaparov_" target="_blank" rel="noopener">' + icon('ig', 20) + esc(T.ct_sug_b) + '</a></section>' +
       '</div></div>';
@@ -2656,6 +2803,7 @@
     var changedPage = key !== lastKey;
     lastKey = key;
     if (changedPage) { state.pin = null; state.linkCopied = false; state.shown = PAGE; if (r.screen !== 'add') state.justSaved = null; }
+    if (changedPage && r.screen === 'contests') { state.ctFocus = r.id || null; if (r.id) state.ctType = 'all'; }
 
     destroyMaps();
     stopCamps();
@@ -2675,6 +2823,7 @@
       : r.screen === 'join' ? joinView()
       : r.screen === 'about' ? aboutView()
       : r.screen === 'privacy' ? privacyView()
+      : r.screen === 'saved' ? savedView()
       : r.screen === 'map' ? mapView()
       : r.screen === 'add' ? addView()
       : r.screen === 'catalog' ? catalogView()
@@ -2705,6 +2854,20 @@
       window.scrollTo(0, 0);
       if (opts && opts.focus) app.focus({ preventScroll: true });
     }
+    if (r.screen === 'contests' && state.ctFocus) focusContest();
+  }
+
+  // Пришли с главной по карточке дедлайна: доезжаем до конкурса и коротко подсвечиваем его.
+  // Конкурсы могут ещё грузиться — тогда ждём следующей отрисовки.
+  function focusContest() {
+    var el = document.getElementById('ct-' + state.ctFocus);
+    if (!el) { if (CONTESTS) state.ctFocus = null; return; }
+    state.ctFocus = null;
+    window.requestAnimationFrame(function () {
+      window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - 110), behavior: 'auto' });
+      el.classList.add('flash');
+      setTimeout(function () { el.classList.remove('flash'); }, 2400);
+    });
   }
 
   // Открыли форму: по ссылке «дополнить карточку» подставляем данные сообщества,
@@ -2747,10 +2910,21 @@
       }
       return;
     }
+    var fl = e.target.closest('[data-follow]');
+    if (fl) statsSend({ path: 'follow/' + fl.getAttribute('data-follow'), title: 'Подписка на Qosyl — ' + fl.getAttribute('data-follow'), event: true });
     var el = e.target.closest('[data-action]');
     if (!el) return;
     var action = el.getAttribute('data-action'), id = el.getAttribute('data-id');
     switch (action) {
+      case 'fav': {
+        var on = toggleSaved(id), T5 = STR[state.lang];
+        if (on === null) break;
+        el.setAttribute('aria-pressed', String(on));
+        el.innerHTML = favInner(on, T5);
+        syncSavedNav();
+        toast(on ? T5.fav_added_t : T5.fav_removed_t);
+        break;
+      }
       case 'camp-open': {
         // Карточка поворачивается ребром и чуть растёт, а новая страница
         // доворачивается с другой стороны. Пока крутится — грузим главное фото.
@@ -3292,7 +3466,7 @@
   var painted = false;
   function firstPaint() { if (!painted) { painted = true; render(); } }
   var boot = [loadCatalogue()];
-  if (route().screen === 'contests') boot.push(loadContests());
+  if (route().screen === 'contests' || route().screen === 'home') boot.push(loadContests());
   if (route().screen === 'camps' || route().screen === 'camp') boot.push(loadCamps());
   Promise.all(boot).then(function () { if (painted) render({ keepScroll: true }); else firstPaint(); });
   setTimeout(firstPaint, 1500);
