@@ -835,5 +835,22 @@ Object.assign(STR.en, {
   ct_t_mun: 'MUN & debate'
 });
 
+// Набор и формат на карточке (5 декабря 2026, из внешнего аудита).
+Object.assign(STR.ru, {
+  rec_open: 'Набор открыт', rec_closed: 'Набор закрыт', rec_asof: 'по данным организатора на {d}',
+  rec_ask: 'Идёт ли набор и когда ближайшее занятие, лучше уточнить у организаторов перед первым визитом.',
+  f_format: 'Формат', fmt_offline: 'Офлайн', fmt_online: 'Онлайн', fmt_mixed: 'Онлайн и офлайн'
+});
+Object.assign(STR.kz, {
+  rec_open: 'Қабылдау ашық', rec_closed: 'Қабылдау жабық', rec_asof: 'ұйымдастырушы деректері бойынша, {d}',
+  rec_ask: 'Қабылдау жүріп жатыр ма және жақын сабақ қашан екенін алғашқы барар алдында ұйымдастырушылардан нақтылаған дұрыс.',
+  f_format: 'Формат', fmt_offline: 'Офлайн', fmt_online: 'Онлайн', fmt_mixed: 'Онлайн және офлайн'
+});
+Object.assign(STR.en, {
+  rec_open: 'Now recruiting', rec_closed: 'Not recruiting now', rec_asof: 'per the organiser, {d}',
+  rec_ask: 'Check with the organisers whether they are taking new people and when the next session is before your first visit.',
+  f_format: 'Format', fmt_offline: 'In person', fmt_online: 'Online', fmt_mixed: 'Online and in person'
+});
+
   return STR;
 })();

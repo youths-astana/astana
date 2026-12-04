@@ -1872,3 +1872,16 @@ html[data-screen="club"][data-card-theme="navy"] .nav-saved { background: rgb(25
 html[data-screen="club"][data-card-theme="navy"] .nav-saved:hover { background: #fff; color: #00325C }
 html[data-screen="club"][data-card-theme="midnight"] .nav-saved { background: rgb(147 186 255 / .12); color: #C9DBFF }
 html[data-screen="club"][data-card-theme="midnight"] .nav-saved:hover { background: #93BAFF; color: #071426 }
+
+/* ---------- Набор и формат, помощник над каталогом (5.12.2026) ---------- */
+.hp-helper { padding-top: 18px }
+.m.rec { gap: 6px }
+.m.rec::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none }
+.m.rec.on { background: #E4F5EA; color: #187A45 }
+.m.rec.off { background: var(--chip); color: var(--soft) }
+.rec-line { display: grid; gap: 2px; margin: 0 0 14px; padding: 11px 14px; border-radius: 14px; font-size: 14px; line-height: 1.45 }
+.rec-line b { font-size: 15.5px }
+.rec-line.on { background: #E4F5EA; color: #14532D }
+.rec-line.off { background: #F1F3F8; color: #4D5674 }
+.rec-ask { margin-top: 0 }
+.cp-page.t-midnight .cp-badges .m.rec.on { background: #123830; color: #77E8C1 }

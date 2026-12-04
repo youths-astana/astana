@@ -253,6 +253,27 @@
   function isNewIso(iso) { return !!(SINCE && iso && iso > SINCE); }
   function isNew(c) { return isNewIso(c.added); }
 
+  // ---------- набор и формат ----------
+  // «Можно ли прийти на этой неделе?» Поля карточки: recruit — 'open' | 'closed' (только со слов
+  // организатора), recruit_date — когда он это подтвердил, recruit_note {ru,kz,en} — например
+  // «следующий набор в январе», format — 'offline' | 'online' | 'mixed'. Нет recruit — честно
+  // просим уточнить у организаторов, а не угадываем.
+  var FORMATS = { offline: 1, online: 1, mixed: 1 };
+  function recBadge(c, T) {
+    if (c.recruit === 'open') return '<span class="m rec on">' + esc(T.rec_open) + '</span>';
+    if (c.recruit === 'closed') return '<span class="m rec off">' + esc(T.rec_closed) + '</span>';
+    return '';
+  }
+  function recLineHTML(c, L, T) {
+    var note = tr(c.recruit_note, L), when = c.recruit_date || c.checked;
+    if (c.recruit === 'open' || c.recruit === 'closed') {
+      return '<p class="rec-line ' + (c.recruit === 'open' ? 'on' : 'off') + '"><b>' + esc(c.recruit === 'open' ? T.rec_open : T.rec_closed) + '</b>' +
+        '<span>' + esc([note, when ? T.rec_asof.replace('{d}', fmtDate(when, L)) : ''].filter(Boolean).join(' · ')) + '</span></p>';
+    }
+    // У платформ со своей главной кнопкой (mymun) «набора» нет — там свои конференции.
+    return c.cta ? '' : '<p class="join-note rec-ask">' + icon('clock', 18) + esc(T.rec_ask) + '</p>';
+  }
+
   // ---------- сохранённые ----------
   // Закладки без регистрации: список адресов карточек в этом браузере, новые — в начало.
   function isSaved(c) { return !!c && state.saved.indexOf(c.slug) !== -1; }
@@ -613,7 +634,7 @@
       (c.tag[L] ? '<span class="club-tag">' + esc(c.tag[L]) + '</span>' : '') +
       (addr ? '<span class="club-addr">' + icon('pin', 14) + esc(addr) + '</span>' : '') +
       '<span class="club-meta">' +
-      (isNew(c) ? '<span class="m new">' + icon('spark', 13) + esc(T.new_badge) + '</span>' : '') +
+      (isNew(c) ? '<span class="m new">' + icon('spark', 13) + esc(T.new_badge) + '</span>' : '') + recBadge(c, T) +
       (c.featured ? '<span class="m best">' + STAR + esc(T.featured) + '</span>' : '') + marksHTML(c, T) +
       (d != null ? '<span class="m km">' + esc(kmText(d, L)) + '</span>' : '') +
       (c.age && c.age !== '—' ? '<span class="m">' + esc(c.age) + '</span>' : '') +
@@ -961,8 +982,10 @@
 
     // Сначала сам каталог, потом подбор и «как это работает»: за списком приходят,
     // а объяснения нужны тем, кто уже долистал до конца.
-    return '<div class="home">' + hero + '<div id="home-pulse">' + homePulseHTML() + '</div>' + catalog +
-      (helper ? '<div class="sec wrap" data-reveal>' + helper + '</div>' : '') +
+    // Помощник «Не знаешь, с чего начать?» — над каталогом: под 24 карточками его
+    // не находили (5.12.2026 внешний аудит не заметил его вовсе).
+    return '<div class="home">' + hero + '<div id="home-pulse">' + homePulseHTML() + '</div>' +
+      (helper ? '<div class="wrap hp-helper" data-reveal>' + helper + '</div>' : '') + catalog +
       how + (followLinks().length ? '<div class="sec wrap">' + followHTML('home') + '</div>' : '') +
       '<div class="sec wrap">' + ownBlock() + '</div></div>';
   }
@@ -1085,7 +1108,8 @@
       .slice(0, 3);
 
     // Цена и возраст — главное, их показываем крупными плитками первыми.
-    var facts = [['tenge', T.f_cost, c.cost[L], 'key' + (isFree(c) ? ' free' : '')], ['user', T.f_age, c.age, 'key'], ['clock', T.f_sched, c.sched[L]], ['pin', T.f_addr, c.addr[L]]];
+    var facts = [['tenge', T.f_cost, c.cost[L], 'key' + (isFree(c) ? ' free' : '')], ['user', T.f_age, c.age, 'key'], ['clock', T.f_sched, c.sched[L]],
+      ['globe', T.f_format, FORMATS[c.format] ? T['fmt_' + c.format] : ''], ['pin', T.f_addr, c.addr[L]]];
     if (c.dist) facts.push(['map', T.f_dist, distLabel(c.dist, L)]);
     facts.push(['talk', T.f_langs, c.langs[L]]);
     facts = facts.filter(function (f) { return f[2] && f[2] !== '—' && !/^нет$/i.test(String(f[2]).trim()); });
@@ -1105,6 +1129,7 @@
       '<h1 class="cp-title">' + esc(c.name[L]) + '</h1>' +
       (c.tag[L] ? '<p class="cp-tag">' + esc(c.tag[L]) + '</p>' : '') +
       '<div class="cp-badges">' +
+      recBadge(c, T) +
       (c.featured ? '<span class="m best">' + STAR + esc(T.featured) + '</span>' : '') + marksHTML(c, T) +
       (isFree(c) ? '<span class="m free">' + esc(T.f_free) + '</span>' : '') +
       (c.beginner ? '<span class="m beg">' + esc(T.beginner) + '</span>' : '') +
@@ -1162,7 +1187,7 @@
         (web ? '<a class="btn-web" href="' + esc(web) + '" target="_blank" rel="noopener" data-track="website">' + icon('globe', 20) + esc(T.web_link) + '</a>' : '') +
         '<p class="join-note">' + esc(T.open_contact) + '</p>' +
         (c.beginner ? '<p class="join-note">' + icon('spark', 18) + esc(T.beg_note) + '</p>' : '') + '</div>'
-      : '<div class="join-card"><h2>' + esc(T.join_h) + '</h2>' +
+      : '<div class="join-card"><h2>' + esc(T.join_h) + '</h2>' + recLineHTML(c, L, T) +
       // Своя главная кнопка (поле cta: {url, label}) — для платформ и сайтов без WhatsApp.
       (cta ? '<a class="btn-cta" data-track="website" href="' + esc(cta) + '" target="_blank" rel="noopener">' + icon('search', 21) + esc(tr(c.cta.label, L) || T.web_link) + '</a>' : '') +
       (tel ? '<a class="btn-wa" data-track="whatsapp" href="https://wa.me/' + tel + '?text=' + encodeURIComponent(clubGreet(c, L)) + '" target="_blank" rel="noopener">' + icon('wa', 22) + 'WhatsApp <small>· ' + esc(T.write) + '</small></a>' : '') +

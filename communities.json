@@ -50,7 +50,8 @@
   "kw": "Волонтерство друзья Tumar",
   "theme": "navy",
   "fit": "cover",
-  "added": "2026-10-01"
+  "added": "2026-10-01",
+  "format": "offline"
  },
  {
   "id": "open-dvorets-shkolnikov-al-farabi",
@@ -129,7 +130,8 @@
     "u": "https://www.gov.kz/memleket/entities/astana/press/news/details/532145?lang=ru"
    }
   ],
-  "added": "2026-11-04"
+  "added": "2026-11-04",
+  "format": "offline"
  },
  {
   "id": "open-debatnye-kluby-shkol-astany",
@@ -195,7 +197,8 @@
     "u": "https://www.inform.kz/ru/luchshih-spikerov-i-oratorov-vibrali-sredi-shkolnikov-kazahstana-f95dd3"
    }
   ],
-  "added": "2026-11-04"
+  "added": "2026-11-04",
+  "format": "offline"
  },
  {
   "id": "open-dvorets-shkolnikov-utemisova",
@@ -269,7 +272,8 @@
   "web": "https://dvorets.edu.kz/ru/",
   "fit": "cover",
   "pin": 4,
-  "added": "2026-11-04"
+  "added": "2026-11-04",
+  "format": "offline"
  },
  {
   "id": "open-tsentr-tehnicheskogo-tvorchestva",
@@ -337,7 +341,8 @@
     "u": "https://qosymsha.kz/ru/view/428"
    }
   ],
-  "added": "2026-11-04"
+  "added": "2026-11-04",
+  "format": "offline"
  },
  {
   "id": "open-tanym-nura",
@@ -405,7 +410,8 @@
     "u": "https://qosymsha.kz/ru/view/849"
    }
   ],
-  "added": "2026-11-04"
+  "added": "2026-11-04",
+  "format": "offline"
  },
  {
   "id": "open-tanym-art",
@@ -472,7 +478,8 @@
     "u": "https://qosymsha.kz/ru/view/973"
    }
   ],
-  "added": "2026-11-04"
+  "added": "2026-11-04",
+  "format": "offline"
  },
  {
   "id": "open-tanym-sport",
@@ -536,7 +543,8 @@
     "u": "https://qosymsha.kz/ru/view/974"
    }
   ],
-  "added": "2026-11-04"
+  "added": "2026-11-04",
+  "format": "offline"
  },
  {
   "id": "open-tsentr-turizma-i-kraevedeniya",
@@ -602,7 +610,8 @@
     "u": "https://qosymsha.kz/ru/view/429"
    }
   ],
-  "added": "2026-11-04"
+  "added": "2026-11-04",
+  "format": "offline"
  },
  {
   "id": "open-orken",
@@ -664,7 +673,8 @@
     "u": "https://qosymsha.kz/ru/view/424"
    }
   ],
-  "added": "2026-11-04"
+  "added": "2026-11-04",
+  "format": "offline"
  },
  {
   "id": "open-arka-alan",
@@ -726,7 +736,8 @@
     "u": "https://qosymsha.kz/ru/view/850"
    }
   ],
-  "added": "2026-11-04"
+  "added": "2026-11-04",
+  "format": "offline"
  },
  {
   "id": "open-debat-eli",
@@ -855,7 +866,8 @@
     "u": "https://lib.enu.kz/en/page/about-us/library-divisions/information-and-resource-center-american-corner-and-maker-space-astana"
    }
   ],
-  "added": "2026-11-04"
+  "added": "2026-11-04",
+  "format": "offline"
  },
  {
   "id": "open-qazvolunteer",
@@ -1032,7 +1044,8 @@
   "kw": "JAS Volunteers Jas Жас волонтёры волонтерство соцпомощь социальная помощь образование ивенты мероприятия экология Earth Ambassadors",
   "theme": "burgundy",
   "pin": 3,
-  "added": "2026-11-25"
+  "added": "2026-11-25",
+  "format": "offline"
  },
  {
   "id": "istna2611",
@@ -1095,7 +1108,8 @@
    "https://www.instagram.com/reel/DgAcfaBRwue/",
    "https://www.instagram.com/p/Df7Lgl2DAfG/"
   ],
-  "added": "2026-11-26"
+  "added": "2026-11-26",
+  "format": "offline"
  },
  {
   "id": "jenis2911",
@@ -1153,7 +1167,8 @@
   "fit": "cover",
   "kw": "Жеңіс жастары Jenis Jastary Zhenis Жениc ФК Жеңіс футбольный клуб футбол волонтерство волонтеры матчи стадион STAFF ивенты болельщики",
   "pin": 2,
-  "added": "2026-11-29"
+  "added": "2026-11-29",
+  "format": "offline"
  },
  {
   "id": "onsit2911",
@@ -1213,7 +1228,8 @@
   "fit": "cover",
   "kw": "OnSite онсайт волонтёры волонтерство мероприятия ивенты выставки EXPO форумы матчи фестивали регистрация навигация встреча гостей бейдж QR",
   "theme": "midnight",
-  "added": "2026-11-30"
+  "added": "2026-11-30",
+  "format": "offline"
  },
  {
   "id": "idedu2911",
@@ -1269,7 +1285,8 @@
   "photo": "photos/idedu-project.jpg",
   "fit": "cover",
   "kw": "IDEdu Project IDEdu айдиэду английский english ағылшын бесплатно волонтёрство волонтерство преподавание менторство медиа сертификат портфолио онлайн 9 10 11 класс idedu_2026 IELTS",
-  "added": "2026-11-29"
+  "added": "2026-11-29",
+  "format": "online"
  },
  {
   "id": "mymun3011",
@@ -1337,7 +1354,8 @@
   "kw": "mymun MyMUN Model UN MUN модель ООН конференции дебаты дипломатия делегат chair председатель английский международные конференции Астана",
   "theme": "ocean",
   "pin": 1,
-  "added": "2026-11-30"
+  "added": "2026-11-30",
+  "format": "mixed"
  },
  {
   "id": "umupw0lcj",
@@ -1390,7 +1408,8 @@
   "lat": 51.12823,
   "lng": 71.43049,
   "kw": "akniymsol волонтерство Qadam Volunteers",
-  "added": "2026-10-02"
+  "added": "2026-10-02",
+  "format": "offline"
  },
  {
   "id": "bstgu2611",
@@ -1446,7 +1465,8 @@
   "lat": 51.12242,
   "lng": 71.42819,
   "fit": "cover",
-  "added": "2026-11-24"
+  "added": "2026-11-24",
+  "format": "offline"
  },
  {
   "id": "ffacd2611",
@@ -1498,6 +1518,7 @@
   "tg": "",
   "photo": "photos/freeflow-academy.jpg",
   "kw": "ООП особые дети инклюзия наставничество наставник волонтёр преподаватель репетитор английский математика детский дом центр поддержки детей FreeFlow Free Flow онлайн для новичков без опыта",
-  "added": "2026-11-24"
+  "added": "2026-11-24",
+  "format": "mixed"
  }
 ]
