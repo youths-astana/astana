@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-12-06",
   "items": [
     {
       "id": "smart-nomad",
@@ -542,6 +542,166 @@
       },
       "url": "https://purplecomet.org/information",
       "added": "2026-11-29"
+    },
+    {
+      "id": "learning-to-be-heard-2027",
+      "type": "mun",
+      "name": "Learning to Be Heard (TED × Immerse)",
+      "desc": {
+        "ru": "Конкурс публичных выступлений: запиши видео до одной минуты и ответь на вопрос конкурса. Лучшие получают стипендию в летнюю школу TED.",
+        "kz": "Шешендік өнер байқауы: бір минутқа дейінгі видео жазып, байқау сұрағына жауап бер. Үздіктер TED жазғы мектебіне грант алады.",
+        "en": "Public speaking contest: record a video of up to one minute answering the contest question. Top entries win scholarships to TED Summer School."
+      },
+      "who": {
+        "ru": "14–18 лет",
+        "kz": "14–18 жас",
+        "en": "Ages 14–18"
+      },
+      "where": {
+        "ru": "Онлайн",
+        "kz": "Онлайн",
+        "en": "Online"
+      },
+      "prize": {
+        "ru": "Полная или частичная стипендия в TED Summer School 2027",
+        "kz": "TED Summer School 2027-ге толық немесе ішінара грант",
+        "en": "Full or partial scholarship to TED Summer School 2027"
+      },
+      "free": true,
+      "dates": [
+        {
+          "k": "sub",
+          "d": "2027-01-10"
+        }
+      ],
+      "note": {
+        "ru": "Приём до 23:59 по Лондону — в Астане это уже 11 января, 04:59. Итоги 25 января.",
+        "kz": "Лондон уақытымен 23:59-ға дейін — Астанада бұл 11 қаңтар, 04:59. Нәтижесі 25 қаңтарда.",
+        "en": "Closes 11:59 pm UK time — 4:59 am on 11 January in Astana. Results on 25 January."
+      },
+      "url": "https://www.ted.immerse.education/public-speaking-challenge",
+      "src": "crimson",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "hieec-2027",
+      "type": "biz",
+      "name": "Harvard International Economics Essay Contest",
+      "desc": {
+        "ru": "Конкурс эссе по экономике от экономического общества студентов Гарварда: выбери один из вопросов и докажи свою позицию на экономических идеях и реальных примерах.",
+        "kz": "Гарвард студенттерінің экономикалық қоғамы өткізетін экономика бойынша эссе байқауы: сұрақтардың бірін таңдап, өз позицияңды экономикалық идеялар мен нақты мысалдар арқылы дәлелде.",
+        "en": "Economics essay contest run by the Harvard Undergraduate Economics Association: pick one of the questions and argue your position with economic ideas and real examples."
+      },
+      "who": {
+        "ru": "Старшеклассники",
+        "kz": "Жоғары сынып оқушылары",
+        "en": "High school students"
+      },
+      "where": {
+        "ru": "Онлайн",
+        "kz": "Онлайн",
+        "en": "Online"
+      },
+      "cost": {
+        "ru": "Взнос 35 $ для школ вне США, можно попросить освобождение",
+        "kz": "АҚШ-тан тыс мектептерге жарна 35 $, жарнадан босатуды сұрауға болады",
+        "en": "$35 fee for schools outside the US, waivers on request"
+      },
+      "free": false,
+      "dates": [
+        {
+          "k": "sub",
+          "d": "2027-01-05"
+        }
+      ],
+      "note": {
+        "ru": "Приём до 23:59 по Нью-Йорку — в Астане это 6 января, 09:59. Освобождение от взноса просят по почте competitions@thehuea.org.",
+        "kz": "Нью-Йорк уақытымен 23:59-ға дейін — Астанада бұл 6 қаңтар, 09:59. Жарнадан босатуды competitions@thehuea.org поштасы арқылы сұрайды.",
+        "en": "Closes 11:59 pm New York time — 9:59 am on 6 January in Astana. Ask for a fee waiver at competitions@thehuea.org."
+      },
+      "url": "https://www.thehuea.org/general-8",
+      "src": "crimson",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "slingshot-2027",
+      "type": "social",
+      "name": "Slingshot Challenge (National Geographic)",
+      "desc": {
+        "ru": "Конкурс National Geographic: сними видео на одну минуту о своей идее, как решить экологическую проблему. Лучшие проекты получают деньги на запуск.",
+        "kz": "National Geographic байқауы: экологиялық мәселені шешу идеяң туралы бір минуттық видео түсір. Үздік жобалар іске қосуға қаржы алады.",
+        "en": "National Geographic's challenge: film a one-minute video about your idea for solving an environmental problem. The best projects get funding to launch."
+      },
+      "who": {
+        "ru": "13–18 лет",
+        "kz": "13–18 жас",
+        "en": "Ages 13–18"
+      },
+      "where": {
+        "ru": "Онлайн, из любой страны",
+        "kz": "Онлайн, кез келген елден",
+        "en": "Online, any country"
+      },
+      "prize": {
+        "ru": "До 10 000 $ на проект",
+        "kz": "Жобаға 10 000 $-ға дейін",
+        "en": "Up to $10,000 per project"
+      },
+      "free": true,
+      "dates": [
+        {
+          "k": "sub",
+          "d": "2027-02-05"
+        }
+      ],
+      "note": {
+        "ru": "Возраст считается на день подачи видео.",
+        "kz": "Жас видео жіберген күні бойынша есептеледі.",
+        "en": "Age is counted on the day you submit."
+      },
+      "url": "https://www.nationalgeographic.org/society/projects/slingshot/",
+      "src": "crimson",
+      "added": "2026-12-06"
+    },
+    {
+      "id": "world-of-8-billion-2027",
+      "type": "social",
+      "name": "World of 8 Billion Student Video Contest",
+      "desc": {
+        "ru": "Видеоконкурс про население Земли и устойчивое развитие: сними ролик до 60 секунд на одну из тем конкурса и предложи решение.",
+        "kz": "Жер халқы мен тұрақты даму туралы видеобайқау: байқау тақырыптарының бірі бойынша 60 секундқа дейінгі ролик түсіріп, шешім ұсын.",
+        "en": "Video contest about world population and sustainability: make a video of up to 60 seconds on one of the contest topics and propose a solution."
+      },
+      "who": {
+        "ru": "6–12 класс · один или командой",
+        "kz": "6–12 сынып · жеке немесе командамен",
+        "en": "Grades 6–12 · solo or in a team"
+      },
+      "where": {
+        "ru": "Онлайн",
+        "kz": "Онлайн",
+        "en": "Online"
+      },
+      "prize": {
+        "ru": "Денежные призы до 1 200 $",
+        "kz": "Ақшалай жүлде 1 200 $-ға дейін",
+        "en": "Cash prizes up to $1,200"
+      },
+      "free": true,
+      "dates": [
+        {
+          "k": "sub",
+          "d": "2027-03-03"
+        }
+      ],
+      "note": {
+        "ru": "Приём до 23:59 по Нью-Йорку — в Астане это 4 марта, 09:59. Младшим участникам может понадобиться согласие родителей.",
+        "kz": "Нью-Йорк уақытымен 23:59-ға дейін — Астанада бұл 4 наурыз, 09:59. Кіші қатысушыларға ата-ана келісімі керек болуы мүмкін.",
+        "en": "Closes 11:59 pm New York time — 9:59 am on 4 March in Astana. Younger entrants may need parental consent."
+      },
+      "url": "https://www.worldof8billion.org/",
+      "src": "crimson",
+      "added": "2026-12-06"
     }
   ]
 }
