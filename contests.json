@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-17",
   "items": [
     {
       "id": "smart-nomad",
@@ -702,6 +702,217 @@
       "url": "https://www.worldof8billion.org/",
       "src": "crimson",
       "added": "2026-12-06"
+    },
+    {
+      "id": "mismun-2027",
+      "type": "mun",
+      "name": "MIS MUN 2027",
+      "desc": {
+        "ru": "Модель ООН в школе «Мирас» в Алматы, уже двадцать третья. Комитеты Совбеза, ВОЗ, ЮНЕП и другие, на английском и русском.",
+        "kz": "Алматыдағы «Мирас» мектебіндегі БҰҰ моделі, биыл жиырма үшінші рет өтеді. Қауіпсіздік Кеңесі, ДДСҰ, ЮНЕП және басқа комитеттер, ағылшын және орыс тілдерінде.",
+        "en": "Model UN at Miras International School in Almaty, the 23rd edition. Security Council, WHO, UNEP and more, in English and Russian."
+      },
+      "who": {
+        "ru": "Школьники, регистрация через школу",
+        "kz": "Мектеп оқушылары, тіркеу мектеп арқылы",
+        "en": "School students, registration via school"
+      },
+      "where": {
+        "ru": "Алматы, школа «Мирас» · офлайн",
+        "kz": "Алматы, «Мирас» мектебі · офлайн",
+        "en": "Almaty, Miras International School · in person"
+      },
+      "dates": [
+        {
+          "k": "reg",
+          "d": "2027-01-27"
+        },
+        {
+          "k": "event",
+          "d": "2027-02-25",
+          "to": "2027-02-26"
+        }
+      ],
+      "note": {
+        "ru": "Заявку подаёт школа. Если твоя школа ещё не едет, покажи сайт учителю или MUN-клубу.",
+        "kz": "Өтінімді мектеп береді. Мектебің әлі бармаса, сайтты мұғалімге немесе MUN клубына көрсет.",
+        "en": "Schools apply for their delegates. If yours isn't going yet, show the site to a teacher or your MUN club."
+      },
+      "url": "https://mismun.miras.kz/en/",
+      "added": "2026-12-17"
+    },
+    {
+      "id": "infomatrix-asia-2027",
+      "type": "it",
+      "name": "Infomatrix-Asia 2027",
+      "desc": {
+        "ru": "Международный конкурс школьных проектов: программирование, ИИ, робототехника, компьютерное искусство, короткое кино, стартапы. Сначала онлайн-отбор, потом очный финал.",
+        "kz": "Мектеп жобаларының халықаралық байқауы: бағдарламалау, ЖИ, робототехника, компьютерлік өнер, қысқаметражды фильм, стартаптар. Алдымен онлайн іріктеу, содан кейін күндізгі финал.",
+        "en": "International school project contest: programming, AI, robotics, computer art, short film, startups. Online selection first, then an in-person final."
+      },
+      "who": {
+        "ru": "7–12 класс · команда 1–3 человека и руководитель",
+        "kz": "7–12 сынып · 1–3 адамдық команда және жетекші",
+        "en": "Grades 7–12 · team of 1–3 plus a supervisor"
+      },
+      "where": {
+        "ru": "Отбор онлайн · финал в Астане, Spectrum IS",
+        "kz": "Іріктеу онлайн · финал Астанада, Spectrum IS",
+        "en": "Online selection · final in Astana, Spectrum IS"
+      },
+      "dates": [
+        {
+          "k": "reg",
+          "d": "2027-01-31"
+        },
+        {
+          "k": "final",
+          "d": "2027-03-25",
+          "to": "2027-03-27"
+        }
+      ],
+      "note": {
+        "ru": "Для команд из Казахстана приём до 23:59 по Астане. Результаты отбора 21 февраля, на финал нужно приехать лично.",
+        "kz": "Қазақстан командалары үшін Астана уақытымен 23:59-ға дейін. Іріктеу нәтижесі 21 ақпанда, финалға өзің келуің керек.",
+        "en": "Kazakhstan teams: closes 11:59 pm Astana time. Selection results on 21 February; the final is in person only."
+      },
+      "url": "https://infomatrix.asia/",
+      "added": "2026-12-17"
+    },
+    {
+      "id": "nuio-2027",
+      "type": "olymp",
+      "name": {
+        "ru": "Международная олимпиада NU (NUIO)",
+        "kz": "NU халықаралық олимпиадасы (NUIO)",
+        "en": "NU International Olympiad (NUIO)"
+      },
+      "desc": {
+        "ru": "Олимпиада Назарбаев Университета на английском, два трека: «ИИ и критическое мышление» и «Глобальные вызовы». Первый этап онлайн, 400 лучших едут на финал в Астану.",
+        "kz": "Назарбаев Университетінің ағылшын тіліндегі олимпиадасы, екі бағыт: «ЖИ және сыни ойлау» және «Жаһандық сын-қатерлер». Бірінші кезең онлайн, үздік 400 қатысушы Астанадағы финалға шығады.",
+        "en": "Nazarbayev University's olympiad in English with two tracks: AI & Critical Thinking and Global Challenges. Stage one is online; the top 400 go to the final in Astana."
+      },
+      "who": {
+        "ru": "10–12 класс",
+        "kz": "10–12 сынып",
+        "en": "Grades 10–12"
+      },
+      "where": {
+        "ru": "Онлайн · финал в Астане, кампус NU",
+        "kz": "Онлайн · финал Астанада, NU кампусы",
+        "en": "Online · final in Astana, NU campus"
+      },
+      "cost": {
+        "ru": "Есть регистрационный взнос",
+        "kz": "Тіркеу жарнасы бар",
+        "en": "Registration fee applies"
+      },
+      "prize": {
+        "ru": "12 победителей и призёров, при IELTS 6.0+ — поддержка при поступлении в NU",
+        "kz": "12 жеңімпаз бен жүлдегер, IELTS 6.0+ болса — NU-ға түсуге қолдау",
+        "en": "12 winners and medallists; with IELTS 6.0+, support to study at NU"
+      },
+      "dates": [
+        {
+          "k": "reg",
+          "d": "2027-02-10"
+        },
+        {
+          "k": "event",
+          "d": "2027-02-15"
+        },
+        {
+          "k": "final",
+          "d": "2027-03-27",
+          "to": "2027-03-28"
+        }
+      ],
+      "note": {
+        "ru": "Онлайн-этап проходит на неделе с 15 февраля, точный день пришлют на почту.",
+        "kz": "Онлайн кезең 15 ақпаннан басталатын аптада өтеді, нақты күнін поштаға жібереді.",
+        "en": "The online round is the week of 15 February; the exact day comes by email."
+      },
+      "url": "https://io.nu.edu.kz/",
+      "added": "2026-12-17"
+    },
+    {
+      "id": "usaco-2027",
+      "type": "it",
+      "name": "USACO 2026–27",
+      "desc": {
+        "ru": "Американская олимпиада по программированию, открыта для всех. Четыре уровня: от Bronze до Platinum. Решаешь задачи онлайн, 4 часа в удобное время внутри окна тура.",
+        "kz": "Америкалық бағдарламалау олимпиадасы, барлығына ашық. Bronze-дан Platinum-ға дейін төрт деңгей. Есептерді онлайн шығарасың, тур ішінде ыңғайлы уақытта 4 сағат.",
+        "en": "The US Computing Olympiad, open to everyone. Four levels from Bronze to Platinum. Solve problems online in a 4-hour slot you pick within each contest window."
+      },
+      "who": {
+        "ru": "Школьники, кто пишет код (C++, Java, Python)",
+        "kz": "Код жазатын оқушылар (C++, Java, Python)",
+        "en": "Students who code (C++, Java, Python)"
+      },
+      "where": {
+        "ru": "Онлайн",
+        "kz": "Онлайн",
+        "en": "Online"
+      },
+      "free": true,
+      "dates": [
+        {
+          "k": "event",
+          "d": "2027-01-08",
+          "to": "2027-01-11"
+        },
+        {
+          "k": "event",
+          "d": "2027-01-29",
+          "to": "2027-02-01"
+        },
+        {
+          "k": "event",
+          "d": "2027-02-19",
+          "to": "2027-02-22"
+        }
+      ],
+      "note": {
+        "ru": "Окно тура по времени США (с пятницы по понедельник). Начинай с Bronze, после хорошего результата переходишь на уровень выше. US Open — 13 марта.",
+        "kz": "Тур уақыты АҚШ бойынша (жұмадан дүйсенбіге дейін). Bronze-дан баста, жақсы нәтижеден кейін келесі деңгейге өтесің. US Open — 13 наурызда.",
+        "en": "Contest windows run Friday to Monday, US time. Start in Bronze and move up after a strong score. US Open is on 13 March."
+      },
+      "url": "https://usaco.org/",
+      "added": "2026-12-17"
+    },
+    {
+      "id": "iaac-2027",
+      "type": "olymp",
+      "name": "IAAC 2027",
+      "desc": {
+        "ru": "Международное соревнование по астрономии и астрофизике. В отборочном туре решаешь задачи дома и сдаёшь онлайн, сертификат получают все участники.",
+        "kz": "Астрономия және астрофизика бойынша халықаралық жарыс. Іріктеу турында есептерді үйде шығарып, онлайн тапсырасың, барлық қатысушыға сертификат беріледі.",
+        "en": "International Astronomy and Astrophysics Competition. Solve the qualification problems at home and submit online; every participant gets a certificate."
+      },
+      "who": {
+        "ru": "Школьники любого класса",
+        "kz": "Кез келген сыныптың оқушылары",
+        "en": "School students of any grade"
+      },
+      "where": {
+        "ru": "Онлайн",
+        "kz": "Онлайн",
+        "en": "Online"
+      },
+      "free": true,
+      "dates": [
+        {
+          "k": "sub",
+          "d": "2027-03-14"
+        }
+      ],
+      "note": {
+        "ru": "Приём до 23:59 по UTC — в Астане это 15 марта, 04:59. Отборочный тур бесплатный, пре-финал по желанию стоит 13 €.",
+        "kz": "UTC бойынша 23:59-ға дейін — Астанада бұл 15 наурыз, 04:59. Іріктеу туры тегін, қалауың бойынша пре-финал 13 €.",
+        "en": "Closes 11:59 pm UTC — 4:59 am on 15 March in Astana. The qualification round is free; the optional pre-final costs €13."
+      },
+      "url": "https://iaac.space/en/",
+      "added": "2026-12-17"
     }
   ]
 }
