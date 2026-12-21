@@ -1768,6 +1768,40 @@ html[data-screen="club"][data-card-theme="ocean"] body { background-color: #F6FA
 .cp-page.t-ocean .upd-link, .cp-page.t-ocean .share-actions button { color: #12688A }
 .cp-page.t-ocean .media-empty { border-color: rgb(27 127 156 / .4); background: rgb(255 255 255 / .85) }
 
+/* USTEM Foundation (21.12.2026) — как их сайт ustem.kz: светлая страница, фирменный синий градиент
+   #0075F2 → #189CD9 → #52BDEA, тёмный текст #1B1F24, светло-голубые плитки #EDF5FF, скругления 24 px.
+   Белый текст только на тёмной части синего (#0050B8–#0069DA, контраст 5,3–7,6:1). */
+.cp-page.t-ustem {
+  --c-50: #EDF5FF; --c-100: #E1EEFE; --c-150: #CCE2FD; --c-200: #A6CBF9; --c-300: #52BDEA;
+  --c-500: #0075F2; --c-600: #0069DA; --c-700: #005CC2; --c-800: #0050B8; --c-900: #1B1F24;
+  --c-line: rgb(0 105 218 / .14);
+  --c-shadow: 0 2px 8px rgb(20 40 80 / .04), 0 24px 48px -32px rgb(0 72 160 / .32);
+}
+html[data-screen="club"][data-card-theme="ustem"] body { background-color: #F5F7FA;
+  background-image: radial-gradient(1000px 520px at 92% -160px, rgb(82 189 234 / .3), transparent 70%),
+                    radial-gradient(1100px 620px at 4% -220px, rgb(0 117 242 / .2), transparent 70%),
+                    linear-gradient(180deg, #E8F2FE 0, #F1F6FC 760px, #F5F7FA 1500px); background-repeat: no-repeat }
+.cp-page.t-ustem .back { color: #0069DA }
+.cp-page.t-ustem .cp-cover { box-shadow: 0 0 0 1px rgb(0 105 218 / .1), 0 40px 80px -44px rgb(0 72 160 / .5) }
+.cp-page.t-ustem .cp-cat { background: #0069DA; color: #fff; box-shadow: 0 6px 16px rgb(0 105 218 / .3) }
+.cp-page.t-ustem .cp-title { color: #1B1F24 }
+.cp-page.t-ustem .cp-tag { color: #5C6670 }
+.cp-page.t-ustem .cp-sec h2 { color: #1B1F24 }
+.cp-page.t-ustem .cp-sec h2::before { background: linear-gradient(180deg, #52BDEA, #0075F2) }
+.cp-page.t-ustem .cp-fact.key, .cp-page.t-ustem .cp-fact.key.free { background: linear-gradient(135deg, #0050B8 0%, #005FCD 55%, #0069DA 100%); box-shadow: 0 24px 48px -28px rgb(0 72 160 / .55) }
+.cp-page.t-ustem .cp-fact.key dt, .cp-page.t-ustem .cp-fact.key.free dt { color: #EAF3FF }
+.cp-page.t-ustem .cp-fact.key dd, .cp-page.t-ustem .cp-fact.key.free dd { color: #fff }
+.cp-page.t-ustem .cp-fact.key .ic, .cp-page.t-ustem .cp-fact.key.free .ic { background: #fff; color: #0069DA; box-shadow: 0 4px 12px rgb(0 40 100 / .2) }
+.cp-page.t-ustem .cp-about p.lead { color: #0050B8 }
+.cp-page.t-ustem .cp-list li { background: #EDF5FF }
+.cp-page.t-ustem .cp-list li::before { background: #0075F2; box-shadow: 0 0 0 4px #CCE2FD }
+.cp-page.t-ustem .join-card > h2 { background: linear-gradient(120deg, #0050B8 0%, #005FCD 55%, #0069DA 100%); color: #fff }
+.cp-page.t-ustem .join-note { background: #EDF5FF; color: #1B1F24 }
+.cp-page.t-ustem .btn-cta { background: #0069DA; box-shadow: 0 10px 24px rgb(0 105 218 / .3) }
+.cp-page.t-ustem .btn-cta:hover { background: #005CC2 }
+.cp-page.t-ustem .upd-link, .cp-page.t-ustem .share-actions button { color: #0069DA }
+.cp-page.t-ustem .media-empty { border-color: rgb(0 117 242 / .35); background: rgb(255 255 255 / .85) }
+
 
 /* Политика конфиденциальности и ссылки на неё у форм */
 .priv-upd { margin: 10px 0 0; font-size: 13.5px; color: var(--muted) }
@@ -1788,17 +1822,43 @@ html[data-screen="club"][data-card-theme="ocean"] body { background-color: #F6FA
 .club-fav { position: absolute; right: 12px; bottom: 12px; z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgb(255 255 255 / .94); color: var(--accent-dk); box-shadow: 0 2px 8px rgb(16 34 92 / .16) }
 
 /* Кнопка «Сохранить» на странице сообщества — в гамме карточки. */
-.cp-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px }
-.cp-save { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 18px 0 14px; border: 0; border-radius: 999px; background: #fff; color: var(--c-700); font-size: 14.5px; font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--c-300); cursor: pointer; transition: background .15s, color .15s, box-shadow .15s, transform .15s var(--ease) }
-.cp-save:hover { background: var(--c-50) }
-.cp-save:active { transform: scale(.97) }
-.cp-save[aria-pressed="true"] { background: var(--c-700); color: #fff; box-shadow: none }
-.cp-save .ic-svg { flex: none }
-.cp-acts .m.new { min-height: 32px; padding: 4px 12px; border-radius: 10px; font-size: 13.5px }
+/* «Сохранить» — круглая закладка в правом нижнем углу обложки (как в Instagram и TikTok).
+   Обложка обрезает края (overflow: hidden): кольцо и искры не выходят дальше 14 px за кнопку.
+   Сохранили: кнопка мягко подпрыгивает, значок пружинит, расходится кольцо и 8 искр.
+   Убрали: значок коротко сжимается. При «уменьшить движение» — без анимации. */
+.cp-save { position: absolute; right: 14px; bottom: 14px; z-index: 3; display: grid; place-items: center; width: 50px; height: 50px; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / .9); color: var(--c-700); box-shadow: 0 1px 2px rgb(14 21 48 / .1), 0 10px 26px -8px rgb(14 21 48 / .42); -webkit-backdrop-filter: blur(12px) saturate(1.4); backdrop-filter: blur(12px) saturate(1.4); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .25s, color .25s, transform .2s var(--ease), box-shadow .2s }
+.cp-save:hover { transform: translateY(-2px); box-shadow: 0 1px 2px rgb(14 21 48 / .1), 0 14px 30px -8px rgb(14 21 48 / .45) }
+.cp-save:active { transform: scale(.9); transition-duration: .08s }
+.cp-save:focus-visible { outline: 3px solid var(--c-300); outline-offset: 3px }
+.cp-save[aria-pressed="true"] { background: var(--c-700); color: #fff }
+.cp-save .sv-ic { position: relative; z-index: 1; display: grid; place-items: center }
+.cp-save .sv-ic .ic-svg { width: 22px; height: 22px }
+.cp-save::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--c-500); opacity: 0; pointer-events: none }
+.cp-save .sv-burst { position: absolute; inset: 0; pointer-events: none }
+.cp-save .sv-burst i { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: var(--c-500); opacity: 0 }
+.cp-save .sv-burst i:nth-child(even) { width: 3px; height: 9px; margin: -4.5px 0 0 -1.5px; border-radius: 2px; background: #FFB547 }
+.cp-save .sv-burst i:nth-child(1) { --a: 0deg } .cp-save .sv-burst i:nth-child(2) { --a: 45deg }
+.cp-save .sv-burst i:nth-child(3) { --a: 90deg } .cp-save .sv-burst i:nth-child(4) { --a: 135deg }
+.cp-save .sv-burst i:nth-child(5) { --a: 180deg } .cp-save .sv-burst i:nth-child(6) { --a: 225deg }
+.cp-save .sv-burst i:nth-child(7) { --a: 270deg } .cp-save .sv-burst i:nth-child(8) { --a: 315deg }
+.cp-save.sv-go { animation: sv-jump .6s cubic-bezier(.3, 1.5, .5, 1) }
+.cp-save.sv-go .sv-ic { animation: sv-pop .6s cubic-bezier(.2, .9, .3, 1.4) }
+.cp-save.sv-go::before { animation: sv-ring .55s cubic-bezier(.2, .7, .3, 1) }
+.cp-save.sv-go .sv-burst i { animation: sv-spark .65s cubic-bezier(.15, .8, .3, 1) .06s both }
+.cp-save.sv-off .sv-ic { animation: sv-shrink .3s ease }
+@keyframes sv-jump { 0% { transform: translateY(0) } 30% { transform: translateY(-8px) } 62% { transform: translateY(1px) } 100% { transform: translateY(0) } }
+@keyframes sv-pop { 0% { transform: scale(1) } 22% { transform: scale(.72) } 52% { transform: scale(1.28) } 76% { transform: scale(.94) } 100% { transform: scale(1) } }
+@keyframes sv-ring { 0% { opacity: .95; transform: scale(.75) } 100% { opacity: 0; transform: scale(1.5) } }
+@keyframes sv-spark { 0% { opacity: 0; transform: rotate(var(--a)) translateY(-18px) scale(.3) } 25% { opacity: 1 } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-33px) scale(.9) } }
+@keyframes sv-shrink { 0% { transform: scale(1) } 40% { transform: scale(.78) } 100% { transform: scale(1) } }
+@media (prefers-reduced-motion: reduce) {
+  .cp-save.sv-go, .cp-save.sv-go .sv-ic, .cp-save.sv-go::before, .cp-save.sv-go .sv-burst i, .cp-save.sv-off .sv-ic { animation: none }
+}
 .cp-page.t-navy .cp-save[aria-pressed="true"] { background: #D8C090; color: #00325C }
-.cp-page.t-midnight .cp-save { background: rgb(147 186 255 / .08); color: #C9DBFF; box-shadow: inset 0 0 0 1.5px rgb(147 186 255 / .35) }
-.cp-page.t-midnight .cp-save:hover { background: rgb(147 186 255 / .16) }
-.cp-page.t-midnight .cp-save[aria-pressed="true"] { background: #93BAFF; color: #071426; box-shadow: none }
+.cp-page.t-navy .cp-save::before, .cp-page.t-navy .cp-save .sv-burst i:nth-child(odd) { border-color: #D8C090; background: #D8C090 }
+.cp-page.t-navy .cp-save::before { background: none }
+.cp-page.t-midnight .cp-save { background: rgb(7 20 38 / .72); color: #C9DBFF; box-shadow: inset 0 0 0 1.5px rgb(147 186 255 / .35), 0 10px 26px -8px rgb(0 0 0 / .6) }
+.cp-page.t-midnight .cp-save[aria-pressed="true"] { background: #93BAFF; color: #071426; box-shadow: 0 10px 26px -8px rgb(0 0 0 / .6) }
 
 /* Полоса на главной: новое с прошлого визита + ближайшие дедлайны. */
 .hp-strip { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 26px }

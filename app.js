@@ -287,7 +287,10 @@
     statsSend({ path: 'saved/' + (on ? 'add' : 'remove') + '/' + c.slug, title: c.name.ru + (on ? ' — сохранили' : ' — убрали из сохранённых'), event: true });
     return on;
   }
-  function favInner(on, T) { return icon(on ? 'bookmarkf' : 'bookmark', 19) + '<span>' + esc(on ? T.fav_on : T.fav_add) + '</span>'; }
+  // Кнопка — только значок: подпись в aria-label и всплывающей подсказке.
+  // sv-burst — 8 искр и кольцо, которые разлетаются при сохранении.
+  function favInner(on) { return '<span class="sv-ic">' + icon(on ? 'bookmarkf' : 'bookmark', 22) + '</span><span class="sv-burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>'; }
+  function favAttrs(on, T) { var t = esc(on ? T.fav_on : T.fav_add); return ' aria-label="' + t + '" title="' + t + '"'; }
   function syncSavedNav() {
     var a = document.getElementById('nav-saved');
     if (!a) return;
@@ -1123,6 +1126,9 @@
         ? '<img class="cp-img fill" src="' + esc(photo) + '" alt="' + esc(c.name[L]) + '">'
         : '<img class="cp-bg" src="' + esc(photo) + '" alt="" aria-hidden="true"><img class="cp-img" src="' + esc(photo) + '" alt="' + esc(c.name[L]) + '">')
       : coverArt(c)) +
+      // «Сохранить» — круглая закладка в правом нижнем углу обложки (как в Instagram);
+      // список сохранённого открывается значком в шапке.
+      '<button class="cp-save" type="button" data-action="fav" data-id="' + esc(c.slug) + '" aria-pressed="' + isSaved(c) + '"' + favAttrs(isSaved(c), T) + '>' + favInner(isSaved(c)) + '</button>' +
       '</div>';
 
     var head = '<header class="cp-head"><span class="cp-cat">' + icon(c.cat, 18) + esc(catLabel(c.cat, L)) + '</span>' +
@@ -1135,10 +1141,8 @@
       (c.beginner ? '<span class="m beg">' + esc(T.beginner) + '</span>' : '') +
       (c.verified ? '<span class="m ok">' + icon('check', 13) + esc(T.verified) + '</span>'
         : isOpen(c) ? '<span class="m src">' + esc(T.open_badge) + '</span>' : '') +
+      (isNew(c) ? '<span class="m new">' + icon('spark', 13) + esc(T.new_badge) + '</span>' : '') +
       '</div>' +
-      // «Сохранить» — закладка в этом браузере; список открывается значком в шапке.
-      '<div class="cp-acts"><button class="cp-save" type="button" data-action="fav" data-id="' + esc(c.slug) + '" aria-pressed="' + isSaved(c) + '">' + favInner(isSaved(c), T) + '</button>' +
-      (isNew(c) ? '<span class="m new">' + icon('spark', 13) + esc(T.new_badge) + '</span>' : '') + '</div>' +
       '</header>';
 
     // Все направления центра — кнопками: нажал и попал в каталог этой секции.
@@ -2945,7 +2949,16 @@
         var on = toggleSaved(id), T5 = STR[state.lang];
         if (on === null) break;
         el.setAttribute('aria-pressed', String(on));
-        el.innerHTML = favInner(on, T5);
+        el.innerHTML = favInner(on);
+        el.setAttribute('aria-label', on ? T5.fav_on : T5.fav_add);
+        el.title = on ? T5.fav_on : T5.fav_add;
+        // Сохранили — кнопка подпрыгивает, значок пружинит, разлетаются искры.
+        // Убрали — значок коротко сжимается. Перезапуск: снять класс, reflow, поставить.
+        el.classList.remove('sv-go', 'sv-off');
+        void el.offsetWidth;
+        el.classList.add(on ? 'sv-go' : 'sv-off');
+        clearTimeout(el._svT);
+        el._svT = setTimeout(function () { el.classList.remove('sv-go', 'sv-off'); }, 800);
         syncSavedNav();
         toast(on ? T5.fav_added_t : T5.fav_removed_t);
         break;
