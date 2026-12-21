@@ -2203,9 +2203,6 @@
     if (d && FX.dots) FX.dots(d, Object.assign({ intro: intro }, DOTS));
     var dc = app.querySelector('[data-depth]');
     if (dc && FX.depth) FX.depth(dc);
-    // Огоньки на небе «Лагерей» стоят, если человек просил меньше движения.
-    var sky = app.querySelector('.cx-sky-svg');
-    if (sky && FX.reduced && sky.pauseAnimations) sky.pauseAnimations();
   }
 
   // Панель фильтров на компьютере прилипает под шапкой. Пока она на своём
@@ -2560,20 +2557,6 @@
   function waLink(p, L) {
     return 'https://wa.me/' + String(p.wa || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(campGreet(p, L));
   }
-  // Небо за заголовком: тонкие пунктирные маршруты, по ним медленно летят огоньки.
-  function campSky() {
-    var arcs = ['M-40 300 Q 360 40 760 210', 'M380 470 Q 820 120 1480 260', 'M-60 120 Q 520 230 980 40', 'M700 520 Q 1050 300 1500 420'];
-    var dur = [16, 21, 18, 24];
-    return '<svg class="cx-sky-svg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-      '<defs><radialGradient id="cxg"><stop offset="0" stop-color="#FFE38A"/><stop offset=".35" stop-color="#FFD23F" stop-opacity=".55"/><stop offset="1" stop-color="#FFD23F" stop-opacity="0"/></radialGradient></defs>' +
-      arcs.map(function (d, i) {
-        return '<path id="cxa' + i + '" d="' + d + '" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="1.3" stroke-dasharray="2 9" stroke-linecap="round"/>' +
-          '<circle r="9" fill="url(#cxg)"><animateMotion dur="' + dur[i] + 's" begin="-' + (i * 4 + 2) + 's" repeatCount="indefinite"><mpath href="#cxa' + i + '"/></animateMotion></circle>';
-      }).join('') +
-      [[180, 90], [520, 60], [880, 140], [1180, 80], [1320, 200], [260, 380], [1040, 420]].map(function (s, i) {
-        return '<circle cx="' + s[0] + '" cy="' + s[1] + '" r="1.6" fill="#fff"><animate attributeName="opacity" values=".15;.7;.15" dur="' + (3 + i % 3) + 's" begin="-' + i + 's" repeatCount="indefinite"/></circle>';
-      }).join('') + '</svg>';
-  }
   function campCardHTML(p, L, T) {
     var prov = campProv(p);
     // card_n — сколько фото листается на карточке (вместе с обложкой), по умолчанию 4.
@@ -2594,14 +2577,21 @@
     var L = state.lang, T = STR[L];
     loadSerif();
     if (!CAMPS) loadCamps().then(function () { if (route().screen === 'camps') render({ keepScroll: true }); });
-    var list = campList(), body;
+    var list = campList(), body, fine = '';
     if (!CAMPS) body = '<div class="ct-wait" role="status">' + esc(T.cx_loading) + '</div>';
     else if (!list.length) body = '<div class="ct-wait">' + esc(T.cx_none) + '</div>';
     else {
       // Карточки собраны по организаторам: у каждого свой логотип и Instagram.
       var order = [];
       list.forEach(function (p) { if (order.indexOf(p.provider) < 0) order.push(p.provider); });
-      body = '<div class="cx-head" data-kids><h2 class="cx-h2">' + esc(T.cx_sec_h) + '</h2></div>' +
+      // Мелкий текст (пометка о рекламе, авторы фото) — в самом низу, под заголовком страницы.
+      fine = order.map(function (id) {
+        var prov = campProv({ provider: id }), items = list.filter(function (p) { return p.provider === id; });
+        return '<p class="cx-note">' + esc(T.cx_note.replace('{p}', prov.name).replace('{d}', longDate(CAMPS.updated, L, true))) + '</p>' +
+          items.filter(function (p) { return p.cover_credit && p.credit; }).map(function (p) { return '<p class="cd-credit">' + esc(tr(p.credit, L)) + '</p>'; }).join('');
+      }).join('');
+      // Заголовок вверху — главный (h1), «Лето, которое запомнится» под карточками — h2.
+      body = '<div class="cx-head" data-kids><h1 class="cx-h2">' + esc(T.cx_sec_h) + '</h1></div>' +
         order.map(function (id) {
           var prov = campProv({ provider: id }), items = list.filter(function (p) { return p.provider === id; });
           return '<section class="cx-prov">' +
@@ -2609,18 +2599,20 @@
             (prov.logo ? '<img src="' + esc(prov.logo) + '" alt="' + esc(prov.name) + '" height="38">' : '<b>' + esc(prov.name) + '</b>') +
             (prov.ig ? '<a class="cx-ig" href="' + esc(igLink(prov.ig)) + '" target="_blank" rel="noopener" data-track="camp-ig">' + icon('ig', 17) + '@' + esc(prov.ig) + '</a>' : '') +
             (prov.about ? '<small>' + esc(tr(prov.about, L)) + '</small>' : '') + '</div>' +
-            '<div class="cx-grid" data-items>' + items.map(function (p) { return campCardHTML(p, L, T); }).join('') + '</div>' +
-            '<p class="cx-note">' + esc(T.cx_note.replace('{p}', prov.name).replace('{d}', longDate(CAMPS.updated, L, true))) + '</p>' +
-            items.filter(function (p) { return p.cover_credit && p.credit; }).map(function (p) { return '<p class="cd-credit">' + esc(tr(p.credit, L)) + '</p>'; }).join('') + '</section>';
+            '<div class="cx-grid" data-items>' + items.map(function (p) { return campCardHTML(p, L, T); }).join('') + '</div></section>';
         }).join('');
     }
+    // С 22.12.2026 по просьбе Дамира: без «неба» с огоньками, сначала карточки,
+    // а заголовок «Лето, которое запомнится» с текстом — под ними.
     return '<div class="cx">' +
-      '<div class="cx-sky" aria-hidden="true">' + campSky() + '</div>' +
+      '<div class="wrap cx-body">' + body + '</div>' +
       '<section class="cx-top wrap" data-kids>' +
       '<p class="cx-eb">' + esc(T.cx_kicker) + ' · <b>' + esc(T.cx_summer.replace('{y}', campYear())) + '</b></p>' +
-      '<h1 class="cx-h">' + esc(T.cx_h1a) + ' <em>' + esc(T.cx_h1b) + '</em></h1>' +
+      // Пока карточек нет (загрузка или пусто), главным заголовком страницы остаётся этот.
+      (list.length && CAMPS ? '<h2 class="cx-h">' + esc(T.cx_h1a) + ' <em>' + esc(T.cx_h1b) + '</em></h2>'
+        : '<h1 class="cx-h">' + esc(T.cx_h1a) + ' <em>' + esc(T.cx_h1b) + '</em></h1>') +
       '<p class="cx-lead">' + esc(T.cx_lead) + '</p></section>' +
-      '<div class="wrap cx-body">' + body + '</div></div>';
+      (fine ? '<div class="wrap cx-fine">' + fine + '</div>' : '') + '</div>';
   }
   function campView(slug) {
     var L = state.lang, T = STR[L];
@@ -2814,7 +2806,8 @@
       var now = Date.now(), dt = Math.min(now - last, 1000);
       last = now;
       cards.forEach(function (c) {
-        var hold = !c._vis || c.matches(':hover');
+        // Фото стоят, пока карточку не видно, на неё навели мышь или на ней фокус с клавиатуры.
+        var hold = !c._vis || c.matches(':hover') || c.matches(':focus-visible');
         c.classList.toggle('paused', hold);
         var n = +c.getAttribute('data-n');
         if (hold || n < 2) return;

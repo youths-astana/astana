@@ -1211,14 +1211,9 @@ html[data-screen^="camp"] .pn-dot { opacity: 0 !important }
 @media (max-width: 999px) { .cats > :first-child { order: -2 } .cats > .camp { order: -1 } }
 
 /* Страница «Лагеря» */
-.cx { position: relative; padding-bottom: 72px; color: #fff;
-  background: radial-gradient(48% 55% at 96% 0%, rgb(255 196 60 / .2) 0%, rgb(255 196 60 / 0) 66%),
-              radial-gradient(45% 50% at 0% 35%, rgb(47 107 255 / .16) 0%, rgb(47 107 255 / 0) 70%),
-              linear-gradient(175deg, #101C52 0%, var(--night) 46%) }
-.cx-sky { position: absolute; left: 0; right: 0; top: 0; height: 620px; overflow: hidden; pointer-events: none;
-  -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent) }
-.cx-sky-svg { display: block; width: 100%; height: 100% }
-.cx-top { position: relative; display: grid; gap: 16px; padding-top: 64px; padding-bottom: 34px }
+/* С 22.12.2026: ровный тёмный фон без свечений и «неба»; сначала карточки, заголовок с текстом — под ними */
+.cx { position: relative; padding: 28px 0 72px; color: #fff; background: var(--night) }
+.cx-top { position: relative; display: grid; gap: 16px; margin-top: 56px; padding-top: 48px; border-top: 1px solid rgb(255 255 255 / .1) }
 .cx-eb { margin: 0; font-size: 12.5px; font-weight: 600; line-height: 1.35; letter-spacing: .24em; text-transform: uppercase; color: rgb(255 255 255 / .8) }
 .cx-eb b { color: var(--sun); font-weight: 700 }
 .cx-h { margin: 0; max-width: 11em; font-family: var(--serif); font-weight: 600; font-size: clamp(50px, 8.4vw, 96px); line-height: .96; letter-spacing: -.01em }
@@ -1232,10 +1227,12 @@ html[data-screen^="camp"] .pn-dot { opacity: 0 !important }
 .cx-from > span { font-size: 15px; font-weight: 500; color: rgb(255 255 255 / .65) }
 .cx-from img { display: block; height: 38px; width: auto; border-radius: 6px }
 .cx-from small { font-size: 13px; color: rgb(255 255 255 / .5); padding-left: 14px; border-left: 1px solid rgb(255 255 255 / .16) }
-.cx-ig { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .22); font-size: 14px; font-weight: 600; color: #fff }
+.cx-ig { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .22); font-size: 14px; font-weight: 600; color: #fff }
 .cx-ig:hover { color: #fff; background: rgb(255 255 255 / .08) }
 .cx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px }
 .cx-note { margin: 24px 0 0; max-width: 46em; font-size: 13.5px; line-height: 1.55; color: rgb(255 255 255 / .52) }
+.cx-fine { margin-top: 40px }
+.cx-fine > .cx-note:first-child { margin-top: 0 }
 @media (max-width: 999px) { .cx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 /* На широком экране карточки крупнее: сетка выходит за колонку текста (до 1400 px), карточки выше */
 @media (min-width: 1000px) {
@@ -1245,10 +1242,12 @@ html[data-screen^="camp"] .pn-dot { opacity: 0 !important }
   .cx-head { justify-items: center; text-align: center; margin-top: 16px }
   .cx-h2 { font-size: clamp(52px, 5.4vw, 76px) }
   .cx-from { justify-content: center; margin-bottom: 34px }
-  .cx-prov > .cx-note, .cx-prov > .cd-credit { margin-left: auto; margin-right: auto; text-align: center }
+  .cx-fine > .cx-note, .cx-fine > .cd-credit { margin-left: auto; margin-right: auto; text-align: center }
+  /* Заголовок страницы под карточками — по центру, как «Куда поедем летом» */
+  .cx-top { justify-items: center; text-align: center }
 }
 @media (max-width: 640px) {
-  .cx-top { padding-top: 40px }
+  .cx-top { margin-top: 44px; padding-top: 36px }
   .cx-from small { flex-basis: 100%; padding-left: 0; border: 0 }
   .cx-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 18px; margin: 0 -18px; padding: 4px 18px 10px; scrollbar-width: none }
   .cx-grid::-webkit-scrollbar { display: none }
@@ -1259,6 +1258,9 @@ html[data-screen^="camp"] .pn-dot { opacity: 0 !important }
 .cc { position: relative; display: block; aspect-ratio: 4 / 5; container-type: inline-size; overflow: hidden; isolation: isolate; border-radius: 26px; color: #fff; background: #141C44;
   box-shadow: 0 30px 60px -22px rgb(0 0 0 / .65); transition: transform .3s var(--ease), box-shadow .3s }
 .cc:hover { color: #fff; transform: translateY(-4px); box-shadow: 0 36px 70px -22px rgb(0 0 0 / .75) }
+/* Фокус с клавиатуры: жёлтая рамка, скругление карточки не меняется (общее правило ставит 10 px) */
+.cc:focus-visible { outline: 3px solid var(--sun); outline-offset: 4px; border-radius: 26px }
+.cx-ig:focus-visible { outline: 2.5px solid var(--sun); outline-offset: 3px; border-radius: 999px }
 .cc-ph { position: absolute; inset: 0 }
 .cc-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.07); transition: opacity 1s ease, transform 6s linear }
 .cc-ph img.on { opacity: 1; transform: scale(1) }
@@ -1276,10 +1278,12 @@ html[data-screen^="camp"] .pn-dot { opacity: 0 !important }
 .cc-top { position: absolute; z-index: 2; left: 16px; right: 16px; top: 28px; left: clamp(16px, 4.5cqw, 22px); right: clamp(16px, 4.5cqw, 22px); top: clamp(28px, 7.6cqw, 36px); display: flex; justify-content: space-between; align-items: center; gap: 8px }
 .cc-ig { display: inline-flex; align-items: center; gap: 5px; min-width: 0; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-size: clamp(12px, 3.1cqw, 14px); font-weight: 600;
   background: rgb(10 14 32 / .36); border: 1px solid rgb(255 255 255 / .22); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px) }
-.cc-ad { flex: none; font-size: 10.5px; font-size: clamp(10.5px, 2.6cqw, 12px); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgb(255 255 255 / .8) }
+/* Пометка «Реклама» обязательна — на своей подложке, чтобы читалась и на светлом небе */
+.cc-ad { flex: none; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-size: clamp(12px, 2.8cqw, 13px); font-weight: 700; line-height: 1.2; letter-spacing: .12em; text-transform: uppercase; color: #fff;
+  background: rgb(10 14 32 / .5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px) }
 .cc-txt { position: absolute; z-index: 2; left: 22px; right: 22px; bottom: 22px; left: clamp(20px, 6.4cqw, 32px); right: clamp(20px, 6.4cqw, 32px); bottom: clamp(20px, 6.4cqw, 32px); display: flex; flex-direction: column; align-items: flex-start }
-.cc-new { display: inline-block; margin-bottom: 10px; padding: 6px 8px; border-radius: 6px; background: var(--sun); color: #14183A; font-size: 10.5px; font-weight: 800; line-height: 1; letter-spacing: .14em; text-transform: uppercase; font-size: clamp(10.5px, 2.6cqw, 12px) }
-.cc-eb { margin-bottom: 9px; font-size: 11.5px; font-size: clamp(11px, 2.9cqw, 13.5px); font-weight: 600; line-height: 1.3; letter-spacing: .2em; text-transform: uppercase; color: rgb(255 255 255 / .86) }
+.cc-new { display: inline-block; margin-bottom: 10px; padding: 6px 8px; border-radius: 6px; background: var(--sun); color: #14183A; font-size: 10.5px; font-weight: 800; line-height: 1; letter-spacing: .14em; text-transform: uppercase; font-size: clamp(12px, 2.8cqw, 13px) }
+.cc-eb { margin-bottom: 9px; font-size: 12px; font-size: clamp(12px, 2.9cqw, 13.5px); font-weight: 600; line-height: 1.3; letter-spacing: .16em; text-wrap: balance; text-transform: uppercase; color: rgb(255 255 255 / .86) }
 .cc-t { font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 3.6vw, 44px); font-size: clamp(34px, 12cqw, 62px); line-height: .95 }
 .cc-meta { margin-top: 10px; font-size: 14.5px; font-size: clamp(14px, 3.7cqw, 17.5px); font-weight: 500; color: rgb(255 255 255 / .86) }
 .cc-row { align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / .18) }
@@ -1368,7 +1372,7 @@ html[data-screen^="camp"] .pn-dot { opacity: 0 !important }
 .cd-hl figcaption { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 18px }
 .cd-hl small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--sun) }
 .cd-hl b { display: block; margin-top: 6px; font-family: var(--serif); font-weight: 600; font-size: 29px; line-height: 1.05 }
-.cd-credit { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: rgb(255 255 255 / .42) }
+.cd-credit { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: rgb(255 255 255 / .62) }
 /* Что входит в цену */
 .cd-inc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start }
 .cd-inc > div { padding: 28px 30px; border-radius: 22px; background: rgb(255 255 255 / .05); border: 1px solid rgb(255 255 255 / .1) }
