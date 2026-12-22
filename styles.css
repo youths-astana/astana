@@ -18,7 +18,7 @@
   --ink: #0E1530;
   --muted: #4D5674;
   --soft: #67708C;
-  --faint: #8C94AB;
+  --faint: #5F6780; /* было #8C94AB (2,8–3:1); с 22.12.2026 — 5,2–5,6:1 на светлом фоне */
   --line: #E3E8F2;
   --line-2: #EDF0F7;
   --field: #D5DBE8;
@@ -30,8 +30,8 @@
   --gold: #D9A441;
   --gold-dk: #8A5B12;
   --gold-lt: #FFF8E8;
-  --wa: #148F4E;
-  --wa-dk: #0E7A41;
+  --wa: #12804A; /* было #148F4E: белый текст 4,1:1, стало 5:1 */
+  --wa-dk: #0B6A38;
   --r-xl: 28px;
   --r-l: 22px;
   --r-m: 16px;
@@ -122,7 +122,7 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
 .top-cta:hover { background: var(--navy-2); color: #fff }
 @media (min-width: 1040px) { .top-cta { display: inline-flex } }
 .langs { display: flex; gap: 2px; padding: 3px; margin-left: 6px; background: var(--chip); border-radius: 11px }
-.langs button { border: 0; min-height: 36px; padding: 0 10px; border-radius: 8px; background: transparent; font-size: 12px; font-weight: 700; letter-spacing: .03em; color: var(--soft) }
+.langs button { border: 0; min-height: 44px; min-width: 44px; padding: 0 10px; border-radius: 8px; background: transparent; font-size: 12px; font-weight: 700; letter-spacing: .03em; color: #5A6380 }
 .langs button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgb(16 34 92 / .1) }
 @media (max-width: 460px) {
   .brand .city { display: none }
@@ -163,7 +163,7 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
 .hero-found:hover { color: #fff }
 .hero-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px }
 .hero-quick .lbl { font-size: 13px; color: #8FA0D6; margin-right: 2px }
-.q-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px 0 10px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .16); background: rgb(255 255 255 / .07); color: #E8EEFF; font-size: 13.5px; font-weight: 600; transition: background .15s, transform .15s }
+.q-chip { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px 0 10px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .16); background: rgb(255 255 255 / .07); color: #E8EEFF; font-size: 13.5px; font-weight: 600; transition: background .15s, transform .15s }
 .q-chip:hover { background: rgb(255 255 255 / .15); color: #fff; transform: translateY(-1px) }
 .q-chip .ic-svg { color: oklch(0.82 0.11 var(--h)) }
 .q-chip.dice { padding: 0 14px 0 11px; border-style: dashed }
@@ -213,7 +213,7 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
 /* ---------- секции главной ---------- */
 .sec { padding-top: 44px }
 .sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 18px }
-.sec-kicker { margin: 0 0 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent) }
+.sec-kicker { margin: 0 0 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent-dk) }
 .sec-h { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(22px, 3.8vw, 32px); line-height: 1.12; letter-spacing: -0.035em; text-wrap: balance }
 .sec-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; white-space: nowrap; font-size: 14.5px; font-weight: 600 }
 
@@ -388,7 +388,7 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
   .cs-tools .addbtn { grid-column: 1 / -1; justify-self: start }
 }
 /* «Добавить сообщество» — тёмная таблетка, как кнопка в шапке: для организаторов. */
-.addbtn { display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 16px 0 13px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 16px -6px rgb(14 21 48 / .5); transition: background .15s, scale .15s }
+.addbtn { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 13px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 16px -6px rgb(14 21 48 / .5); transition: background .15s, scale .15s }
 .addbtn:hover { background: var(--navy-2) }
 .addbtn:active { scale: .96 }
 /* Доехали до карточки «Добавить своё» — она вспыхивает голубым кольцом. */
@@ -403,7 +403,7 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
 .sel select { -webkit-appearance: none; appearance: none; min-height: 36px; padding: 0; border: 0; outline: none; background: transparent; font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer; max-width: 13em; text-overflow: ellipsis }
 .sel::after { content: ""; position: absolute; right: 13px; top: 50%; width: 7px; height: 7px; margin-top: -5px; border-right: 1.8px solid var(--soft); border-bottom: 1.8px solid var(--soft); transform: rotate(45deg); pointer-events: none }
 .seg { display: inline-flex; padding: 3px; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--accent-bg); box-shadow: 0 4px 14px rgb(47 107 255 / .18) }
-.seg button { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 15px; border: 0; border-radius: 999px; background: transparent; font-size: 14px; font-weight: 700; color: var(--accent-dk); transition: background .15s, color .15s }
+.seg button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 15px; border: 0; border-radius: 999px; background: transparent; font-size: 14px; font-weight: 700; color: var(--accent-dk); transition: background .15s, color .15s }
 .seg button:hover { background: rgb(47 107 255 / .12) }
 .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: 0 2px 8px rgb(47 107 255 / .35) }
 .seg .ic-svg { width: 17px; height: 17px }
@@ -569,7 +569,7 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
 
 /* Направления центра на его странице — кнопками в каталог нужной секции. */
 .cp-dirs { order: 2; display: flex; flex-wrap: wrap; gap: 8px }
-.dir { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; padding: 0 14px 0 10px; border: 0; border-radius: 999px; background: oklch(0.95 0.045 var(--h)); color: oklch(0.42 0.14 var(--h)); font-size: 13.5px; font-weight: 700; transition: background .15s, transform .15s }
+.dir { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px 0 10px; border: 0; border-radius: 999px; background: oklch(0.95 0.045 var(--h)); color: oklch(0.42 0.14 var(--h)); font-size: 13.5px; font-weight: 700; transition: background .15s, transform .15s }
 .dir:hover { background: oklch(0.91 0.07 var(--h)); transform: translateY(-1px) }
 
 /* Карточка из открытых источников: откуда сведения и как подтвердить/убрать. */
@@ -637,8 +637,8 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
 .chat { margin-top: 14px; padding: 14px 12px 12px; border-radius: 18px; background: #EFE7DD; background-image: radial-gradient(rgb(0 0 0 / .035) 1px, transparent 1px); background-size: 14px 14px }
 .chat-lbl { margin: 0 4px 10px; font-size: 12.5px; font-weight: 600; color: #6B6356 }
 .bubble { position: relative; margin-left: auto; width: fit-content; max-width: 94%; padding: 9px 12px 20px; border-radius: 14px 14px 4px 14px; background: #D9FDD3; color: #111B21; font-size: 14.5px; line-height: 1.45; box-shadow: 0 1px .5px rgb(0 0 0 / .13) }
-.bubble time { position: absolute; right: 10px; bottom: 4px; font-size: 11px; color: #5E7A63 }
-.chat-copy { display: flex; align-items: center; gap: 6px; min-height: 40px; margin: 10px 0 0 auto; padding: 0 14px; border: 0; border-radius: 11px; background: rgb(255 255 255 / .75); font-size: 13.5px; font-weight: 700; color: #3B5A44 }
+.bubble time { position: absolute; right: 10px; bottom: 4px; font-size: 11px; color: #4A6650 }
+.chat-copy { display: flex; align-items: center; gap: 6px; min-height: 44px; margin: 10px 0 0 auto; padding: 0 14px; border: 0; border-radius: 11px; background: rgb(255 255 255 / .75); font-size: 13.5px; font-weight: 700; color: #3B5A44 }
 .chat-copy:hover { background: #fff }
 .soc { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 12px }
 .soc a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; font-size: 14.5px; font-weight: 700; color: var(--ink) }
@@ -648,7 +648,7 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
 .join-note .ic-svg { flex: none; margin-top: 1px }
 .trust { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--card) }
 .trust .date { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--ok) }
-.linkish { min-height: 40px; padding: 0; border: 0; background: none; font-size: 13px; font-weight: 600; color: var(--soft); text-decoration: underline; text-underline-offset: 3px }
+.linkish { min-height: 44px; padding: 0; border: 0; background: none; font-size: 13px; font-weight: 600; color: var(--soft); text-decoration: underline; text-underline-offset: 3px }
 .linkish:hover { color: var(--accent) }
 .thanks { font-size: 13px; font-weight: 600; color: var(--ok) }
 .share { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--card) }
@@ -658,8 +658,8 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
 .share h2 { margin: 0 0 2px; font-size: 13.5px; font-weight: 700 }
 .share-url { margin: 0 0 4px; font-size: 12px; color: var(--soft); word-break: break-all }
 .share-actions { display: flex; flex-wrap: wrap; gap: 2px 14px }
-.share-actions button { min-height: 36px; padding: 0; border: 0; background: none; font-size: 13px; font-weight: 700; color: var(--accent) }
-.upd-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600 }
+.share-actions button { min-height: 44px; padding: 0; border: 0; background: none; font-size: 13px; font-weight: 700; color: var(--accent) }
+.upd-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 13.5px; font-weight: 600 }
 
 /* Фото и видео */
 .media { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)) }
@@ -687,7 +687,7 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
 .media-empty .ic { grid-row: span 2; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: radial-gradient(circle at 30% 107%, #FDD576 0%, #F5853F 24%, #DD2A7B 52%, #8134AF 78%, #515BD4 100%); color: #fff }
 .media-empty b { font-size: 15px }
 .media-empty p { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--muted) }
-.media-empty a { font-weight: 700 }
+.media-empty a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--accent-dk) }
 
 /* Мини-карта */
 .mini-map { height: 240px; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: #EEF1F6 }
@@ -908,7 +908,7 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
    выдачей открывает матовый слой, и пузыри-кнопки выпрыгивают по очереди
    (scale 0 → 1 с перелётом, задержка --dl у каждого своя), а подписи
    выезжают снизу. На компьютере пузыри стоят с наклоном --rot, по три в ряд. */
-.fbtn { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 0 16px 0 14px; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--accent-bg); font-size: 14px; font-weight: 700; color: var(--accent-dk); box-shadow: 0 4px 14px rgb(47 107 255 / .18); transition: background .15s, color .15s, scale .15s }
+.fbtn { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 14px; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--accent-bg); font-size: 14px; font-weight: 700; color: var(--accent-dk); box-shadow: 0 4px 14px rgb(47 107 255 / .18); transition: background .15s, color .15s, scale .15s }
 .fbtn:hover { background: #E2ECFF }
 .fbtn:active { scale: .96 }
 .fbtn.on { background: var(--accent); color: #fff }
@@ -1173,7 +1173,7 @@ html[data-screen^="camp"] .nav-link { color: rgb(255 255 255 / .72) }
 html[data-screen^="camp"] .nav-link:hover { color: #fff; background: rgb(255 255 255 / .08) }
 html[data-screen^="camp"] .top-cta { background: #fff; color: var(--night) }
 html[data-screen^="camp"] .langs { background: rgb(255 255 255 / .08) }
-html[data-screen^="camp"] .langs button { color: rgb(255 255 255 / .6) }
+html[data-screen^="camp"] .langs button { color: rgb(255 255 255 / .75) }
 html[data-screen^="camp"] .langs button[aria-pressed="true"] { background: #fff; color: var(--night) }
 html[data-screen^="camp"] .pnav-h .pn-bar { background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1) }
 html[data-screen^="camp"] .pnav-h .pn-item:not(.camp) { background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); color: rgb(255 255 255 / .74) }
@@ -1735,6 +1735,7 @@ html[data-screen="club"][data-card-theme="midnight"] .pnav-h .pn-item:not(.camp)
 .cp-page.t-midnight .media-empty { border-color: rgb(147 186 255 / .35); background: rgb(19 31 49 / .9); color: var(--mn-text) }
 .cp-page.t-midnight .media-empty b { color: #EDF3FC }
 .cp-page.t-midnight .media-empty a { color: #93BAFF }
+.cp-page.t-midnight .media-empty p { color: var(--mn-muted) }
 .cp-page.t-midnight .join-card { border-color: var(--c-line); background: var(--mn-panel); color: #EDF3FC; box-shadow: var(--c-shadow) }
 .cp-page.t-midnight .join-card > h2 { background: linear-gradient(135deg, #2D65C8 0%, #3E83FB 100%); color: #fff }
 /* готовое сообщение — как WhatsApp в тёмной теме */
@@ -1894,7 +1895,7 @@ html[data-screen="club"][data-card-theme="ustem"] body { background-color: #F5F7
 .since-chip.more { color: var(--muted) }
 .dl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px }
 .dl-h { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(19px, 2.6vw, 24px); line-height: 1.15; letter-spacing: -0.03em }
-.dl-all { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; font-size: 14px; font-weight: 600; color: var(--accent-dk); white-space: nowrap }
+.dl-all { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--accent-dk); white-space: nowrap }
 .dl-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
 .dl-card { position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; overflow: hidden; padding: 15px 14px 12px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--card); color: var(--ink); box-shadow: var(--sh-1); transition: transform .2s var(--ease), box-shadow .2s var(--ease) }
 .dl-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, oklch(0.62 0.16 var(--h)), oklch(0.74 0.13 calc(var(--h) + 40))) }
