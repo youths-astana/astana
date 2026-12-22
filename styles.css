@@ -1220,12 +1220,14 @@ html[data-screen^="camp"] .pn-dot { opacity: 0 !important }
 .cx-h em { font-style: italic; color: var(--sun) }
 .cx-lead { margin: 0; max-width: 32em; font-family: var(--serif); font-size: clamp(19px, 2.2vw, 24px); line-height: 1.42; color: rgb(255 255 255 / .86) }
 .cx-body { position: relative }
-.cx-head { display: grid; gap: 10px; margin: 22px 0 18px }
 .cx-h2 { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(36px, 5vw, 52px); line-height: 1; letter-spacing: -.005em }
 .cx-prov + .cx-prov { margin-top: 56px }
-.cx-from { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin: 0 0 24px }
-.cx-from > span { font-size: 15px; font-weight: 500; color: rgb(255 255 255 / .65) }
-.cx-from img { display: block; height: 38px; width: auto; border-radius: 6px }
+/* С 22.12.2026: главный заголовок — «Летние программы от [логотип]», рядом Instagram */
+.cx-from { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin: 14px 0 28px }
+.cx-fh { margin: 0; font-family: var(--serif); font-weight: 600; font-size: clamp(38px, 4.6vw, 64px); line-height: 1; letter-spacing: -.005em; color: #fff; text-wrap: balance }
+.cx-logo { display: block; flex: none; height: clamp(38px, 3.6vw, 50px); width: auto; border-radius: 8px }
+b.cx-logo { height: auto; font-size: 22px; font-weight: 700 }
+.cx-from-lead .cx-logo { order: -1 }
 .cx-from small { font-size: 13px; color: rgb(255 255 255 / .5); padding-left: 14px; border-left: 1px solid rgb(255 255 255 / .16) }
 .cx-ig { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .22); font-size: 14px; font-weight: 600; color: #fff }
 .cx-ig:hover { color: #fff; background: rgb(255 255 255 / .08) }
@@ -1239,16 +1241,23 @@ html[data-screen^="camp"] .pn-dot { opacity: 0 !important }
   .cx-grid { width: min(calc(100vw - 56px), 1400px); margin-left: calc(50% - min(50vw - 28px, 700px)); gap: 24px }
   .cx-grid > .cc { aspect-ratio: 3 / 4 }
   /* Заголовок раздела — по центру над широкой лентой карточек */
-  .cx-head { justify-items: center; text-align: center; margin-top: 16px }
   .cx-h2 { font-size: clamp(52px, 5.4vw, 76px) }
-  .cx-from { justify-content: center; margin-bottom: 34px }
+  .cx-from { justify-content: center; margin: 22px 0 36px }
+  .cx-fh { justify-content: center; text-align: center }
+  .cx-from small { flex-basis: 100%; text-align: center; padding-left: 0; border: 0 }
   .cx-fine > .cx-note, .cx-fine > .cd-credit { margin-left: auto; margin-right: auto; text-align: center }
-  /* Заголовок страницы под карточками — по центру, как «Куда поедем летом» */
+  /* Заголовок «Лето, которое запомнится» под карточками — тоже по центру */
   .cx-top { justify-items: center; text-align: center }
 }
 @media (max-width: 640px) {
   .cx-top { margin-top: 44px; padding-top: 36px }
   .cx-from small { flex-basis: 100%; padding-left: 0; border: 0 }
+  /* Телефон: заголовок отдельной строкой, под ним логотип и Instagram рядом, по центру строки по высоте */
+  .cx-from { gap: 14px 10px }
+  .cx-fh { flex-basis: 100% }
+  .cx-logo { height: 34px }
+  .cx-from .cx-ig { padding: 0 12px; font-size: 13.5px }
+  .cx-from-lead .cx-ig { order: -1 }
   .cx-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 18px; margin: 0 -18px; padding: 4px 18px 10px; scrollbar-width: none }
   .cx-grid::-webkit-scrollbar { display: none }
   .cx-grid > .cc { flex: 0 0 87%; aspect-ratio: 2 / 3; scroll-snap-align: start }
@@ -1325,6 +1334,12 @@ html[data-screen^="camp"] .pn-dot { opacity: 0 !important }
 .cd-b1:hover { color: #14183A; background: #FFE066 }
 .cd-b2 { border: 1.5px solid rgb(255 255 255 / .85); color: #fff }
 .cd-b2:hover { color: #fff; background: rgb(255 255 255 / .1) }
+/* «Спросите у того, кто уже ездил» — одна строка-плашка, не отдельный большой раздел */
+.cd-peer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; margin-top: 64px; padding: 24px 28px; border: 1px solid rgb(255 255 255 / .14); border-radius: 22px; background: rgb(255 255 255 / .04) }
+.cd-peer > div { flex: 1 1 340px }
+.cd-peer h2 { margin: 0 0 8px; font-family: var(--serif); font-weight: 600; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.1 }
+.cd-peer p { margin: 0; max-width: 60ch; font-size: 15px; line-height: 1.55; color: rgb(255 255 255 / .78) }
+.cd-peer + .cd-req { margin-top: 40px }
 .cd-stats { background: #FBFAF6; color: #0F1630; border-top: 3px solid var(--sun) }
 .cd-stats ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 auto; padding-top: 30px; padding-bottom: 30px; list-style: none }
 .cd-stats li { min-width: 0; padding: 0 28px; border-left: 1px solid #D9D6CC }

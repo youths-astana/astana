@@ -2590,13 +2590,22 @@
         return '<p class="cx-note">' + esc(T.cx_note.replace('{p}', prov.name).replace('{d}', longDate(CAMPS.updated, L, true))) + '</p>' +
           items.filter(function (p) { return p.cover_credit && p.credit; }).map(function (p) { return '<p class="cd-credit">' + esc(tr(p.credit, L)) + '</p>'; }).join('');
       }).join('');
-      // Заголовок вверху — главный (h1), «Лето, которое запомнится» под карточками — h2.
-      body = '<div class="cx-head" data-kids><h1 class="cx-h2">' + esc(T.cx_sec_h) + '</h1></div>' +
+      // С 22.12.2026 по просьбе Дамира: вместо «Куда поедем летом» главный заголовок —
+      // «Летние программы от [логотип]» и рядом их Instagram. «Лето, которое запомнится» под карточками — h2.
+      // Если организаторов станет несколько, у каждого свой h2, а общий h1 — только для экранных чтецов.
+      var one = order.length === 1, hT = one ? 'h1' : 'h2', words = T.cx_from.split('{p}');
+      body = (one ? '' : '<h1 class="sr-only">' + esc(T.cx_sec_h) + '</h1>') +
         order.map(function (id) {
           var prov = campProv({ provider: id }), items = list.filter(function (p) { return p.provider === id; });
+          var pre = words[0].trim(), post = (words[1] || '').trim();
+          // Логотип стоит рядом с заголовком, а не внутри: так на телефоне логотип и Instagram встают в одну строку.
+          // Имя организатора есть в самом заголовке для экранных чтецов (sr-only), картинка для них скрыта.
+          // В казахском имя идёт первым («StudyMe жазғы бағдарламалары») — тогда логотип ставим перед текстом (cx-from-lead).
+          var mark = prov.logo ? '<img class="cx-logo" src="' + esc(prov.logo) + '" alt="" aria-hidden="true" width="834" height="236">' : '<b class="cx-logo" aria-hidden="true">' + esc(prov.name) + '</b>';
           return '<section class="cx-prov">' +
-            '<div class="cx-from" data-reveal><span>' + esc(T.cx_from) + '</span>' +
-            (prov.logo ? '<img src="' + esc(prov.logo) + '" alt="' + esc(prov.name) + '" height="38">' : '<b>' + esc(prov.name) + '</b>') +
+            '<div class="cx-from' + (pre ? '' : ' cx-from-lead') + '" data-reveal><' + hT + ' class="cx-fh">' +
+            (pre ? esc(pre) + ' ' : '') + '<span class="sr-only">' + esc(prov.name) + '</span>' + (post ? ' ' + esc(post) : '') +
+            '</' + hT + '>' + mark +
             (prov.ig ? '<a class="cx-ig" href="' + esc(igLink(prov.ig)) + '" target="_blank" rel="noopener" data-track="camp-ig">' + icon('ig', 17) + '@' + esc(prov.ig) + '</a>' : '') +
             (prov.about ? '<small>' + esc(tr(prov.about, L)) + '</small>' : '') + '</div>' +
             '<div class="cx-grid" data-items>' + items.map(function (p) { return campCardHTML(p, L, T); }).join('') + '</div></section>';
@@ -2669,6 +2678,10 @@
       '<div class="cd-inc" data-kids><div><h3>' + esc(T.cx_inc) + '</h3>' + list(tr(p.inc, L), 'yes') + '</div>' +
       '<div><h3>' + esc(T.cx_exc) + '</h3>' + list(tr(p.exc, L), 'no') +
       (p.know ? '<div class="cd-know"><b>' + esc(T.cx_know) + '</b><p>' + esc(tr(p.know, L)) + '</p></div>' : '') + '</div></div></section>' +
+      // С 22.12.2026: «спросите у того, кто ездил» — Дамир ездил со StudyMe в Европу и Англию (поле peer в camps.json).
+      // Только Instagram, без телефона; партнёрство с организатором названо прямо в тексте.
+      (p.peer ? '<section class="cd-peer" data-reveal><div><h2>' + esc(T.cx_peer_h) + '</h2><p>' + esc(T.cx_peer_p.replace(/\{p\}/g, prov.name)) + '</p></div>' +
+        '<a class="cd-b2" href="' + esc(igLink(p.peer)) + '" target="_blank" rel="noopener" data-track="camp-peer">' + icon('ig', 19) + esc(T.cx_peer_b) + '</a></section>' : '') +
       campLeadHTML(p, prov, T) +
       '<section class="cd-cta" data-reveal><div><h2>' + esc(T.cx_cta_h) + '</h2><p>' + esc(T.cx_cta_p.replace('{w}', p.wa_word || '').replace('{p}', prov.name)) + '</p></div>' +
       '<div class="cd-btns"><a class="cd-b1" href="' + esc(wa) + '" target="_blank" rel="noopener" data-track="camp-wa">' + icon('wa', 20) + esc(T.cx_wa) + '</a>' +

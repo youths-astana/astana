@@ -332,7 +332,7 @@
    "wa_word": "Япония"
   },
   {
-   "slug": "europe",
+   "slug": "europe", "peer": "_zhagaparov_",
    "provider": "studyme",
    "start": "2027-07-03",
    "end": "2027-07-23",
@@ -652,7 +652,7 @@
    "wa_word": "Евротур"
   },
   {
-   "slug": "england",
+   "slug": "england", "peer": "_zhagaparov_",
    "provider": "studyme",
    "start": "2027-08-03",
    "end": "2027-08-17",
