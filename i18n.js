@@ -896,5 +896,10 @@ Object.assign(STR.en, {
   open_sep_p: 'Compiled by us from the qosymsha.kz registry and websites. Not yet confirmed by the organisers — check before joining.'
 });
 
+// Разбор 23.12: Яндекс Карты рядом с 2ГИС и Google, подписи страницы «Карта».
+Object.assign(STR.ru, { ymaps: 'Яндекс Карты', map_on: '{n} на карте', map_off: 'ещё {m} — онлайн или без точного адреса' });
+Object.assign(STR.kz, { ymaps: 'Яндекс Карталар', map_on: 'Картада: {n}', map_off: 'тағы {m} — онлайн немесе нақты мекенжайсыз' });
+Object.assign(STR.en, { ymaps: 'Yandex Maps', map_on: '{n} on the map', map_off: '{m} more are online or have no exact address' });
+
   return STR;
 })();

@@ -177,7 +177,9 @@
     // Закладка, а не сердце: сердце уже занято «Волонтёрством».
     bookmark: '<path d="M7.5 3.5h9A1.5 1.5 0 0 1 18 5v15.5l-6-4.2-6 4.2V5a1.5 1.5 0 0 1 1.5-1.5z"/>',
     bookmarkf: '<path fill="currentColor" d="M7.5 3.5h9A1.5 1.5 0 0 1 18 5v15.5l-6-4.2-6 4.2V5a1.5 1.5 0 0 1 1.5-1.5z"/>',
-    bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>'
+    bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+    home: '<path d="M3.5 10.5 12 3.5l8.5 7V19a1.5 1.5 0 0 1-1.5 1.5h-4.5v-6h-5v6H5A1.5 1.5 0 0 1 3.5 19z"/>',
+    locate: '<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>'
   };
   function icon(name, size) {
     var s = size || 22;
@@ -782,39 +784,27 @@
       }).join('') + '</div></div>';
   }
 
-  // Направления — цветные плитки, как полки в магазине приложений: сразу видно,
-  // что это каталог и что в нём есть. Сначала те, где уже есть сообщества.
-  // Длинное слово на плитке переносим только в одном месте: «програм-мирование».
-  // Остальные названия помещаются целиком, а автоматические переносы Safari выглядят рвано.
-  function softLabel(t) { return esc(t).replace(/программирование/g, 'програм&shy;мирование'); }
-  function catsHTML() {
-    var L = state.lang, T = STR[L], cnt = {}, ALL = state.age ? allClubs().filter(fitsAge) : allClubs();
+  // Направления — цветные чипы одной строкой (главная, каталог, карта): у каждого свой
+  // оттенок --h, выбранный залит цветом направления. Плитки и жёлтые «Лагеря» среди
+  // фильтров убраны (разбор 23.12: фильтров было слишком много, лагеря выделены в меню).
+  function catCounts() {
+    var cnt = {}, ALL = state.age ? allClubs().filter(fitsAge) : allClubs();
     CATS.forEach(function (k) { cnt[k.id] = ALL.filter(function (c) { return inCat(c, k.id); }).length; });
-    var full = [], empty = [];
-    CATS.forEach(function (c) { (cnt[c.id] ? full : empty).push(c); });
-    full.sort(function (a, b) { return cnt[b.id] - cnt[a.id]; });
-    // Значок — на матовом стекле, за ним наклонная цветная пластинка (как GlassIcons).
-    var home = route().screen === 'home';
-    var q = state.q.trim();
-    // Главная: направления строкой чипов, а не плитками (разбор дизайна 23.12).
-    if (home) {
-      var chip = function (id, label, n) {
-        return '<button class="hchip" data-action="cat" data-id="' + id + '" aria-pressed="' + (state.cat === id && !(id === 'all' && q)) + '" style="--h:' + hueOf(id) + '">' +
-          esc(label) + (n ? '<em>' + n + '</em>' : '') + '</button>';
-      };
-      return ageChipHTML() + chip('all', T.all, catLoaded ? ALL.length : 0) + full.map(function (c) { return chip(c.id, c[L], cnt[c.id]); }).join('') +
-        '<a class="hchip camp" href="#/camps">' + esc(T.nav_camps) + '</a>';
-    }
-    function tile(id, label, n) {
-      return '<button class="cat' + (n ? '' : ' is-empty') + '" data-action="cat" data-id="' + id + '" aria-pressed="' + (state.cat === id && !(id === 'all' && q)) + '" style="--h:' + hueOf(id) + '">' +
-        '<span class="cat-art" aria-hidden="true">' + icon(id, 64) + '</span>' +
-        '<span class="gi" aria-hidden="true"><span class="gi-plate"></span><span class="gi-glass"></span><span class="gi-face">' + icon(id, 26) + '</span></span>' +
-        '<span class="cat-txt"><b>' + softLabel(label) + '</b>' +
-        '<small>' + (n ? n + ' ' + esc(plural(n, L)) : catLoaded ? esc(T.cat_none) : '&nbsp;') + '</small></span></button>';
-    }
-    return tile('all', T.all, ALL.length) + full.concat(empty).map(function (c) { return tile(c.id, c[L], cnt[c.id] || 0); }).join('') + campTileHTML();
+    cnt.all = ALL.length;
+    return cnt;
   }
-  var chipsHTML = catsHTML;
+  function catsHTML() {
+    var L = state.lang, T = STR[L], cnt = catCounts();
+    var q = state.q.trim();
+    // Пустые направления не показываем — кроме выбранного (могли открыть по ссылке).
+    var list = CATS.filter(function (c) { return cnt[c.id] || state.cat === c.id; });
+    list.sort(function (a, b) { return cnt[b.id] - cnt[a.id]; });
+    var chip = function (id, label, n) {
+      return '<button class="hchip" data-action="cat" data-id="' + id + '" aria-pressed="' + (state.cat === id && !(id === 'all' && q)) + '" style="--h:' + hueOf(id) + '">' +
+        icon(id, 17) + '<span>' + esc(label) + '</span>' + (n ? '<em>' + n + '</em>' : '') + '</button>';
+    };
+    return chip('all', T.all, catLoaded ? cnt.all : 0) + list.map(function (c) { return chip(c.id, c[L], cnt[c.id]); }).join('');
+  }
 
   // Возраст: первый чип на главной и пузырь в «Фильтрах». Выбор запоминаем в браузере.
   var AGES = [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
@@ -823,11 +813,6 @@
     return '<option value="0"' + (state.age ? '' : ' selected') + '>' + esc(T.age_any) + '</option>' + AGES.map(function (n) {
       return '<option value="' + n + '"' + (state.age === n ? ' selected' : '') + '>' + esc(T.age_n.replace('{n}', n)) + '</option>';
     }).join('');
-  }
-  function ageChipHTML() {
-    var T = STR[state.lang];
-    return '<label class="hchip hage' + (state.age ? ' on' : '') + '">' + icon('user', 16) +
-      '<select data-age-sel aria-label="' + esc(T.f_age) + '">' + ageOptions(state.lang) + '</select></label>';
   }
   function setAge(n) {
     state.age = n; save(AGE_KEY, n); state.shown = PAGE;
@@ -851,31 +836,13 @@
     return ['free', 'beg', 'ok'].filter(function (k) { return state[k]; }).length + (state.near ? 1 : 0) + (state.dist !== 'all' ? 1 : 0) + (state.age ? 1 : 0);
   }
 
-  // Панель над выдачей: «Фильтры» и «Добавить сообщество» слева, «список / карта»
-  // справа. Сами фильтры открываются отдельным слоем — см. sheetHTML.
-  // «Добавить сообщество» прокручивает к карточке для организаторов внизу
-  // страницы: многие сами до неё не долистывают.
-  function distRowHTML() {
-    var L = state.lang, T = STR[L], on = activeFlags();
-    var flags = '<button class="fbtn' + (on ? ' on' : '') + '" data-action="sheet" aria-haspopup="dialog" aria-expanded="' + sheetOpen + '">' +
-      '<span class="fbtn-ic" aria-hidden="true"><span class="menu-line"></span><span class="menu-line short"></span></span>' + esc(T.filters) +
-      (on ? '<span class="fbtn-n">' + on + '</span>' : '') + '</button>';
-    var add = '<button class="addbtn" data-action="to-own">' + icon('plus', 17) + esc(T.nav_add) + '</button>';
-    var views = '<div class="seg" role="group" aria-label="' + esc(T.view_lbl) + '">' + [['list', T.view_list, 'all'], ['map', T.view_map, 'map']].map(function (v) {
-      return '<button data-action="view" data-id="' + v[0] + '" aria-pressed="' + (state.view === v[0]) + '">' + icon(v[2], 16) + esc(v[1]) + '</button>';
-    }).join('') + '</div>';
-    return '<div class="cs-bar-in"><div class="filters">' + flags + '</div>' +
-      '<div class="cs-tools">' + add + views + '</div></div>' +
-      (state.nearState === 'denied' ? '<p class="near-note">' + esc(T.near_no) + '</p>'
-        : state.near ? '<p class="near-note">' + esc(T.near_on) + '</p>' : '');
-  }
-
-  // ---------- слой фильтров ----------
-  // Как BubbleMenu из React Bits: по нажатию «Фильтры» экран затягивается
-  // матовым стеклом, и крупные кнопки-пузыри выпрыгивают по очереди.
-  // Выдача за слоем обновляется сразу, а внизу видно, сколько нашлось.
-  // Слой живёт в body, вне #app: перерисовка выдачи его не трогает.
-  var sheetOpen = false, sheetFrom = null, sheetTimer = 0;
+  // ---------- строка фильтров ----------
+  // Над выдачей одна строка: «Фильтры», цветные направления (листаются вбок) и, в каталоге,
+  // «Список / Карта». Возраст, «Бесплатно», «Для новичков», «Подтверждено», «Рядом» и район
+  // плавно выезжают под строкой по кнопке «Фильтры» (разбор 23.12: фильтры занимали
+  // пол-экрана). Строку не перерисовываем целиком — syncBar меняет только состояния, поэтому
+  // направления не теряют прокрутку, открытая панель не мигает, а фокус остаётся на месте.
+  var fpOpen = false, chipsResize = false;
 
   function nearPillState() {
     var T = STR[state.lang];
@@ -884,109 +851,132 @@
     return { act: 'near', label: T.near, on: false };
   }
 
-  function sheetShowText() {
-    var L = state.lang, T = STR[L], n = filtered().length;
-    return n ? T.fs_show.replace('{n}', n + ' ' + plural(n, L)) : T.fs_none;
+  function fbtnHTML(T) {
+    var on = activeFlags();
+    return '<span class="fbtn-ic" aria-hidden="true"><span class="menu-line"></span><span class="menu-line short"></span></span>' + esc(T.filters) +
+      (on ? '<span class="fbtn-n">' + on + '</span>' : '') + '<span class="fbtn-chev" aria-hidden="true"></span>';
   }
 
-  function sheetHTML() {
-    var L = state.lang, T = STR[L], ds = districtsInUse();
-    // Наклон пузырей — как в оригинале: соседи смотрят в разные стороны.
-    var pills = [['free', T.f_free, -8], ['beg', T.f_beg, 8], ['ok', T.f_ok, 8]].map(function (f) {
-      return '<li><button class="fs-pill tone-' + f[0] + '" data-action="flag" data-id="' + f[0] + '" aria-pressed="' + !!state[f[0]] + '" style="--rot:' + f[2] + 'deg">' +
-        '<span class="fs-l">' + esc(f[1]) + '</span></button></li>';
+  // Содержимое выезжающей панели. --i — очередь появления кнопки.
+  function panelHTML() {
+    var L = state.lang, T = STR[L], ds = districtsInUse(), out = [];
+    var at = function () { return ' style="--i:' + out.length + '"'; };
+    out.push('<label class="fchip fsel tone-age' + (state.age ? ' on' : '') + '"' + at() + '>' + icon('user', 17) +
+      '<select data-age-sel aria-label="' + esc(T.f_age) + '">' + ageOptions(L) + '</select></label>');
+    [['free', T.f_free, 'tenge'], ['beg', T.f_beg, 'spark'], ['ok', T.f_ok, 'shield']].forEach(function (f) {
+      out.push('<button class="fchip tone-' + f[0] + '" data-action="flag" data-id="' + f[0] + '" aria-pressed="' + !!state[f[0]] + '"' + at() + '>' +
+        icon(f[2], 17) + '<span>' + esc(f[1]) + '</span></button>');
     });
     if (canNear()) {
       var np = nearPillState();
-      pills.push('<li><button class="fs-pill tone-near" data-near data-action="' + np.act + '" aria-pressed="' + np.on + '"' + (np.wait ? ' disabled' : '') + ' style="--rot:-8deg">' +
-        '<span class="fs-l">' + icon('pin', 22) + '<span data-near-l>' + esc(np.label) + '</span></span></button></li>');
+      out.push('<button class="fchip tone-near" data-near data-action="' + np.act + '" aria-pressed="' + np.on + '"' + (np.wait ? ' disabled' : '') + at() + '>' +
+        icon('locate', 17) + '<span data-near-l>' + esc(np.label) + '</span></button>');
     }
-    pills.unshift('<li><label class="fs-pill fs-sel tone-age' + (state.age ? ' on' : '') + '" style="--rot:-6deg"><span class="fs-l">' + icon('user', 22) +
-      '<select data-age-sel aria-label="' + esc(T.f_age) + '">' + ageOptions(L) + '</select></span></label></li>');
     if (ds.length >= 2) {
-      pills.push('<li><label class="fs-pill fs-sel tone-dist' + (state.dist !== 'all' ? ' on' : '') + '" style="--rot:8deg"><span class="fs-l">' + icon('map', 22) +
+      out.push('<label class="fchip fsel tone-dist' + (state.dist !== 'all' ? ' on' : '') + '"' + at() + '>' + icon('map', 17) +
         '<select data-dist-sel aria-label="' + esc(T.f_dist) + '">' + [{ id: 'all', label: T.dist_all }].concat(ds.map(function (d) { return { id: d.id, label: d[L] }; })).map(function (d) {
           return '<option value="' + d.id + '"' + (state.dist === d.id ? ' selected' : '') + '>' + esc(d.label) + '</option>';
-        }).join('') + '</select></span></label></li>');
+        }).join('') + '</select></label>');
     }
-    return '<div class="fs-head wrap"><span class="fs-title">' + esc(T.filters) + '</span>' +
-      '<button class="fs-reset linkish" data-action="reset-flags"' + (activeFlags() ? '' : ' hidden') + '>' + esc(T.fs_reset) + '</button>' +
-      '<button class="fs-x" data-action="sheet-close" aria-label="' + esc(T.close) + '"><span class="menu-line"></span><span class="menu-line"></span></button></div>' +
-      '<ul class="fs-list">' + pills.join('') + '</ul>' +
-      '<div class="fs-foot"><button class="fs-show" data-action="sheet-close" data-fs-show>' + esc(sheetShowText()) + '</button></div>';
+    out.push('<button class="fp-reset linkish" data-action="reset-flags"' + (activeFlags() ? '' : ' hidden') + at() + '>' + esc(T.fs_reset) + '</button>');
+    return out.join('');
   }
 
-  function openSheet(from) {
-    var sh = document.getElementById('fsheet');
-    if (!sh) {
-      sh = document.createElement('div');
-      sh.id = 'fsheet';
-      sh.className = 'fsheet';
-      sh.setAttribute('role', 'dialog');
-      sh.setAttribute('aria-modal', 'true');
-      sh.addEventListener('click', function (e) { if (e.target === sh || e.target.classList.contains('fs-list')) closeSheet(); });
-      document.body.appendChild(sh);
-    }
-    clearTimeout(sheetTimer);
-    sh.setAttribute('aria-label', STR[state.lang].filters);
-    sh.innerHTML = sheetHTML();
-    // Задержка у каждого пузыря своя, с лёгким разбросом — чтобы не маршировали строем.
-    Array.prototype.forEach.call(sh.querySelectorAll('.fs-pill'), function (p, i) {
-      p.style.setProperty('--dl', Math.max(0, i * 0.12 + (Math.random() - 0.5) * 0.1).toFixed(3) + 's');
+  function nearNoteHTML() {
+    var T = STR[state.lang];
+    return state.nearState === 'denied' ? '<p class="near-note">' + esc(T.near_no) + '</p>'
+      : state.near ? '<p class="near-note">' + esc(T.near_on) + '</p>' : '';
+  }
+
+  // home — главная: без «Список / Карта».
+  function barHTML(home) {
+    var L = state.lang, T = STR[L];
+    var views = home ? '' : '<div class="seg" role="group" aria-label="' + esc(T.view_lbl) + '">' + [['list', T.view_list, 'all'], ['map', T.view_map, 'map']].map(function (v) {
+      return '<button data-action="view" data-id="' + v[0] + '" aria-pressed="' + (state.view === v[0]) + '">' + icon(v[2], 16) + esc(v[1]) + '</button>';
+    }).join('') + '</div>';
+    return '<div class="fb-row">' +
+      '<button class="fbtn' + (activeFlags() ? ' on' : '') + '" data-action="fpanel" aria-expanded="' + fpOpen + '" aria-controls="fpanel">' + fbtnHTML(T) + '</button>' +
+      chipsRowHTML(T) + views + '</div>' +
+      '<div class="fpanel' + (fpOpen ? ' open' : '') + '" id="fpanel"><div class="fp-clip"><div class="fp-in" id="fp-in">' + panelHTML() + '</div></div></div>' +
+      '<div id="near-note">' + nearNoteHTML() + '</div>';
+  }
+  // Строка направлений со стрелками по краям (стрелки — только для мыши: с клавиатуры
+  // чипы и так прокручиваются за фокусом).
+  function chipsRowHTML(T) {
+    return '<div class="dchips"><button class="ch-arr l" data-action="chips" data-id="-1" tabindex="-1" aria-hidden="true">' + icon('arrow', 16) + '</button>' +
+      '<div class="hchips" id="chips" role="group" aria-label="' + esc(T.cats_h) + '">' + catsHTML() + '</div>' +
+      '<button class="ch-arr r" data-action="chips" data-id="1" tabindex="-1" aria-hidden="true">' + icon('arrow', 16) + '</button></div>';
+  }
+
+  // Фильтр переключили — обновляем кнопки на месте, без перерисовки.
+  function syncBar() {
+    var bar = document.getElementById('dist-wrap');
+    if (!bar) return;
+    var T = STR[state.lang], on = activeFlags();
+    var b = bar.querySelector('.fbtn');
+    if (b) { b.classList.toggle('on', !!on); b.setAttribute('aria-expanded', String(fpOpen)); b.innerHTML = fbtnHTML(T); }
+    Array.prototype.forEach.call(bar.querySelectorAll('[data-action="view"]'), function (v) {
+      v.setAttribute('aria-pressed', String(state.view === v.getAttribute('data-id')));
     });
-    sh.classList.remove('closing');
-    sh.hidden = false;
-    sheetOpen = true;
-    sheetFrom = from || null;
-    document.documentElement.classList.add('sheet-open');
-    window.requestAnimationFrame(function () { sh.classList.add('open'); });
-    var first = sh.querySelector('.fs-pill');
-    if (first) first.focus({ preventScroll: true });
-    syncSheetBtn();
-  }
-
-  function closeSheet(now) {
-    var sh = document.getElementById('fsheet');
-    if (!sh || !sheetOpen) return;
-    sheetOpen = false;
-    document.documentElement.classList.remove('sheet-open');
-    sh.classList.remove('open');
-    if (now || (window.QOSYL_FX && window.QOSYL_FX.reduced)) { sh.hidden = true; }
-    else {
-      sh.classList.add('closing');
-      sheetTimer = setTimeout(function () { sh.hidden = true; sh.classList.remove('closing'); }, 240);
+    var fp = document.getElementById('fp-in');
+    if (fp) {
+      Array.prototype.forEach.call(fp.querySelectorAll('[data-action="flag"]'), function (x) {
+        x.setAttribute('aria-pressed', String(!!state[x.getAttribute('data-id')]));
+      });
+      var nb = fp.querySelector('[data-near]');
+      if (nb) {
+        var np = nearPillState();
+        nb.setAttribute('data-action', np.act);
+        nb.setAttribute('aria-pressed', String(np.on));
+        nb.disabled = !!np.wait;
+        nb.querySelector('[data-near-l]').textContent = np.label;
+      }
+      var sel = fp.querySelector('[data-dist-sel]');
+      if (sel) { sel.value = state.dist; sel.closest('.fsel').classList.toggle('on', state.dist !== 'all'); }
+      var asel = fp.querySelector('[data-age-sel]');
+      if (asel) { asel.value = String(state.age); asel.closest('.fsel').classList.toggle('on', !!state.age); }
+      var rs = fp.querySelector('.fp-reset');
+      if (rs) rs.hidden = !on;
     }
-    syncSheetBtn();
-    if (!now && sheetFrom && document.body.contains(sheetFrom)) sheetFrom.focus({ preventScroll: true });
-    else if (!now) { var b = document.querySelector('.fbtn'); if (b) b.focus({ preventScroll: true }); }
+    var nn = document.getElementById('near-note');
+    if (nn) nn.innerHTML = nearNoteHTML();
   }
 
-  function syncSheetBtn() {
+  function togglePanel(open, focusBtn) {
+    fpOpen = open == null ? !fpOpen : !!open;
+    var fp = document.getElementById('fpanel');
+    if (fp) fp.classList.toggle('open', fpOpen);
     var b = document.querySelector('.fbtn');
-    if (b) b.setAttribute('aria-expanded', String(sheetOpen));
+    if (b) {
+      b.setAttribute('aria-expanded', String(fpOpen));
+      if (focusBtn) b.focus({ preventScroll: true });
+    }
   }
 
-  // Фильтр переключили — обновляем пузыри на месте, без повторной анимации.
-  function updateSheet() {
-    var sh = document.getElementById('fsheet');
-    if (!sh || !sheetOpen) return;
-    Array.prototype.forEach.call(sh.querySelectorAll('[data-action="flag"]'), function (b) {
-      b.setAttribute('aria-pressed', String(!!state[b.getAttribute('data-id')]));
-    });
-    var nb = sh.querySelector('[data-near]');
-    if (nb) {
-      var np = nearPillState();
-      nb.setAttribute('data-action', np.act);
-      nb.setAttribute('aria-pressed', String(np.on));
-      nb.disabled = !!np.wait;
-      nb.querySelector('[data-near-l]').textContent = np.label;
+  // Края строки направлений: затухание и стрелки там, где за краем есть ещё чипы.
+  function chipEdges() {
+    var box = document.querySelector('.dchips'), row = box && box.querySelector('.hchips');
+    if (!row) return;
+    var max = row.scrollWidth - row.clientWidth - 2;
+    box.classList.toggle('l', row.scrollLeft > 2);
+    box.classList.toggle('r', row.scrollLeft < max);
+  }
+  function mountChips(root) {
+    var row = root && root.querySelector('.dchips .hchips');
+    if (!row) return;
+    row.addEventListener('scroll', chipEdges, { passive: true });
+    if (!chipsResize) { chipsResize = true; window.addEventListener('resize', chipEdges); }
+    chipEdges();
+    showActiveChip(false);
+  }
+  // Выбранное направление (по ссылке, после «Сбросить» и т. п.) доводим до видимой части строки.
+  function showActiveChip(smooth) {
+    var row = document.querySelector('.dchips .hchips'), a = row && row.querySelector('[aria-pressed="true"]');
+    if (!a || row.scrollWidth <= row.clientWidth) return;
+    var l = a.offsetLeft, r = l + a.offsetWidth;
+    if (l < row.scrollLeft + 24 || r > row.scrollLeft + row.clientWidth - 24) {
+      row.scrollTo({ left: Math.max(0, l - 40), behavior: smooth && !(FX && FX.reduced) ? 'smooth' : 'auto' });
     }
-    var sel = sh.querySelector('[data-dist-sel]');
-    if (sel) { sel.value = state.dist; sel.closest('.fs-sel').classList.toggle('on', state.dist !== 'all'); }
-    var asel = sh.querySelector('[data-age-sel]');
-    if (asel) { asel.value = String(state.age); asel.closest('.fs-sel').classList.toggle('on', !!state.age); }
-    sh.querySelector('.fs-reset').hidden = !activeFlags();
-    sh.querySelector('[data-fs-show]').textContent = sheetShowText();
   }
 
   // Каталог целиком: своя тёмная шапка с названием, цифрами, поиском и плитками
@@ -999,9 +989,12 @@
     return '<section class="catalog is-home" id="catalog"><div class="wrap cs-body">' +
       '<div class="hc-head"><h2 class="hc-h">' + esc(T.home_list_h) + '</h2>' +
       '<a class="hc-all" href="#/map">' + esc(T.home_map) + '</a></div>' +
-      '<div class="hchips" id="chips" role="group" aria-label="' + esc(T.cats_h) + '">' + catsHTML() + '</div>' +
+      '<div class="fbar" id="dist-wrap">' + barHTML(true) + '</div>' +
       '<div id="results">' + resultsHTML() + '</div></div></section>';
   }
+  // Шапка каталога светлая и цветная (разбор 23.12: каталог и конкурсы были одинаковыми
+  // тёмно-синими). Справа плавают «наклейки» самых больших направлений — нажатие
+  // выбирает направление, как чип. Под шапкой — строка фильтров и выдача.
   function catalogHTML(page) {
     var L = state.lang, T = STR[L], ALL = allClubs();
     var H = page ? 'h1' : 'h2';
@@ -1011,8 +1004,7 @@
       [ALL.filter(function (c) { return !isOpen(c); }).length, T.cs_ok]
     ];
     return '<section class="catalog' + (page ? ' is-page' : '') + '" id="catalog">' +
-      '<div class="cs-top">' + MARK('cs-mark') +
-      // Слово «Каталог» — самое крупное на экране: так с первого взгляда ясно, где ты.
+      '<div class="cs-top">' + csStickersHTML() +
       '<div class="wrap cs-top-in" data-kids>' +
       '<' + H + ' class="cs-h' + (T.cs_word.length > 7 ? ' long' : '') + '"><span class="cs-word">' + esc(T.cs_word) + '</span>' +
       (catLoaded ? '<span class="cs-n" aria-label="' + esc(ALL.length + ' ' + plural(ALL.length, L)) + '">' + ALL.length + '</span>' : '') + '</' + H + '>' +
@@ -1022,14 +1014,26 @@
       '<form class="cs-search" role="search" data-search>' + icon('search', 20) +
       '<label class="sr-only" for="cq">' + esc(T.search_label) + '</label>' +
       '<input id="cq" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(state.q) + '" placeholder="' + esc(T.cs_search_ph) + '"></form>' +
-      '</div>' +
-      '<div class="wrap"><p class="cats-h" id="cats-h"><span class="cats-ic">' + icon('filter', 20) + '</span><b>' + esc(T.cats_h) + '</b>' +
-      '<span class="cats-hint">' + esc(T.cats_hint) + '</span></p>' +
-      '<div class="cats" id="chips" role="group" aria-labelledby="cats-h" data-kids>' + catsHTML() + '</div></div></div>' +
+      '<button class="cs-add" data-action="to-own">' + icon('plus', 16) + esc(T.nav_add) + '</button>' +
+      '</div></div>' +
       '<div class="wrap cs-body">' +
       '<div class="cs-sent" aria-hidden="true"></div>' +
-      '<div class="cs-bar" id="dist-wrap">' + distRowHTML() + '</div>' +
+      '<div class="cs-bar fbar" id="dist-wrap">' + barHTML(false) + '</div>' +
       '<div id="results">' + resultsHTML() + '</div></div></section>';
+  }
+  function csStickersHTML() {
+    var L = state.lang, T = STR[L], cnt = catCounts(), short = T.cat_short || {};
+    var list = CATS.filter(function (c) { return cnt[c.id]; }).sort(function (a, b) { return cnt[b.id] - cnt[a.id]; }).slice(0, 6);
+    return '<div class="cs-stk" aria-hidden="true">' + list.map(function (c, i) {
+      return '<button class="stk s' + i + '" data-action="cat" data-id="' + c.id + '" tabindex="-1" style="--h:' + hueOf(c.id) + '">' +
+        '<span class="stk-ic">' + icon(c.id, 24) + '</span><b>' + esc(short[c.id] || c[L]) + '</b><em>' + cnt[c.id] + '</em></button>';
+    }).join('') + '</div>';
+  }
+  // К строке фильтров каталога — после нажатия «наклейки» в шапке.
+  function toBar() {
+    var el = document.getElementById('dist-wrap');
+    if (!el) return;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 84, behavior: FX && FX.reduced ? 'auto' : 'smooth' });
   }
 
   // Плитки направлений в бренд-блоке стоят по кругу и вращаются (motion.js → ring).
@@ -1294,16 +1298,18 @@
           '<p>' + esc(T.media_empty_p) + ' <a href="#/join/' + slug + '">' + esc(T.media_empty_b) + ' →</a></p></div>') +
       '</section>';
 
-    // Точки на карте нет, но адрес есть — даём поиск по адресу в 2ГИС и Google.
+    // Точки на карте нет, но адрес есть — даём поиск по адресу в 2ГИС, Яндекс Картах и Google.
     var findQ = encodeURIComponent(c.name.ru + ', ' + (shortAddr(c, 'ru') || '') + ', Астана');
     // Адрес — просто «Астана»: искать его на карте бессмысленно, раздел не показываем.
     var cityOnly = /^(астана|astana)$/i.test(String(c.addr[L] || '').trim());
     var mapSec = !geo && !cityOnly && shortAddr(c, L) && !/онлайн|online/i.test(c.addr[L]) ? '<section class="cp-sec cp-map-sec"><h2>' + esc(T.where_h) + '</h2>' +
-      '<div class="maplinks"><a class="maplink" href="https://2gis.kz/astana/search/' + findQ + '" target="_blank" rel="noopener">' + icon('map', 18) + esc(T.twogis_find) + '</a>' +
-      '<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=' + findQ + '" target="_blank" rel="noopener">' + icon('pin', 18) + esc(T.gmaps) + '</a></div></section>' : '';
+      '<div class="maplinks"><a class="maplink" href="https://2gis.kz/astana/search/' + findQ + '" target="_blank" rel="noopener" data-track="2gis">' + icon('map', 18) + esc(T.twogis_find) + '</a>' +
+      '<a class="maplink" href="https://yandex.kz/maps/?text=' + findQ + '" target="_blank" rel="noopener" data-track="yandex">' + icon('locate', 18) + esc(T.ymaps) + '</a>' +
+      '<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=' + findQ + '" target="_blank" rel="noopener" data-track="gmaps">' + icon('pin', 18) + esc(T.gmaps) + '</a></div></section>' : '';
     if (geo) mapSec = '<section class="cp-sec cp-map-sec"><h2>' + esc(T.where_h) + '</h2><div class="mini-map" id="mini-map"></div>' +
-      '<div class="maplinks"><a class="maplink" href="https://2gis.kz/astana/geo/' + c.lng + ',' + c.lat + '" target="_blank" rel="noopener">' + icon('map', 18) + esc(T.twogis) + '</a>' +
-      '<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=' + c.lat + ',' + c.lng + '" target="_blank" rel="noopener">' + icon('pin', 18) + esc(T.gmaps) + '</a></div></section>';
+      '<div class="maplinks"><a class="maplink" href="https://2gis.kz/astana/geo/' + c.lng + ',' + c.lat + '" target="_blank" rel="noopener" data-track="2gis">' + icon('map', 18) + esc(T.twogis) + '</a>' +
+      '<a class="maplink" href="https://yandex.kz/maps/?pt=' + c.lng + ',' + c.lat + '&amp;z=17&amp;l=map" target="_blank" rel="noopener" data-track="yandex">' + icon('locate', 18) + esc(T.ymaps) + '</a>' +
+      '<a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=' + c.lat + ',' + c.lng + '" target="_blank" rel="noopener" data-track="gmaps">' + icon('pin', 18) + esc(T.gmaps) + '</a></div></section>';
 
     var hasContact = tel || c.ig || c.tg;
     var web = safeUrl(c.web);
@@ -1709,8 +1715,10 @@
     for (var j = 0; j < els.length; j++) revealIO.observe(els[j]);
     for (var m = 0; m < items.length; m++) itemIO.observe(items[m]);
   }
-  // Разбор дизайна 23.12: блоки, цифры и заголовки показываем сразу — анимации давали 1–2 с пустого экрана.
-  if (false) {
+  // Появление при прокрутке снова включено (23.12: просили анимации подольше). Чтобы не было
+  // пустого экрана, как в первой версии, блоки поднимаются всего на 30–44 px и начинают
+  // проявляться сразу, а не с задержкой.
+  if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
     revealIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
@@ -1777,16 +1785,40 @@
     if (box) box.parentNode.removeChild(box);
   }
 
+  // ---------- страница «Карта» ----------
+  // Слева (на телефоне — сверху) заголовок, цветные направления и список, справа — карта
+  // во всю высоту экрана. Направления фильтруют и точки, и список; точка и строка
+  // подсвечивают друг друга. «Рядом со мной» сортирует список по расстоянию.
+  function mapClubs() {
+    return allClubs().filter(function (c) { return state.cat === 'all' || inCat(c, state.cat); });
+  }
+  function mapSubHTML() {
+    var L = state.lang, T = STR[L], list = mapClubs(), on = list.filter(hasCoords).length, off = list.length - on;
+    return '<b>' + esc(T.map_on.replace('{n}', on + ' ' + plural(on, L))) + '</b>' + (off ? '<span>' + esc(T.map_off.replace('{m}', off)) + '</span>' : '');
+  }
   function mapListHTML() {
-    var L = state.lang, T = STR[L];
-    var all = allClubs();
-    var rest = all.length - state.shown;
-    return all.slice(0, state.shown).map(function (c) {
+    var L = state.lang, T = STR[L], me = state.near;
+    var rows = mapClubs().map(function (c, i) { return { c: c, i: i, geo: !!hasCoords(c) }; });
+    rows.sort(function (a, b) {
+      if (a.geo !== b.geo) return a.geo ? -1 : 1;
+      if (me && a.geo) return distKm(me.lat, me.lng, a.c.lat, a.c.lng) - distKm(me.lat, me.lng, b.c.lat, b.c.lng);
+      return a.i - b.i;
+    });
+    var rest = rows.length - state.shown;
+    return rows.slice(0, state.shown).map(function (r) {
+      var c = r.c;
       var addr = c.addr[L] && c.addr[L] !== '—' && !/^нет$/i.test(c.addr[L]) ? c.addr[L] : catLabel(c.cat, L);
-      return '<a class="map-item" href="#/club/' + esc(encodeURIComponent(c.slug)) + '" style="--h:' + hueOf(c.cat) + '"><span class="ic">' + icon(c.cat, 18) + '</span>' +
-        '<b>' + esc(c.name[L]) + '</b><span>' + esc(addr) + '</span></a>';
+      var km = me && r.geo ? '<i class="mi-km">' + esc(kmText(distKm(me.lat, me.lng, c.lat, c.lng), L)) + '</i>' : '';
+      return '<a class="map-item' + (r.geo ? '' : ' off') + '"' + (r.geo ? ' data-pin="' + esc(c.id) + '"' : '') + ' href="#/club/' + esc(encodeURIComponent(c.slug)) + '" style="--h:' + hueOf(c.cat) + '">' +
+        '<span class="ic">' + icon(c.cat, 18) + '</span>' +
+        '<span class="mi-t"><b>' + esc(c.name[L]) + '</b><span>' + esc(addr) + '</span></span>' +
+        (km || (isFree(c) ? '<em class="mi-free">' + esc(T.f_free) + '</em>' : '')) + '</a>';
     }).join('') +
     (rest > 0 ? '<button class="more" data-action="more-map">' + esc(T.more) + ' (' + rest + ')</button>' : '');
+  }
+  function mapNearHTML() {
+    var T = STR[state.lang], np = nearPillState();
+    return icon('locate', 17) + '<span>' + esc(np.label) + '</span>';
   }
 
   function pinHTML() {
@@ -1799,12 +1831,62 @@
 
   function mapView() {
     var T = STR[state.lang];
-    return '<section class="screen tight wrap">' +
-      '<a class="back" href="#/">' + esc(T.back) + '</a>' +
-      '<h1 class="page-h">' + esc(T.map_h1) + '</h1>' +
-      '<div class="map-box"><div class="map" id="map"></div><div id="pin">' + pinHTML() + '</div></div>' +
-      '<div class="map-list" id="map-list">' + mapListHTML() + '</div>' +
+    return '<section class="mp">' +
+      '<div class="mp-head wrap">' +
+      '<a class="back" href="#/catalog">' + esc(T.back) + '</a>' +
+      '<h1 class="mp-h">' + esc(T.map_h1) + '</h1>' +
+      '<p class="mp-sub" id="mp-sub">' + mapSubHTML() + '</p>' +
+      '<div class="mp-tools">' + chipsRowHTML(T) +
+      (canNear() ? '<button class="mp-near" data-action="map-near" aria-pressed="' + !!state.near + '">' + mapNearHTML() + '</button>' : '') + '</div>' +
+      (state.nearState === 'denied' ? '<p class="near-note">' + esc(T.near_no) + '</p>' : '') +
+      '</div>' +
+      '<div class="mp-map"><div class="map" id="map"></div><div id="pin">' + pinHTML() + '</div></div>' +
+      '<div class="mp-list wrap"><div class="map-list" id="map-list">' + mapListHTML() + '</div></div>' +
       '</section>';
+  }
+  function repaintMap() {
+    var sub = document.getElementById('mp-sub');
+    if (sub) sub.innerHTML = mapSubHTML();
+    var ml = document.getElementById('map-list');
+    if (ml) ml.innerHTML = mapListHTML();
+    var nb = document.querySelector('.mp-near');
+    if (nb) {
+      var np = nearPillState();
+      nb.setAttribute('aria-pressed', String(!!state.near));
+      nb.disabled = !!np.wait;
+      nb.innerHTML = mapNearHTML();
+    }
+    state.pin = null;
+    var pe = document.getElementById('pin');
+    if (pe) pe.innerHTML = '';
+    drawPins(true);
+  }
+  // Точку выбрали на карте — карточка внизу карты и подсвеченная строка списка.
+  function selectPin(id) {
+    state.pin = id;
+    var pe = document.getElementById('pin');
+    if (pe) pe.innerHTML = pinHTML();
+    var rows = document.querySelectorAll('#map-list [data-pin]');
+    for (var i = 0; i < rows.length; i++) {
+      var on = rows[i].getAttribute('data-pin') === id;
+      rows[i].classList.toggle('hl', on);
+      // На компьютере список рядом с картой — доводим строку до глаз. На телефоне список
+      // под картой, и прокрутка увела бы карту с экрана.
+      if (on && window.innerWidth >= 1000) rows[i].scrollIntoView({ block: 'nearest', behavior: FX && FX.reduced ? 'auto' : 'smooth' });
+    }
+    // На телефоне карточка метки внизу карты могла спрятаться под нижним меню — подкручиваем.
+    var card = id && window.innerWidth < 1000 && pe && pe.firstElementChild;
+    if (card) {
+      var limit = window.innerHeight - 100, bottom = card.getBoundingClientRect().bottom;
+      if (bottom > limit) window.scrollBy({ top: bottom - limit, behavior: FX && FX.reduced ? 'auto' : 'smooth' });
+    }
+  }
+  // Навели на строку списка — её точка на карте подпрыгивает.
+  function hotPin(id, on) {
+    var m = maps.marks && maps.marks[id], el = m && m.getElement && m.getElement();
+    if (!el) return;
+    el.classList.toggle('hot', on);
+    m.setZIndexOffset(on ? 900 : 0);
   }
 
   // ---------- creator panel (Russian only — it is for the site admin) ----------
@@ -2043,13 +2125,17 @@
   var maps = { view: null, pins: null, pick: null, pickMark: null, mini: null, cat: null };
 
   // Пин в цвет направления; у добавленных в этом браузере — тёмная обводка.
-  function pinIcon(mine, hue) {
-    var bg = hue == null ? '#2F6BFF' : 'oklch(0.56 0.17 ' + hue + ')';
+  // Метка — цветная «капля» с белым значком направления; острый край смотрит в точку.
+  function pinIcon(mine, hue, cat) {
     return window.L.divIcon({
-      className: '',
-      html: '<span style="display:block;width:18px;height:18px;border-radius:50%;background:' + bg + ';border:3px solid ' + (mine ? '#0E1530' : '#fff') + ';box-shadow:0 2px 6px rgba(0,0,0,.35)"></span>',
-      iconSize: [18, 18], iconAnchor: [9, 9]
+      className: 'qpin-wrap',
+      html: '<span class="qpin' + (mine ? ' mine' : '') + '" style="--h:' + (hue == null ? 255 : hue) + '">' + icon(cat || 'pin', 14) + '</span>',
+      iconSize: [28, 28], iconAnchor: [14, 34], tooltipAnchor: [0, -30], popupAnchor: [0, -30]
     });
+  }
+  // «Ты здесь» — синяя пульсирующая точка (координаты живут только в памяти вкладки).
+  function meIcon() {
+    return window.L.divIcon({ className: 'qme-wrap', html: '<span class="qme"></span>', iconSize: [18, 18], iconAnchor: [9, 9] });
   }
   function tiles() {
     return window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -2057,31 +2143,43 @@
     });
   }
   function destroyMaps() {
-    if (maps.view) { maps.view.remove(); maps.view = null; maps.pins = null; }
+    if (maps.view) { maps.view.remove(); maps.view = null; maps.pins = null; maps.marks = null; }
     if (maps.pick) { maps.pick.remove(); maps.pick = null; maps.pickMark = null; }
     if (maps.mini) { maps.mini.remove(); maps.mini = null; }
     if (maps.cat) { maps.cat.remove(); maps.cat = null; }
   }
-  function drawPins() {
+  // fit — подогнать масштаб под точки (после смены направления или «рядом со мной»).
+  function drawPins(fit) {
     if (!maps.view) return;
-    var L = state.lang;
+    var L = state.lang, me = state.near, pts = [];
     maps.pins.clearLayers();
-    allClubs().filter(function (c) { return !isNaN(c.lat) && !isNaN(c.lng); }).forEach(function (c) {
-      var m = window.L.marker([c.lat, c.lng], { icon: pinIcon(c.mine, hueOf(c.cat)), title: c.name[L] }).addTo(maps.pins);
-      m.bindTooltip(c.name[L], { direction: 'top', offset: [0, -10] });
-      m.on('click', function () { state.pin = c.id; document.getElementById('pin').innerHTML = pinHTML(); });
+    maps.marks = {};
+    mapClubs().filter(hasCoords).forEach(function (c) {
+      var m = window.L.marker([c.lat, c.lng], { icon: pinIcon(c.mine, hueOf(c.cat), c.cat), title: c.name[L] }).addTo(maps.pins);
+      m.bindTooltip(c.name[L], { direction: 'top' });
+      m.on('click', function () { selectPin(c.id); });
+      maps.marks[c.id] = m;
+      pts.push([c.lat, c.lng]);
     });
+    if (me) {
+      window.L.marker([me.lat, me.lng], { icon: meIcon(), interactive: false, zIndexOffset: 1000 }).addTo(maps.pins);
+      // Рядом со мной: показываем себя и пять ближайших, а не весь город.
+      pts.sort(function (a, b) { return distKm(me.lat, me.lng, a[0], a[1]) - distKm(me.lat, me.lng, b[0], b[1]); });
+      pts = pts.slice(0, 5).concat([[me.lat, me.lng]]);
+    }
+    if (!fit) return;
+    if (pts.length > 1) maps.view.fitBounds(pts, { padding: [46, 46], maxZoom: 14 });
+    else if (pts.length === 1) maps.view.setView(pts[0], 14);
   }
   function mountViewMap() {
     var el = document.getElementById('map');
     if (!el || !window.L) return;
-    maps.view = window.L.map(el).setView(CENTER, 11);
+    maps.view = window.L.map(el, { zoomControl: false }).setView(CENTER, 11);
+    window.L.control.zoom({ position: 'topright' }).addTo(maps.view);
     tiles().addTo(maps.view);
     maps.pins = window.L.layerGroup().addTo(maps.view);
-    maps.view.on('click', function () {
-      if (state.pin) { state.pin = null; document.getElementById('pin').innerHTML = ''; }
-    });
-    drawPins();
+    maps.view.on('click', function () { if (state.pin) selectPin(null); });
+    drawPins(state.cat !== 'all' || !!state.near);
   }
   // Маленькая карта на странице сообщества. На телефоне её нельзя таскать
   // пальцем, иначе она перехватывает прокрутку страницы.
@@ -2091,7 +2189,7 @@
     var mobile = window.L.Browser && window.L.Browser.mobile;
     maps.mini = window.L.map(el, { zoomControl: !mobile, scrollWheelZoom: false, dragging: !mobile, tap: false }).setView([c.lat, c.lng], 14);
     tiles().addTo(maps.mini);
-    window.L.marker([c.lat, c.lng], { icon: pinIcon(false, hueOf(c.cat)) }).addTo(maps.mini);
+    window.L.marker([c.lat, c.lng], { icon: pinIcon(false, hueOf(c.cat), c.cat) }).addTo(maps.mini);
   }
   // Карта каталога: точки только тех сообществ, что сейчас в выдаче, и масштаб
   // подгоняется под них. На телефоне карту двигают двумя пальцами — одним
@@ -2105,7 +2203,7 @@
     tiles().addTo(maps.cat);
     var pts = [];
     filtered().filter(hasCoords).forEach(function (c) {
-      var m = window.L.marker([c.lat, c.lng], { icon: pinIcon(false, hueOf(c.cat)), title: c.name[L] }).addTo(maps.cat);
+      var m = window.L.marker([c.lat, c.lng], { icon: pinIcon(false, hueOf(c.cat), c.cat), title: c.name[L] }).addTo(maps.cat);
       m.bindPopup('<a class="pop" href="#/club/' + esc(encodeURIComponent(c.slug)) + '"><b>' + esc(c.name[L]) + '</b>' +
         '<span>' + esc(catLabel(c.cat, L)) + ' · ' + esc(T.open) + ' →</span></a>', { closeButton: false });
       m.on('click', function () { highlightRow(c.id); });
@@ -2219,27 +2317,31 @@
   function askNear() {
     if (!navigator.geolocation) return;
     state.nearState = 'asking';
-    repaintList();
+    afterNear();
     navigator.geolocation.getCurrentPosition(function (p) {
       state.near = { lat: p.coords.latitude, lng: p.coords.longitude };
       state.nearState = null;
       state.shown = PAGE;
       statsSend({ path: 'near/on', title: 'Каталог — рядом со мной', event: true });
-      repaintList();
+      afterNear();
     }, function () {
       state.near = null;
       state.nearState = 'denied';
       statsSend({ path: 'near/denied', title: 'Каталог — геолокация отклонена', event: true });
-      repaintList();
+      afterNear();
     }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
   }
 
+  // На странице карты «рядом со мной» перерисовывает карту, в каталоге — выдачу.
+  function afterNear() {
+    if (route().screen !== 'map') { repaintList(); return; }
+    if (state.nearState === 'denied') { render({ keepScroll: true }); return; }
+    repaintMap();
+  }
   // Перерисовываем только список и фильтры, чтобы страница не прыгала.
   function repaintList() {
-    var wrap = document.getElementById('dist-wrap'), res = document.getElementById('results');
-    if (wrap) wrap.innerHTML = distRowHTML();
+    syncBar();
     paintResults();
-    updateSheet();
     var hf = document.getElementById('hero-found');
     if (hf) hf.innerHTML = heroFoundHTML();
   }
@@ -2254,7 +2356,10 @@
   }
   function paintChips() {
     var ch = document.getElementById('chips');
-    if (ch) ch.innerHTML = catsHTML();
+    if (!ch) return;
+    ch.innerHTML = catsHTML();
+    chipEdges();
+    showActiveChip(true);
   }
 
   // ---------- chrome (header/footer) ----------
@@ -2277,7 +2382,8 @@
     });
     var langs = document.getElementById('langs');
     langs.setAttribute('aria-label', T.lang_label);
-    langs.innerHTML = LANGS.map(function (l) {
+    langs.innerHTML = LANGS.map(function (l, i) {
+      if (state.lang === l.id) langs.style.setProperty('--li', i);
       return '<button data-action="lang" data-id="' + l.id + '" aria-pressed="' + (state.lang === l.id) + '" lang="' + l.html + '">' + l.label + '</button>';
     }).join('');
     document.getElementById('foot-note').textContent = T.foot_note;
@@ -2341,8 +2447,6 @@
     if (word) FX.fold(word, { instant: true });
     var ctWord = app.querySelector('.ct-word');
     if (ctWord) FX.fold(ctWord, { instant: true });
-    var chips = app.querySelector('#chips');
-    if (chips && FX.glass) FX.glass(chips);
     var d = app.querySelector('[data-dots]');
     if (d && FX.dots) FX.dots(d, Object.assign({ intro: intro }, DOTS));
     var dc = app.querySelector('[data-depth]');
@@ -2370,7 +2474,9 @@
   // ---------- меню разделов ----------
   // «Главная · Каталог · Конкурсы» — таблетки в шапке (на телефоне — внизу
   // экрана). Строим один раз на язык, дальше только двигаем точку (motion.js → pills).
-  var NAV = [['#/', 'nav_home'], ['#/catalog', 'nav_catalog'], ['#/contests', 'nav_contests'], ['#/camps', 'nav_camps']];
+  // Третий элемент — значок раздела: на компьютере он стоит перед подписью (разбор 23.12:
+  // меню стало плохо видно), на телефоне значком показана только «Главная».
+  var NAV = [['#/', 'nav_home', 'home'], ['#/catalog', 'nav_catalog', 'all'], ['#/contests', 'nav_contests', 'trophy'], ['#/camps', 'nav_camps', 'plane']];
   var NAV_SCREENS = ['home', 'catalog', 'contests', 'camps'];
   var navLang = null, navCtl = [null, null];
   function navIndex(r) {
@@ -2380,12 +2486,15 @@
     if (r.screen === 'camps' || r.screen === 'camp') return 3;
     return -1;
   }
+  // У «Лагерей» — жёлтый год сезона («Лагеря 2027»): лагеря сейчас в приоритете.
   function navHTML(T, idx) {
     return '<div class="pn-bar"><div class="pn-track"><ul class="pn-list">' + NAV.map(function (n, i) {
-      var lbl = esc(T[n[1]]);
-      return '<li class="pn-slot"><a class="pn-item' + (n[0] === '#/camps' ? ' camp' : '') + '" href="' + n[0] + '" data-nav="' + i + '"' + (i === idx ? ' aria-current="page"' : '') + '>' +
-        '<span class="pn-fill" aria-hidden="true"></span><span class="pn-face">' + lbl + '</span>' +
-        '<span class="pn-face-alt" aria-hidden="true">' + lbl + '</span></a></li>';
+      var camp = n[0] === '#/camps';
+      var face = '<span class="pn-ic" aria-hidden="true">' + icon(n[2], 18) + '</span><span class="pn-t">' + esc(T[n[1]]) + '</span>' +
+        (camp ? '<b class="pn-yr">' + esc(campYear()) + '</b>' : '');
+      return '<li class="pn-slot"><a class="pn-item' + (camp ? ' camp' : '') + '" href="' + n[0] + '" data-nav="' + i + '"' + (i === idx ? ' aria-current="page"' : '') + '>' +
+        '<span class="pn-fill" aria-hidden="true"></span><span class="pn-face">' + face + '</span>' +
+        '<span class="pn-face-alt" aria-hidden="true">' + face + '</span></a></li>';
     }).join('') + '</ul><span class="pn-dot" aria-hidden="true"></span></div></div>';
   }
   function syncNav(r) {
@@ -2680,14 +2789,6 @@
     l.rel = 'stylesheet';
     l.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap';
     document.head.appendChild(l);
-  }
-  function campTileHTML() {
-    var T = STR[state.lang];
-    loadSerif();
-    return '<a class="cat camp" href="#/camps" style="--h:85">' +
-      '<span class="cat-art" aria-hidden="true">' + icon('plane', 64) + '</span>' +
-      '<span class="gi" aria-hidden="true"><span class="gi-plate"></span><span class="gi-glass"></span><span class="gi-face">' + icon('plane', 26) + '</span></span>' +
-      '<span class="cat-txt"><span class="cat-serif">' + esc(T.cx_tile_k.replace('{y}', campYear())) + '</span><b>' + esc(T.cx_tile_b) + '</b><small>' + esc(T.cx_tile_s) + '</small></span></a>';
   }
   function igLink(h) { return 'https://instagram.com/' + encodeURIComponent(h); }
   // Логотип-обложка на ноутбуке показывается целиком в невысокой полосе, а поля по бокам
@@ -3044,7 +3145,7 @@
     destroyMaps();
     stopCamps();
     if (FX) FX.reset();
-    if (changedPage) closeSheet(true); else updateSheet();
+    if (changedPage) fpOpen = false;
     renderChrome(r);
     syncNav(r);
     document.documentElement.setAttribute('data-screen', r.screen);
@@ -3078,6 +3179,7 @@
     if (r.screen === 'add') mountPickMap();
     if (r.screen === 'club') { var c = findClub(r.id); if (c) { renderQR(shareUrl(c)); mountMiniMap(c); } }
     reveal(app, !changedPage);
+    mountChips(app);
     if (r.screen === 'camps') mountCamps(app);
     // Открыли программу из карточки: страница доворачивается, как обратная сторона карточки.
     if (r.screen === 'camp' && campFlip && changedPage) { var hero = app.querySelector('.cd-hero'); if (hero) hero.classList.add('flip-in'); }
@@ -3090,6 +3192,28 @@
       if (opts && opts.focus) app.focus({ preventScroll: true });
     }
     if (r.screen === 'contests' && state.ctFocus) focusContest();
+  }
+
+  // Смена языка — плавно: старый текст растворяется, новый проявляется (View Transitions;
+  // где их нет — то же самое классами). Переключатель языка при этом сам переезжает
+  // белой «таблеткой» (styles.css → .langs::before).
+  function langSwap(apply) {
+    var root = document.documentElement;
+    if (FX && FX.reduced) { apply(); return; }
+    if (document.startViewTransition) {
+      root.classList.add('vt-lang');
+      var t = document.startViewTransition(apply);
+      t.finished.then(done, done);
+      return;
+    }
+    root.classList.add('lang-out');
+    setTimeout(function () {
+      apply();
+      root.classList.remove('lang-out');
+      root.classList.add('lang-in');
+      setTimeout(done, 700);
+    }, 220);
+    function done() { root.classList.remove('vt-lang', 'lang-in'); }
   }
 
   // Пришли с главной по карточке дедлайна: доезжаем до конкурса и коротко подсвечиваем его.
@@ -3225,14 +3349,17 @@
         statsSend({ path: 'contests/gcal/' + id, title: 'Конкурсы — Google Календарь: ' + id, event: true });
         break;
       case 'lang':
-        state.lang = id; save(LANG_KEY, id);
-        render({ keepScroll: true });
+        if (id === state.lang) break;
+        langSwap(function () { state.lang = id; save(LANG_KEY, id); render({ keepScroll: true }); });
         break;
       case 'cat':
         state.cat = id;
         state.shown = PAGE;
         paintChips();
+        if (route().screen === 'map') { repaintMap(); break; }
         repaintList();
+        // Нажали «наклейку» в шапке каталога — доезжаем до выдачи, чтобы выбор был виден.
+        if (el.classList.contains('stk')) toBar();
         break;
       case 'view':
         state.view = id === 'map' ? 'map' : 'list';
@@ -3355,12 +3482,14 @@
         state.shown = PAGE;
         repaintList();
         break;
-      case 'sheet':
-        if (sheetOpen) closeSheet(); else openSheet(el);
+      case 'fpanel':
+        togglePanel();
         break;
-      case 'sheet-close':
-        closeSheet();
+      case 'chips': {
+        var crow = document.querySelector('.dchips .hchips');
+        if (crow) crow.scrollBy({ left: Number(id) * Math.max(160, crow.clientWidth * 0.7), behavior: FX && FX.reduced ? 'auto' : 'smooth' });
         break;
+      }
       case 'reset-flags':
         state.free = false; state.beg = false; state.ok = false; state.dist = 'all';
         state.near = null; state.nearState = null; state.shown = PAGE;
@@ -3408,6 +3537,9 @@
       case 'more-map':
         state.shown += PAGE;
         document.getElementById('map-list').innerHTML = mapListHTML();
+        break;
+      case 'map-near':
+        if (state.near) { state.near = null; state.nearState = null; repaintMap(); } else askNear();
         break;
       case 'copy-greet':
         copyText(clubGreet(findClub(route().id), state.lang)).then(function () {
@@ -3551,7 +3683,11 @@
     toCatalog();
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { closeLightbox(); closeSheet(); }
+    if (e.key === 'Escape') {
+      closeLightbox();
+      // Esc внутри открытой панели фильтров закрывает её и возвращает фокус на «Фильтры».
+      if (fpOpen && document.activeElement && document.activeElement.closest('#fpanel')) togglePanel(false, true);
+    }
   });
 
   function showFormErr() {
@@ -3753,6 +3889,14 @@
     if (nav) nav.addEventListener('pointerover', function (e) {
       if (e.target.closest('[data-nav="2"]')) loadContests();
       if (e.target.closest('[data-nav="3"]')) { loadCamps(); loadSerif(); }
+    });
+  });
+
+  // Страница карты: навели на строку списка — её метка на карте подпрыгивает.
+  ['pointerover', 'pointerout'].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      var a = e.target.closest && e.target.closest('#map-list [data-pin]');
+      if (a && !a.contains(e.relatedTarget)) hotPin(a.getAttribute('data-pin'), type === 'pointerover');
     });
   });
 
