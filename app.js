@@ -2496,6 +2496,7 @@
     if (!res) return;
     if (maps.cat) { maps.cat.remove(); maps.cat = null; }
     res.innerHTML = resultsHTML();
+    fitLogos(res);
     reveal(res, true);
     mountCatMap();
   }
@@ -2955,7 +2956,78 @@
   document.addEventListener('load', function (e) {
     var t = e.target;
     if (t && t.tagName === 'IMG' && t.classList.contains('cp-img') && t.classList.contains('fill')) window.QOSYL_edge(t);
+    else if (t && t.tagName === 'IMG' && t.parentNode && t.parentNode.classList && t.parentNode.classList.contains('club-cover')) logoFit(t);
   }, true);
+
+  // Обложка карточки на телефоне — квадрат 84×84, а картинки широкие (2:1–2,5:1), и логотипы
+  // вроде mymun, JAS и OnSite обрезались по бокам (23.12). Находим на картинке сам логотип —
+  // по резким краям: мягкие градиенты фона и сетка mymun резких краёв не дают — и ставим его
+  // целиком по центру квадрата. Поля сверху и снизу заливаем цветом верхнего и нижнего края
+  // картинки. На карточке партнёра логотип стоит над лентой «Партнёр». Работает только
+  // в телефонной раскладке (styles.css → .club-cover.logo-fit); фото оставляем как есть.
+  var logoFits = {};
+  function measureLogo(img) {
+    try {
+      var a = img.naturalWidth / img.naturalHeight;
+      if (!a || !isFinite(a)) return null;
+      var w = a >= 1 ? 160 : Math.max(16, Math.round(160 * a)), h = a >= 1 ? Math.max(16, Math.round(160 / a)) : 160;
+      var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      var cx = cv.getContext('2d'); cx.drawImage(img, 0, 0, w, h);
+      var d = cx.getImageData(0, 0, w, h).data;
+      var xs = [], ys = [], x, y, i, r, b;
+      for (y = 2; y < h - 3; y++) for (x = 2; x < w - 3; x++) {
+        i = (y * w + x) * 4; r = i + 4; b = i + w * 4;
+        if (Math.max(Math.abs(d[i] - d[r]) + Math.abs(d[i + 1] - d[r + 1]) + Math.abs(d[i + 2] - d[r + 2]),
+          Math.abs(d[i] - d[b]) + Math.abs(d[i + 1] - d[b + 1]) + Math.abs(d[i + 2] - d[b + 2])) > 60) { xs.push(x); ys.push(y); }
+      }
+      if (xs.length < 24) return null;
+      var num = function (p, q) { return p - q; };
+      xs.sort(num); ys.sort(num);
+      var at = function (arr, p) { return arr[Math.min(arr.length - 1, Math.floor(arr.length * p))]; };
+      var box = { a: a, x0: at(xs, 0.01) / w, x1: (at(xs, 0.99) + 1) / w, y0: at(ys, 0.01) / h, y1: (at(ys, 0.99) + 1) / h };
+      // Почти вся картинка в резких краях — это фото, а не логотип: пусть заполняет квадрат.
+      if (box.x1 - box.x0 > 0.88 && box.y1 - box.y0 > 0.88) return null;
+      var line = function (fx, fy, n) {
+        var s = [0, 0, 0, 0];
+        for (var k = 0; k < n; k++) { var j = fy(k) * w * 4 + fx(k) * 4; s[0] += d[j]; s[1] += d[j + 1]; s[2] += d[j + 2]; s[3] += d[j + 3]; }
+        // Прозрачные края (PNG) — не заливаем, остаётся обычный фон карточки.
+        return s[3] / n < 250 ? '' : 'rgb(' + Math.round(s[0] / n) + ',' + Math.round(s[1] / n) + ',' + Math.round(s[2] / n) + ')';
+      };
+      box.c1 = a >= 1 ? line(function (k) { return k; }, function () { return 1; }, w) : line(function () { return 1; }, function (k) { return k; }, h);
+      box.c2 = a >= 1 ? line(function (k) { return k; }, function () { return h - 2; }, w) : line(function () { return w - 2; }, function (k) { return k; }, h);
+      return box;
+    } catch (e) { return null; }
+  }
+  function logoFit(img) {
+    var cover = img.parentNode, src = img.currentSrc || img.src;
+    if (!cover || !src || !img.naturalWidth) return;
+    var f = logoFits[src];
+    if (f === undefined) f = logoFits[src] = measureLogo(img);
+    if (!f) return;
+    // Квадрат со стороной 1: картинка вписана целиком (contain), ищем масштаб k, при котором
+    // логотип занимает до 88% ширины и до 74% высоты квадрата, и сдвиг, ставящий его в центр
+    // (над лентой «Партнёр»). Широкие надписи так крупнее, а высокие эмблемы не упираются в края.
+    var cw = Math.min(1, f.a), ch = Math.min(1, 1 / f.a);
+    var bw = (f.x1 - f.x0) * cw, bh = (f.y1 - f.y0) * ch;
+    var bcx = (1 - cw) / 2 + (f.x0 + f.x1) / 2 * cw, bcy = (1 - ch) / 2 + (f.y0 + f.y1) / 2 * ch;
+    var t = cover.querySelector('.club-pt') ? 0.77 : 1;
+    var k = Math.max(1, Math.min(0.88 / bw, 0.74 * t / bh, 3.2));
+    img.style.setProperty('--lk', k.toFixed(3));
+    img.style.setProperty('--lx', (-k * (bcx - 0.5) * 100).toFixed(2) + '%');
+    img.style.setProperty('--ly', ((t / 2 - 0.5 - k * (bcy - 0.5)) * 100).toFixed(2) + '%');
+    img.classList.add('logo-fit');
+    if (f.c1 && f.c2) {
+      cover.style.setProperty('--lbg', 'linear-gradient(' + (f.a >= 1 ? 180 : 90) + 'deg, ' + f.c1 + ' 50%, ' + f.c2 + ' 50%)');
+      cover.classList.add('logo-bg');
+    }
+  }
+  // Картинки из кэша могли загрузиться раньше, чем карточку вставили, — досчитываем их.
+  function fitLogos(root) {
+    if (!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll('.club-cover > img:not(.logo-fit)'), function (im) {
+      if (im.complete && im.naturalWidth) logoFit(im);
+    });
+  }
   window.QOSYL_edge = function (img) {
     try {
       var w = 24, h = 16, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
@@ -3337,6 +3409,7 @@
     if (r.screen === 'club') { var c = findClub(r.id); if (c) { renderQR(shareUrl(c)); mountMiniMap(c); } }
     reveal(app, !changedPage);
     mountChips(app);
+    fitLogos(app);
     if (r.screen === 'camps') mountCamps(app);
     // Открыли программу из карточки: страница доворачивается, как обратная сторона карточки.
     if (r.screen === 'camp' && campFlip && changedPage) { var hero = app.querySelector('.cd-hero'); if (hero) hero.classList.add('flip-in'); }

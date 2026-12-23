@@ -21,7 +21,7 @@ window.QOSYL_CONFIG = {
   // Кнопка «Следить за новыми» (главная, «Конкурсы», «Сохранённые»): аккаунты самого Qosyl.
   // Пиши ник без @, например instagram: 'qosyl.club'. Пусто — кнопка спрятана.
   follow: {
-    instagram: '',
+    instagram: 'qosyl.club',
     telegram: ''
   },
 

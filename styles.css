@@ -2220,6 +2220,10 @@ html[data-screen="club"][data-card-theme="midnight"] .nav-saved:hover { backgrou
   .club { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: start; gap: 12px; padding: 10px; border-radius: 16px }
   .club.featured { box-shadow: var(--sh-1) }
   .club-cover { width: 84px; height: 84px; aspect-ratio: auto; border-radius: 12px }
+  /* Широкий логотип в квадрате — целиком и по центру; масштаб и сдвиг считает app.js → logoFit,
+     поля — цветом краёв самой картинки (23.12: у mymun, JAS, OnSite обрезались края). */
+  .club-cover > img.logo-fit { object-fit: contain; translate: var(--lx, 0) var(--ly, 0); scale: var(--lk, 1) }
+  .club-cover.logo-bg { background: var(--lbg) }
   .club-cover .club-cat, .club-cover .club-also, .club-cover .cover-art .ca-f { display: none }
   .club-cover .cover-art .ic-svg { width: 36px; height: 36px }
   .club-body { padding: 0; gap: 2px }
