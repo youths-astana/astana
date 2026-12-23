@@ -855,5 +855,46 @@ Object.assign(STR.en, {
   f_format: 'Format', fmt_offline: 'In person', fmt_online: 'Online', fmt_mixed: 'Online and in person'
 });
 
+// Разбор дизайна 23.12.2026: понятный первый экран, короткий подвал, честный текст о проверке.
+Object.assign(STR.ru, {
+  hero_h1: 'Кружки, секции и волонтёрство для подростков Астаны',
+  hero_sub: 'Адрес, цена, возраст и WhatsApp организатора. Бесплатно и без регистрации.',
+  st1h: 'Найди', st1p: 'поиском или по направлению',
+  st2h: 'Открой', st2p: 'адрес, цена, возраст',
+  st3h: 'Напиши', st3p: 'организатору в WhatsApp',
+  home_list_h: 'Сообщества', home_map: 'На карте', home_all: 'Все сообщества ({n}) →',
+  loading_clubs: 'Загружаем сообщества…',
+  how_3p: '«Проверен» — карточку подтвердил организатор. «Открытые данные» — собрали из открытых источников, уточняйте у организатора.',
+  foot_mission: 'Помогаем подросткам найти своё сообщество, а сообществам — новых участников.',
+  creator: 'Связаться с проектом', creator_note: 'Добавить сообщество, предложить идею или исправить ошибку.',
+  wa_sticky: 'Написать в WhatsApp', where_join: 'Где записаться'
+});
+Object.assign(STR.kz, {
+  hero_h1: 'Астана жасөспірімдеріне арналған үйірмелер, секциялар және еріктілік',
+  hero_sub: 'Мекенжай, баға, жас және ұйымдастырушының WhatsApp-ы. Тегін әрі тіркеусіз.',
+  st1h: 'Тап', st1p: 'іздеу немесе бағыт бойынша',
+  st2h: 'Аш', st2p: 'мекенжай, баға, жас',
+  st3h: 'Жаз', st3p: 'ұйымдастырушыға WhatsApp-та',
+  home_list_h: 'Қоғамдастықтар', home_map: 'Картада', home_all: 'Барлық қоғамдастықтар ({n}) →',
+  loading_clubs: 'Қоғамдастықтарды жүктеп жатырмыз…',
+  how_3p: '«Тексерілген» — карточканы ұйымдастырушы растады. «Ашық деректер» — ашық дереккөздерден жиналды, ұйымдастырушыдан нақтылаңыз.',
+  foot_mission: 'Жасөспірімдерге өз ортасын, қоғамдастықтарға жаңа қатысушыларды табуға көмектесеміз.',
+  creator: 'Жобамен байланыс', creator_note: 'Қоғамдастық қосу, идея ұсыну немесе қатені түзету.',
+  wa_sticky: 'WhatsApp-қа жазу', where_join: 'Қайда жазылуға болады'
+});
+Object.assign(STR.en, {
+  hero_h1: 'Clubs, sports and volunteering for Astana teens',
+  hero_sub: 'Address, price, age and the organiser’s WhatsApp. Free, no sign-up.',
+  st1h: 'Find', st1p: 'by search or by direction',
+  st2h: 'Open', st2p: 'address, price, age',
+  st3h: 'Message', st3p: 'the organiser on WhatsApp',
+  home_list_h: 'Communities', home_map: 'On the map', home_all: 'All communities ({n}) →',
+  loading_clubs: 'Loading communities…',
+  how_3p: '“Verified” means the organiser confirmed the listing. “Open data” was collected from public sources, so check with the organiser.',
+  foot_mission: 'We help teens find their community, and communities find new members.',
+  creator: 'Contact the project', creator_note: 'Add a community, suggest an idea or report a mistake.',
+  wa_sticky: 'Message on WhatsApp', where_join: 'Where to sign up'
+});
+
   return STR;
 })();

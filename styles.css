@@ -1176,8 +1176,8 @@ html[data-screen^="camp"] .langs { background: rgb(255 255 255 / .08) }
 html[data-screen^="camp"] .langs button { color: rgb(255 255 255 / .75) }
 html[data-screen^="camp"] .langs button[aria-pressed="true"] { background: #fff; color: var(--night) }
 html[data-screen^="camp"] .pnav-h .pn-bar { background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1) }
-html[data-screen^="camp"] .pnav-h .pn-item:not(.camp) { background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); color: rgb(255 255 255 / .74) }
-html[data-screen^="camp"] .pnav-h .pn-item:not(.camp):hover { color: #fff }
+html[data-screen^="camp"] .pnav-h .pn-item:not([aria-current]) { background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); color: rgb(255 255 255 / .74) }
+html[data-screen^="camp"] .pnav-h .pn-item:not([aria-current]):hover { color: #fff }
 html[data-screen^="camp"] .pn-dot { opacity: 0 !important }
 .pn-item.camp[aria-current] { background: linear-gradient(180deg, #FFE066 0%, var(--sun) 100%); box-shadow: 0 6px 16px -6px rgb(255 190 40 / .7); color: #14183A }
 .pn-item.camp .pn-face::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 3px rgb(255 210 63 / .3) }
@@ -1611,8 +1611,8 @@ html[data-screen="club"][data-card-theme="navy"] .langs { background: rgb(255 25
 html[data-screen="club"][data-card-theme="navy"] .langs button { color: rgb(255 255 255 / .6) }
 html[data-screen="club"][data-card-theme="navy"] .langs button[aria-pressed="true"] { background: #fff; color: #00325C }
 html[data-screen="club"][data-card-theme="navy"] .pnav-h .pn-bar { background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1) }
-html[data-screen="club"][data-card-theme="navy"] .pnav-h .pn-item:not(.camp) { background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); color: rgb(255 255 255 / .74) }
-html[data-screen="club"][data-card-theme="navy"] .pnav-h .pn-item:not(.camp):hover { color: #fff }
+html[data-screen="club"][data-card-theme="navy"] .pnav-h .pn-item:not([aria-current]) { background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); color: rgb(255 255 255 / .74) }
+html[data-screen="club"][data-card-theme="navy"] .pnav-h .pn-item:not([aria-current]):hover { color: #fff }
 .cp-page.t-navy .back { color: rgb(255 255 255 / .8) }
 .cp-page.t-navy .back:hover { background: rgb(255 255 255 / .1); color: #fff }
 .cp-page.t-navy .cp-cover { box-shadow: 0 0 0 1px rgb(216 192 144 / .35), 0 24px 60px rgb(0 0 0 / .4) }
@@ -1656,8 +1656,8 @@ html[data-screen="club"][data-card-theme="burgundy"] .langs { background: rgb(25
 html[data-screen="club"][data-card-theme="burgundy"] .langs button { color: rgb(255 255 255 / .6) }
 html[data-screen="club"][data-card-theme="burgundy"] .langs button[aria-pressed="true"] { background: #fff; color: #6B0A12 }
 html[data-screen="club"][data-card-theme="burgundy"] .pnav-h .pn-bar { background: rgb(255 255 255 / .07); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1) }
-html[data-screen="club"][data-card-theme="burgundy"] .pnav-h .pn-item:not(.camp) { background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); color: rgb(255 255 255 / .74) }
-html[data-screen="club"][data-card-theme="burgundy"] .pnav-h .pn-item:not(.camp):hover { color: #fff }
+html[data-screen="club"][data-card-theme="burgundy"] .pnav-h .pn-item:not([aria-current]) { background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); color: rgb(255 255 255 / .74) }
+html[data-screen="club"][data-card-theme="burgundy"] .pnav-h .pn-item:not([aria-current]):hover { color: #fff }
 .cp-page.t-burgundy .back { color: rgb(255 255 255 / .82) }
 .cp-page.t-burgundy .back:hover { background: rgb(255 255 255 / .1); color: #fff }
 .cp-page.t-burgundy .cp-cover { box-shadow: 0 0 0 1px rgb(255 255 255 / .14), 0 24px 60px rgb(0 0 0 / .42) }
@@ -1702,8 +1702,8 @@ html[data-screen="club"][data-card-theme="midnight"] .langs { background: rgb(14
 html[data-screen="club"][data-card-theme="midnight"] .langs button { color: rgb(237 243 252 / .6) }
 html[data-screen="club"][data-card-theme="midnight"] .langs button[aria-pressed="true"] { background: #93BAFF; color: #071426 }
 html[data-screen="club"][data-card-theme="midnight"] .pnav-h .pn-bar { background: rgb(147 186 255 / .07); box-shadow: inset 0 0 0 1px rgb(147 186 255 / .12) }
-html[data-screen="club"][data-card-theme="midnight"] .pnav-h .pn-item:not(.camp) { background: rgb(147 186 255 / .06); box-shadow: inset 0 0 0 1px rgb(147 186 255 / .1); color: rgb(237 243 252 / .74) }
-html[data-screen="club"][data-card-theme="midnight"] .pnav-h .pn-item:not(.camp):hover { color: #fff }
+html[data-screen="club"][data-card-theme="midnight"] .pnav-h .pn-item:not([aria-current]) { background: rgb(147 186 255 / .06); box-shadow: inset 0 0 0 1px rgb(147 186 255 / .1); color: rgb(237 243 252 / .74) }
+html[data-screen="club"][data-card-theme="midnight"] .pnav-h .pn-item:not([aria-current]):hover { color: #fff }
 .cp-page.t-midnight .back { color: rgb(237 243 252 / .8) }
 .cp-page.t-midnight .back:hover { background: rgb(147 186 255 / .1); color: #fff }
 .cp-page.t-midnight .cp-cover { box-shadow: 0 0 0 1px rgb(147 186 255 / .16), 0 24px 60px rgb(0 0 0 / .5) }
@@ -1965,3 +1965,70 @@ html[data-screen="club"][data-card-theme="midnight"] .nav-saved:hover { backgrou
 .rec-line.off { background: #F1F3F8; color: #4D5674 }
 .rec-ask { margin-top: 0 }
 .cp-page.t-midnight .cp-badges .m.rec.on { background: #123830; color: #77E8C1 }
+
+/* ===== Разбор дизайна 23.12.2026 ===== */
+/* Первый экран главной: ровный тёмно-синий фон, заголовок о том, что это за сайт, один поиск и три шага. */
+.hero.hero-lite { background: var(--navy) }
+.hero-lite .hero-in { display: block; padding-top: 26px; padding-bottom: 24px }
+@media (min-width: 940px) { .hero-lite .hero-in { padding-top: 48px; padding-bottom: 44px } }
+.hero-lite .hero-h { margin: 0 0 12px; max-width: 18em; font-size: clamp(25px, 4.6vw, 46px); line-height: 1.1; letter-spacing: -0.03em }
+.hero-lite .hero-lead { margin-bottom: 18px }
+.hero-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 620px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 13.5px; line-height: 1.35; color: #BFCBEE }
+.hero-steps b { display: block; margin-bottom: 2px; font-size: 15px; color: #fff }
+/* Каталог на главной: заголовок, строка чипов, 6 карточек. */
+.catalog.is-home { background: var(--paper) }
+.catalog.is-home .cs-body { padding-top: 24px }
+.hc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px }
+.hc-h { margin: 0; font-family: var(--display); font-size: clamp(20px, 3vw, 28px); letter-spacing: -0.02em }
+.hc-all { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-weight: 600; color: var(--accent-dk) }
+.hchips { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 14px; padding: 2px 16px 4px; scrollbar-width: none }
+.hchips::-webkit-scrollbar { display: none }
+@media (min-width: 760px) { .hchips { flex-wrap: wrap; margin: 0 0 16px; padding: 0 } }
+.hchip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font-size: 14.5px; font-weight: 600; white-space: nowrap }
+.hchip em { font-style: normal; font-weight: 500; color: var(--soft) }
+.hchip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff }
+.hchip[aria-pressed="true"] em { color: #B8C0D8 }
+.hchip.camp { border-color: var(--gold); background: var(--gold-lt); color: var(--gold-dk) }
+.loading-note { margin: 18px 0; color: var(--soft) }
+#hero-found:empty { display: none }
+/* На телефоне карточка — одна строка: картинка слева, название, описание и 2–3 метки. */
+@media (max-width: 599px) {
+  .grid { gap: 10px }
+  .club { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: start; gap: 12px; padding: 10px; border-radius: 16px }
+  .club.featured { box-shadow: var(--sh-1) }
+  .club-cover { width: 84px; height: 84px; aspect-ratio: auto; border-radius: 12px }
+  .club-cover .club-cat, .club-cover .club-also, .club-cover .cover-art .ca-f { display: none }
+  .club-cover .cover-art .ic-svg { width: 36px; height: 36px }
+  .club-body { padding: 0; gap: 2px }
+  .club-name { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  .club-tag { font-size: 14px; -webkit-line-clamp: 1 }
+  .club-addr { display: none }
+  .club-meta { padding-top: 6px; gap: 5px }
+  .club-meta .m.beg, .club-meta .m.best, .club-meta .m.new, .club-meta .m.pop, .club-meta .m.intl { display: none }
+  .club-meta { flex-wrap: nowrap; overflow: hidden }
+  .club-meta .m { flex: none; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  .club-meta .m:not(.free):not(.ok):not(.src):not(.km) { flex: 0 1 auto; min-width: 0 }
+  .club:hover { transform: none }
+}
+/* Шапка: «Добавить сообщество» — тихая ссылка для организаторов, а не главная кнопка. */
+.top-cta { background: none; color: var(--muted); border: 1px solid var(--line); font-weight: 500 }
+.top-cta:hover { background: var(--hover); color: var(--ink) }
+/* Нижнее меню на телефоне не закрывает кнопки внизу страницы. */
+@media (max-width: 759px) { .main { padding-bottom: calc(84px + env(safe-area-inset-bottom)) } }
+/* Подвал короче: миссия в две строки. */
+.foot-mission { max-width: 34em }
+.catalog.is-home .count-row .updated { display: none }
+.catalog.is-home .count-row { margin-bottom: 10px }
+/* Страница клуба: кнопка записи закреплена внизу экрана на телефоне, над нижним меню. */
+.cp-stick-bar { display: none }
+@media (max-width: 899px) {
+  .cp-stick-bar { display: block; position: fixed; left: 0; right: 0; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 800; padding: 0 16px; pointer-events: none }
+  .cp-stick { pointer-events: auto; display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 520px; min-height: 52px; margin: 0 auto; border-radius: 16px; background: var(--ink); color: #fff; font-size: 16px; font-weight: 700; box-shadow: 0 10px 26px -8px rgb(16 34 92 / .55) }
+  .cp-stick.wa { background: var(--wa) }
+  .cp-stick:hover { color: #fff }
+  html[data-screen="club"] .main { padding-bottom: calc(150px + env(safe-area-inset-bottom)) }
+}
+@media (min-width: 760px) and (max-width: 899px) { .cp-stick-bar { bottom: calc(16px + env(safe-area-inset-bottom)) } }
+/* Заявка: длинный казахский заголовок «Қоғамдастығыңызды…» не налезает на край и форму. */
+.join-aside h1 { overflow-wrap: anywhere; hyphens: auto }
+@media (max-width: 599px) { .join-aside h1 { font-size: clamp(24px, 7vw, 30px) } }

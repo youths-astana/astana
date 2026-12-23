@@ -7,6 +7,10 @@ window.QOSYL_CONFIG = {
   orgFormUrl: 'https://docs.google.com/forms/d/e/1FAIpQLSf1_VP5BsigWY_jOi7Mz7zNpZvmknTZddcyMAMnlSIYFeFn8g/viewform',
   // Where "Info out of date?" reports go. Empty = the report is only acknowledged on screen.
   reportEmail: 'wwhenlix@gmail.com',
+  // Контакты проекта для подвала (разбор дизайна 23.12: без личной почты и ника).
+  // Пока пусто — в подвале ссылка на заявку. Вписать почту и Instagram проекта, когда будут.
+  projectEmail: '',
+  projectIg: '',
   // GoatCounter code for anonymous visit statistics (no cookies, no personal data), e.g. 'youths-astana'
   // from https://youths-astana.goatcounter.com. Empty = statistics are off.
   goatcounter: 'youths-astana',

@@ -3,7 +3,9 @@
 
   var CATS = window.QOSYL_DATA.CATS;
   var CLUBS = (window.QOSYL_DATA.CLUBS || []).slice(); // заполняется из communities.json
+  var catLoaded = CLUBS.length > 0; // до загрузки communities.json не показываем нули и «пока пусто»
   var PAGE = 30; // сколько карточек показываем за раз
+  var HOME_N = 6; // на главной — сразу 6 карточек, остальные в каталоге
   var CAT_HINTS = window.QOSYL_DATA.CAT_HINTS || {};
   var DISTRICTS = window.QOSYL_DATA.DISTRICTS || [];
   var CAT_ALIAS = window.QOSYL_DATA.CAT_ALIAS || {};
@@ -675,13 +677,15 @@
   function resultsHTML() {
     var L = state.lang, T = STR[L], list = filtered();
     var q = state.q.trim();
+    if (!catLoaded && !allClubs().length) return '<p class="loading-note" role="status">' + esc(T.loading_clubs) + '</p>';
+    var onHome = route().screen === 'home';
     var head = '<div class="count-row"><span class="count-l"><span class="count" aria-live="polite">' + list.length + ' ' + esc(plural(list.length, L)) + ' ' + esc(T.found) + '</span>' +
       (q ? '<button class="q-pill" data-action="clear-q" aria-label="' + esc(T.q_clear) + '">«' + esc(q) + '» <i aria-hidden="true">✕</i></button>' : '') +
       (anyFilter() ? '<button class="linkish reset-all" data-action="reset">' + esc(T.reset_all) + '</button>' : '') + '</span>' +
       (lastUpdated() ? '<span class="updated">' + esc(T.updated_pre + ' ' + fmtDate(lastUpdated(), L)) + '</span>' : '') + '</div>';
     if (!list.length) return head + emptyHTML();
     if (state.view === 'map') return head + catMapHTML(list);
-    var shown = list.slice(0, state.shown);
+    var shown = list.slice(0, onHome ? HOME_N : state.shown);
     var rest = list.length - shown.length;
     var sepAt = -1;
     if (state.sort === 'rec' && !state.near) {
@@ -690,7 +694,8 @@
     return head + '<div class="grid" data-items>' + shown.map(function (c, i) {
       return (i === sepAt ? openSepHTML(T) : '') + cardHTML(c, L, T);
     }).join('') + '</div>' +
-      (rest > 0 ? '<button class="more" data-action="more">' + esc(T.more) + ' (' + rest + ')</button>' : '');
+      (rest > 0 ? (onHome ? '<a class="more" href="#/catalog">' + esc(T.home_all.replace('{n}', list.length)) + '</a>'
+        : '<button class="more" data-action="more">' + esc(T.more) + ' (' + rest + ')</button>') : '');
   }
 
   // Каталог на карте: слева список, справа карта (на телефоне — карта сверху).
@@ -719,12 +724,23 @@
     CATS.forEach(function (c) { (cnt[c.id] ? full : empty).push(c); });
     full.sort(function (a, b) { return cnt[b.id] - cnt[a.id]; });
     // Значок — на матовом стекле, за ним наклонная цветная пластинка (как GlassIcons).
+    var home = route().screen === 'home';
+    var q = state.q.trim();
+    // Главная: направления строкой чипов, а не плитками (разбор дизайна 23.12).
+    if (home) {
+      var chip = function (id, label, n) {
+        return '<button class="hchip" data-action="cat" data-id="' + id + '" aria-pressed="' + (state.cat === id && !(id === 'all' && q)) + '" style="--h:' + hueOf(id) + '">' +
+          esc(label) + (n ? '<em>' + n + '</em>' : '') + '</button>';
+      };
+      return chip('all', T.all, catLoaded ? ALL.length : 0) + full.map(function (c) { return chip(c.id, c[L], cnt[c.id]); }).join('') +
+        '<a class="hchip camp" href="#/camps">' + esc(T.nav_camps) + '</a>';
+    }
     function tile(id, label, n) {
-      return '<button class="cat' + (n ? '' : ' is-empty') + '" data-action="cat" data-id="' + id + '" aria-pressed="' + (state.cat === id) + '" style="--h:' + hueOf(id) + '">' +
+      return '<button class="cat' + (n ? '' : ' is-empty') + '" data-action="cat" data-id="' + id + '" aria-pressed="' + (state.cat === id && !(id === 'all' && q)) + '" style="--h:' + hueOf(id) + '">' +
         '<span class="cat-art" aria-hidden="true">' + icon(id, 64) + '</span>' +
         '<span class="gi" aria-hidden="true"><span class="gi-plate"></span><span class="gi-glass"></span><span class="gi-face">' + icon(id, 26) + '</span></span>' +
         '<span class="cat-txt"><b>' + softLabel(label) + '</b>' +
-        '<small>' + (n ? n + ' ' + esc(plural(n, L)) : esc(T.cat_none)) + '</small></span></button>';
+        '<small>' + (n ? n + ' ' + esc(plural(n, L)) : catLoaded ? esc(T.cat_none) : '&nbsp;') + '</small></span></button>';
     }
     return tile('all', T.all, ALL.length) + full.concat(empty).map(function (c) { return tile(c.id, c[L], cnt[c.id] || 0); }).join('') + campTileHTML();
   }
@@ -885,6 +901,15 @@
   // направлений (тёмно-синий тянется до самой выдачи), под ней панель фильтров
   // и выдача. На главной он идёт сразу за бренд-блоком, а по адресу #/catalog
   // открывается отдельно.
+  // Каталог на главной: без второго поиска, цифр и плиток — заголовок, чипы и 6 карточек.
+  function homeCatalogHTML() {
+    var L = state.lang, T = STR[L];
+    return '<section class="catalog is-home" id="catalog"><div class="wrap cs-body">' +
+      '<div class="hc-head"><h2 class="hc-h">' + esc(T.home_list_h) + '</h2>' +
+      '<a class="hc-all" href="#/map">' + esc(T.home_map) + icon('arrow', 15) + '</a></div>' +
+      '<div class="hchips" id="chips" role="group" aria-label="' + esc(T.cats_h) + '">' + catsHTML() + '</div>' +
+      '<div id="results">' + resultsHTML() + '</div></div></section>';
+  }
   function catalogHTML(page) {
     var L = state.lang, T = STR[L], ALL = allClubs();
     var H = page ? 'h1' : 'h2';
@@ -898,10 +923,10 @@
       // Слово «Каталог» — самое крупное на экране: так с первого взгляда ясно, где ты.
       '<div class="wrap cs-top-in" data-kids>' +
       '<' + H + ' class="cs-h' + (T.cs_word.length > 7 ? ' long' : '') + '"><span class="cs-word">' + esc(T.cs_word) + '</span>' +
-      '<span class="cs-n" aria-label="' + esc(ALL.length + ' ' + plural(ALL.length, L)) + '">' + ALL.length + '</span></' + H + '>' +
+      (catLoaded ? '<span class="cs-n" aria-label="' + esc(ALL.length + ' ' + plural(ALL.length, L)) + '">' + ALL.length + '</span>' : '') + '</' + H + '>' +
       '<div class="cs-title"><p class="cs-sub">' + esc(T.catalog_h) + '</p>' +
       '<p class="cs-lead">' + esc(T.catalog_lead) + '</p></div>' +
-      '<ul class="cs-stats">' + stats.map(function (s) { return '<li><b data-count="' + s[0] + '">' + s[0] + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('') + '</ul>' +
+      (catLoaded ? '<ul class="cs-stats">' + stats.map(function (s) { return '<li><b data-count="' + s[0] + '">' + s[0] + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
       '<form class="cs-search" role="search" data-search>' + icon('search', 20) +
       '<label class="sr-only" for="cq">' + esc(T.search_label) + '</label>' +
       '<input id="cq" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(state.q) + '" placeholder="' + esc(T.cs_search_ph) + '"></form>' +
@@ -942,54 +967,30 @@
   }
 
   function homeView() {
-    var L = state.lang, T = STR[L], ALL = allClubs(), cnt = {};
-    CATS.forEach(function (k) { cnt[k.id] = ALL.filter(function (c) { return inCat(c, k.id); }).length; });
-    // Быстрые кнопки в бренд-блоке: сначала направления, где уже есть сообщества.
-    var quick = CATS.filter(function (c) { return cnt[c.id]; }).sort(function (a, b) { return cnt[b.id] - cnt[a.id]; }).slice(0, 4);
-    var stats = [
-      [ALL.length, plural(ALL.length, L)],
-      [CATS.length, T.st_cats],
-      [ALL.filter(function (c) { return c.beginner; }).length, T.st_new]
-    ];
-    var hero = '<section class="hero">' + MARK('hero-mark') +
-      '<div class="wrap hero-in"><div class="hero-copy" data-kids>' +
-      '<p class="hero-kicker"><span class="pulse"></span>' + esc(T.hero_kicker) + '</p>' +
-      '<h1 class="hero-h"><span>' + esc(T.hero_a) + '</span> <em>' + esc(T.hero_b) + '</em></h1>' +
-      '<p class="hero-lead">' + esc(T.lead) + '</p>' +
+    var L = state.lang, T = STR[L];
+    // Первый экран: что это за сайт, один поиск и как им пользоваться в три слова.
+    // Плитки, цифры и вращающееся кольцо убраны: они повторяли каталог (разбор дизайна 23.12).
+    var hero = '<section class="hero hero-lite">' +
+      '<div class="wrap hero-in"><div class="hero-copy">' +
+      '<h1 class="hero-h">' + esc(T.hero_h1) + '</h1>' +
+      '<p class="hero-lead">' + esc(T.hero_sub) + '</p>' +
       '<form class="hero-search" role="search" data-search>' + icon('search', 22) +
       '<label class="sr-only" for="q">' + esc(T.search_label) + '</label>' +
       '<input id="q" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(state.q) + '" placeholder="' + esc(T.search_ph) + '">' +
       '<button class="hero-go" type="submit">' + esc(T.search_go) + '</button></form>' +
       '<div id="hero-found">' + heroFoundHTML() + '</div>' +
-      '<div class="hero-quick">' + (quick.length ? '<span class="lbl">' + esc(T.quick_lbl) + '</span>' : '') +
-      quick.map(function (c) {
-        return '<button class="q-chip" data-action="go-cat" data-id="' + c.id + '" style="--h:' + hueOf(c.id) + '">' + icon(c.id, 18) + esc(c[L]) + '</button>';
-      }).join('') +
-      (ALL.length > 1 ? '<button class="q-chip dice" data-action="random">' + icon('dice', 18) + esc(T.random) + '</button>' : '') +
-      '</div>' +
-      '<ul class="hero-stats">' + stats.map(function (s) { return '<li><b data-count="' + s[0] + '">' + s[0] + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('') + '</ul>' +
-      '</div>' +
-      heroRing(L, T, cnt) +
-      '</div></section>';
-
-    var how = '<section class="sec wrap" data-reveal><div class="sec-head"><div><p class="sec-kicker">' + esc(T.how_k) + '</p>' +
-      '<h2 class="sec-h">' + esc(T.how_h) + '</h2></div></div><div class="steps" data-kids>' +
-      [['spark', 262, T.how_1h, T.how_1p], ['wa', 150, T.how_2h, T.how_2p], ['door', 40, T.how_3h, T.how_3p]].map(function (st, i) {
-        return '<div class="step" style="--h:' + st[1] + '"><span class="step-n" aria-hidden="true">0' + (i + 1) + '</span>' +
-          '<span class="step-ic">' + icon(st[0], 26) + '</span><h3>' + esc(st[2]) + '</h3><p>' + esc(st[3]) + '</p></div>';
-      }).join('') + '</div></section>';
+      '<ol class="hero-steps">' + [[T.st1h, T.st1p], [T.st2h, T.st2p], [T.st3h, T.st3p]].map(function (x) {
+        return '<li><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>';
+      }).join('') + '</ol>' +
+      '</div></div></section>';
 
     var helper = window.QOSYL_HELPER ? window.QOSYL_HELPER.blockHTML() : '';
 
-    var catalog = catalogHTML(false);
-
-    // Сначала сам каталог, потом подбор и «как это работает»: за списком приходят,
-    // а объяснения нужны тем, кто уже долистал до конца.
-    // Помощник «Не знаешь, с чего начать?» — над каталогом: под 24 карточками его
-    // не находили (5.12.2026 внешний аудит не заметил его вовсе).
-    return '<div class="home">' + hero + '<div id="home-pulse">' + homePulseHTML() + '</div>' +
-      (helper ? '<div class="wrap hp-helper" data-reveal>' + helper + '</div>' : '') + catalog +
-      how + (followLinks().length ? '<div class="sec wrap">' + followHTML('home') + '</div>' : '') +
+    // Сначала клубы, потом подбор, дедлайны конкурсов и лагеря: за списком приходят.
+    return '<div class="home">' + hero + homeCatalogHTML() +
+      (helper ? '<div class="wrap hp-helper">' + helper + '</div>' : '') +
+      '<div id="home-pulse">' + homePulseHTML() + '</div>' +
+      (followLinks().length ? '<div class="sec wrap">' + followHTML('home') + '</div>' : '') +
       '<div class="sec wrap">' + ownBlock() + '</div></div>';
   }
 
@@ -1219,6 +1220,16 @@
       '<div class="share-actions"><button data-action="copy-link" data-url="' + esc(url) + '">' + esc(state.linkCopied ? T.link_copied : T.copy_link) + '</button>' +
       '<button data-action="qr-dl" data-slug="' + esc(c.slug) + '">' + esc(T.qr_dl) + '</button></div></div></div>';
 
+    // Закреплённая кнопка записи внизу экрана на телефоне: до «Как присоединиться» ~2,5 экрана.
+    // Нет WhatsApp — ведём туда, где записаться (своя кнопка, сайт, Instagram, Telegram).
+    var srcUrl = Array.isArray(c.src) ? (c.src.map(function (x) { return x && safeUrl(x.u); }).filter(Boolean)[0] || '') : '';
+    var stick = tel ? '<a class="cp-stick wa" data-track="whatsapp" href="https://wa.me/' + tel + '?text=' + encodeURIComponent(clubGreet(c, L)) + '" target="_blank" rel="noopener">' + icon('wa', 22) + esc(T.wa_sticky) + '</a>'
+      : cta ? '<a class="cp-stick" data-track="website" href="' + esc(cta) + '" target="_blank" rel="noopener">' + icon('arrow', 20) + esc(tr(c.cta.label, L) || T.where_join) + '</a>'
+      : web ? '<a class="cp-stick" data-track="website" href="' + esc(web) + '" target="_blank" rel="noopener">' + icon('globe', 20) + esc(T.where_join) + '</a>'
+      : c.ig ? '<a class="cp-stick" data-track="instagram" href="https://instagram.com/' + esc(encodeURIComponent(c.ig)) + '" target="_blank" rel="noopener">' + icon('ig', 20) + esc(T.where_join) + '</a>'
+      : c.tg ? '<a class="cp-stick" data-track="telegram" href="https://t.me/' + esc(encodeURIComponent(c.tg)) + '" target="_blank" rel="noopener">' + icon('tg', 20) + esc(T.where_join) + '</a>'
+      : srcUrl ? '<a class="cp-stick" data-track="website" href="' + esc(srcUrl) + '" target="_blank" rel="noopener nofollow">' + icon('globe', 20) + esc(T.where_join) + '</a>' : '';
+
     var upd = isOpen(c) ? '' : '<a class="upd-link" href="#/join/' + slug + '">' + icon('plus', 16) + esc(T.update_link) + '</a>';
 
     // theme — своя гамма карточки по логотипу (например, "yellow" у «Жеңіс жастары»), иначе цвет направления.
@@ -1234,7 +1245,7 @@
       '</div>' +
       (similar.length ? '<section class="sec"><div class="sec-head" data-reveal><h2 class="sec-h">' + esc(T.similar_h) + '</h2></div>' +
         '<div class="grid" data-items>' + similar.map(function (s) { return cardHTML(s, L, T); }).join('') + '</div></section>' : '') +
-      '</article>';
+      '</article>' + (stick ? '<div class="cp-stick-bar">' + stick + '</div>' : '');
   }
 
   function aboutView() {
@@ -1569,7 +1580,8 @@
     for (var j = 0; j < els.length; j++) revealIO.observe(els[j]);
     for (var m = 0; m < items.length; m++) itemIO.observe(items[m]);
   }
-  if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+  // Разбор дизайна 23.12: блоки, цифры и заголовки показываем сразу — анимации давали 1–2 с пустого экрана.
+  if (false) {
     revealIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
@@ -2144,8 +2156,11 @@
     var fp = document.getElementById('foot-privacy'); if (fp) fp.textContent = T.priv_link;
     document.getElementById('foot-map').textContent = T.nav_map;
     document.getElementById('foot-priv').textContent = T.foot_priv;
-    // The creator panel is for the site owner, so its link is hidden unless config says otherwise.
-    document.getElementById('foot-add').hidden = !CFG.creatorLink;
+    // Подвал: контакты проекта, а не личные. Пока их нет — ведём на заявку.
+    var fc = document.getElementById('foot-contacts');
+    if (fc) fc.innerHTML = (CFG.projectIg ? '<a href="https://instagram.com/' + esc(encodeURIComponent(CFG.projectIg)) + '" target="_blank" rel="noopener">@' + esc(CFG.projectIg) + '</a>' : '') +
+      (CFG.projectEmail ? '<a href="mailto:' + esc(CFG.projectEmail) + '">' + esc(CFG.projectEmail) + '</a>' : '') +
+      (!CFG.projectIg && !CFG.projectEmail ? '<a href="#/join">' + esc(T.nav_add) + '</a>' : '');
     syncSavedNav();
   }
 
@@ -2158,7 +2173,7 @@
     if (r.screen === 'contests') return T.title_contests;
     if (r.screen === 'camps') return T.title_camps;
     if (r.screen === 'camp') { var cp = campBy(r.id); return cp ? tr(cp.title, state.lang) + ' — ' + T.nav_camps + ' · ' + site : T.title_camps; }
-    if (r.screen === 'add') return 'Панель создателя — ' + site;
+    if (r.screen === 'add') return 'Кабинет организатора — ' + site;
     if (r.screen === 'privacy') return T.priv_h + ' — ' + site;
     if (r.screen === 'saved') return T.saved_h + ' — ' + site;
     if (r.screen === 'join') return T.join_h1 + ' — ' + site;
@@ -2192,11 +2207,11 @@
     var ringEl = app.querySelector('[data-ring]');
     if (ringEl) FX.ring(ringEl, { intro: intro });
     var hero = app.querySelector('.hero-h');
-    if (hero) FX.fold(hero, { instant: !intro });
+    if (hero) FX.fold(hero, { instant: true });
     var word = app.querySelector('.cs-word');
-    if (word) FX.fold(word, { trigger: 'scroll', instant: !intro });
+    if (word) FX.fold(word, { instant: true });
     var ctWord = app.querySelector('.ct-word');
-    if (ctWord) FX.fold(ctWord, { instant: !intro });
+    if (ctWord) FX.fold(ctWord, { instant: true });
     var chips = app.querySelector('#chips');
     if (chips && FX.glass) FX.glass(chips);
     var d = app.querySelector('[data-dots]');
@@ -2837,7 +2852,7 @@
     var key = r.screen + '/' + (r.id || '');
     var changedPage = key !== lastKey;
     lastKey = key;
-    if (changedPage) { state.pin = null; state.linkCopied = false; state.shown = PAGE; if (r.screen !== 'add') state.justSaved = null; }
+    if (changedPage) { state.pin = null; state.linkCopied = false; state.shown = PAGE; state.view = 'list'; if (r.screen !== 'add') state.justSaved = null; }
     if (changedPage && r.screen === 'contests') { state.ctFocus = r.id || null; if (r.id) state.ctType = 'all'; }
 
     destroyMaps();
@@ -2881,8 +2896,7 @@
     // Открыли программу из карточки: страница доворачивается, как обратная сторона карточки.
     if (r.screen === 'camp' && campFlip && changedPage) { var hero = app.querySelector('.cd-hero'); if (hero) hero.classList.add('flip-in'); }
     if (changedPage) campFlip = false;
-    if ((r.screen === 'home' || r.screen === 'catalog') && changedPage) countUp(app);
-    mountFX(app, changedPage);
+        mountFX(app, changedPage);
     watchBar(app);
 
     if (changedPage && !(opts && opts.keepScroll)) {
@@ -3292,6 +3306,7 @@
       state.shown = PAGE;
       syncSearch(t);
       paintResults();
+      paintChips();
       var hf = document.getElementById('hero-found');
       if (hf) hf.innerHTML = heroFoundHTML();
       return;
@@ -3439,7 +3454,8 @@
     return fetch('communities.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (list) { if (Array.isArray(list)) CLUBS = list; })
-      .catch(function () { /* файла нет или сайт открыт через file:// — каталог остаётся пустым */ });
+      .catch(function () { /* файла нет или сайт открыт через file:// — каталог остаётся пустым */ })
+      .then(function () { catLoaded = true; });
   }
 
   // Мост для helper.js (помощник выбора на главной): он не держит своих данных
