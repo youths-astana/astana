@@ -156,11 +156,10 @@ window.QOSYL_HELPER = (function () {
   function ic(name, size) { return A().icon ? A().icon(name, size) : ''; }
 
   function closedHTML(T) {
+    // Ровная плашка: без градиента, надписи над заголовком и стрелки (разбор по taste-skill).
     return wrapHTML('', '<div class="helper-call">' +
-      '<span class="helper-dots" aria-hidden="true"><span></span><span></span></span>' +
-      '<div class="helper-call-txt"><span class="tag">' + ic('spark', 14) + esc(T.h_tag) + '</span>' +
-      '<h2>' + esc(T.h_h) + '</h2><p>' + esc(T.h_p) + '</p></div>' +
-      '<button class="helper-go" data-h="start">' + esc(T.h_start) + ic('arrow', 18) + '</button>' +
+      '<div class="helper-call-txt"><h2>' + esc(T.h_h) + '</h2><p>' + esc(T.h_p) + '</p></div>' +
+      '<button class="helper-go" data-h="start">' + esc(T.h_start) + '</button>' +
       '</div>');
   }
 

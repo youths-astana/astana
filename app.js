@@ -2,7 +2,11 @@
   'use strict';
 
   var CATS = window.QOSYL_DATA.CATS;
-  var CLUBS = (window.QOSYL_DATA.CLUBS || []).slice(); // заполняется из communities.json
+  // live-data.js собирает _tools/build.py: каталог и конкурсы приходят вместе со страницей,
+  // и главная рисуется сразу, не дожидаясь communities.json.
+  var LIVE = window.QOSYL_LIVE && Array.isArray(window.QOSYL_LIVE.clubs) && window.QOSYL_LIVE.clubs.length ? window.QOSYL_LIVE : null;
+  var LIVE_SIG = LIVE ? JSON.stringify(LIVE.clubs) : '';
+  var CLUBS = (LIVE ? LIVE.clubs : (window.QOSYL_DATA.CLUBS || [])).slice(); // потом сверяем с communities.json
   var catLoaded = CLUBS.length > 0; // до загрузки communities.json не показываем нули и «пока пусто»
   var PAGE = 30; // сколько карточек показываем за раз
   var HOME_N = 6; // на главной — сразу 6 карточек, остальные в каталоге
@@ -18,6 +22,8 @@
   var DRAFT_KEY = 'qosyl.join.v1'; // черновик заявки организатора
   var SAVED_KEY = 'qosyl.saved';   // сохранённые сообщества — только в этом браузере
   var SEEN_KEY = 'qosyl.seen';     // день прошлого визита — для метки «Новое»
+  var RECENT_KEY = 'qosyl.recent'; // недавно открытые карточки — только в этом браузере
+  var AGE_KEY = 'qosyl.age';       // возраст из фильтра: открыл сайт снова — выдача уже под тебя
   var LANGS = [{ id: 'ru', label: 'РУ', html: 'ru' }, { id: 'kz', label: 'ҚАЗ', html: 'kk' }, { id: 'en', label: 'EN', html: 'en' }];
   var CENTER = [51.128, 71.43];
 
@@ -234,6 +240,8 @@
     joinErr: {},
     joinStatus: '',      // '' | 'sending' | 'sent' | 'fail'
     saved: (function () { var s = load(SAVED_KEY, []); return Array.isArray(s) ? s.filter(function (x) { return typeof x === 'string'; }) : []; })(),
+    recent: (function () { var s = load(RECENT_KEY, []); return Array.isArray(s) ? s.filter(function (x) { return typeof x === 'string'; }).slice(0, 8) : []; })(),
+    age: (function () { var n = +load(AGE_KEY, 0); return n >= 5 && n <= 25 ? n : 0; })(),
     ctFocus: null        // конкурс, к которому надо доехать на странице «Конкурсы» (#/contests/<id>)
   };
 
@@ -469,6 +477,22 @@
     return false;
   }
 
+  // Возраст в карточках пишут по-разному: «14+», «6–18», «от 12 лет».
+  // Не смогли разобрать — карточку не прячем: лучше лишняя, чем потерянная.
+  function ageRange(s) {
+    var t = String(s || '').replace(/[–—]/g, '-');
+    var m = /(\d{1,2})\s*-\s*(\d{1,2})/.exec(t);
+    if (m) return { min: +m[1], max: +m[2] };
+    m = /(\d{1,2})\s*\+/.exec(t); if (m) return { min: +m[1], max: 99 };
+    m = /(?:от|from|бастап)\s*(\d{1,2})/i.exec(t); if (m) return { min: +m[1], max: 99 };
+    m = /(\d{1,2})/.exec(t); if (m) return { min: +m[1], max: 99 };
+    return null;
+  }
+  function fitsAge(c) {
+    var r = ageRange(c.age);
+    return !r || (state.age >= r.min && state.age <= r.max);
+  }
+
   function filtered() {
     var list = allClubs();
     if (state.cat !== 'all') list = list.filter(function (c) { return inCat(c, state.cat); });
@@ -476,6 +500,7 @@
     if (state.free) list = list.filter(isFree);
     if (state.beg) list = list.filter(function (c) { return !!c.beginner; });
     if (state.ok) list = list.filter(function (c) { return !isOpen(c); });
+    if (state.age) list = list.filter(fitsAge);
     // Порядок по умолчанию: сначала карточки, которые подтвердили организаторы,
     // потом собранные из открытых данных; внутри секции — те, где она основная.
     if (state.sort === 'az') {
@@ -617,6 +642,12 @@
 
   // Карточка сообщества. Одна и та же в каталоге, в помощнике и в «похожих»:
   // она самодостаточна, поэтому её нельзя «сломать», вложив в другой блок.
+  // Цена на карточке: в телефоне — только сумма, пояснение после запятой
+  // («зависит от направления») видно на компьютере и на странице клуба.
+  function costChip(t) {
+    var i = t.indexOf(', ');
+    return i > 0 ? esc(t.slice(0, i)) + '<span class="cost-more">' + esc(t.slice(i)) + '</span>' : esc(t);
+  }
   function cardHTML(c, L, T, extra) {
     var photo = photoSrc(c.photo);
     var d = kmTo(c);
@@ -644,7 +675,7 @@
       (d != null ? '<span class="m km">' + esc(kmText(d, L)) + '</span>' : '') +
       (c.age && c.age !== '—' ? '<span class="m">' + esc(c.age) + '</span>' : '') +
       (isFree(c) ? '<span class="m free">' + esc(T.f_free) + '</span>'
-        : cost && cost !== '—' && isPaid(c) ? '<span class="m">' + esc(cost) + '</span>' : '') +
+        : cost && cost !== '—' && isPaid(c) ? '<span class="m">' + costChip(cost) + '</span>' : '') +
       (c.beginner ? '<span class="m beg">' + esc(T.beginner) + '</span>' : '') +
       (c.verified ? '<span class="m ok">' + icon('check', 13) + esc(T.verified) + '</span>'
         : isOpen(c) ? '<span class="m src">' + esc(T.open_badge) + '</span>' : '') +
@@ -718,7 +749,7 @@
   // Остальные названия помещаются целиком, а автоматические переносы Safari выглядят рвано.
   function softLabel(t) { return esc(t).replace(/программирование/g, 'програм&shy;мирование'); }
   function catsHTML() {
-    var L = state.lang, T = STR[L], cnt = {}, ALL = allClubs();
+    var L = state.lang, T = STR[L], cnt = {}, ALL = state.age ? allClubs().filter(fitsAge) : allClubs();
     CATS.forEach(function (k) { cnt[k.id] = ALL.filter(function (c) { return inCat(c, k.id); }).length; });
     var full = [], empty = [];
     CATS.forEach(function (c) { (cnt[c.id] ? full : empty).push(c); });
@@ -732,7 +763,7 @@
         return '<button class="hchip" data-action="cat" data-id="' + id + '" aria-pressed="' + (state.cat === id && !(id === 'all' && q)) + '" style="--h:' + hueOf(id) + '">' +
           esc(label) + (n ? '<em>' + n + '</em>' : '') + '</button>';
       };
-      return chip('all', T.all, catLoaded ? ALL.length : 0) + full.map(function (c) { return chip(c.id, c[L], cnt[c.id]); }).join('') +
+      return ageChipHTML() + chip('all', T.all, catLoaded ? ALL.length : 0) + full.map(function (c) { return chip(c.id, c[L], cnt[c.id]); }).join('') +
         '<a class="hchip camp" href="#/camps">' + esc(T.nav_camps) + '</a>';
     }
     function tile(id, label, n) {
@@ -745,6 +776,24 @@
     return tile('all', T.all, ALL.length) + full.concat(empty).map(function (c) { return tile(c.id, c[L], cnt[c.id] || 0); }).join('') + campTileHTML();
   }
   var chipsHTML = catsHTML;
+
+  // Возраст: первый чип на главной и пузырь в «Фильтрах». Выбор запоминаем в браузере.
+  var AGES = [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18];
+  function ageOptions(L) {
+    var T = STR[L];
+    return '<option value="0"' + (state.age ? '' : ' selected') + '>' + esc(T.age_any) + '</option>' + AGES.map(function (n) {
+      return '<option value="' + n + '"' + (state.age === n ? ' selected' : '') + '>' + esc(T.age_n.replace('{n}', n)) + '</option>';
+    }).join('');
+  }
+  function ageChipHTML() {
+    var T = STR[state.lang];
+    return '<label class="hchip hage' + (state.age ? ' on' : '') + '">' + icon('user', 16) +
+      '<select data-age-sel aria-label="' + esc(T.f_age) + '">' + ageOptions(state.lang) + '</select></label>';
+  }
+  function setAge(n) {
+    state.age = n; save(AGE_KEY, n); state.shown = PAGE;
+    repaintList(); paintChips();
+  }
 
   // Районы показываем только те, что реально есть в каталоге: пустой фильтр
   // раздражает сильнее, чем его отсутствие.
@@ -760,7 +809,7 @@
 
   // Сколько фильтров из панели включено — эта цифра стоит на кнопке «Фильтры».
   function activeFlags() {
-    return ['free', 'beg', 'ok'].filter(function (k) { return state[k]; }).length + (state.near ? 1 : 0) + (state.dist !== 'all' ? 1 : 0);
+    return ['free', 'beg', 'ok'].filter(function (k) { return state[k]; }).length + (state.near ? 1 : 0) + (state.dist !== 'all' ? 1 : 0) + (state.age ? 1 : 0);
   }
 
   // Панель над выдачей: «Фильтры» и «Добавить сообщество» слева, «список / карта»
@@ -813,6 +862,8 @@
       pills.push('<li><button class="fs-pill tone-near" data-near data-action="' + np.act + '" aria-pressed="' + np.on + '"' + (np.wait ? ' disabled' : '') + ' style="--rot:-8deg">' +
         '<span class="fs-l">' + icon('pin', 22) + '<span data-near-l>' + esc(np.label) + '</span></span></button></li>');
     }
+    pills.unshift('<li><label class="fs-pill fs-sel tone-age' + (state.age ? ' on' : '') + '" style="--rot:-6deg"><span class="fs-l">' + icon('user', 22) +
+      '<select data-age-sel aria-label="' + esc(T.f_age) + '">' + ageOptions(L) + '</select></span></label></li>');
     if (ds.length >= 2) {
       pills.push('<li><label class="fs-pill fs-sel tone-dist' + (state.dist !== 'all' ? ' on' : '') + '" style="--rot:8deg"><span class="fs-l">' + icon('map', 22) +
         '<select data-dist-sel aria-label="' + esc(T.f_dist) + '">' + [{ id: 'all', label: T.dist_all }].concat(ds.map(function (d) { return { id: d.id, label: d[L] }; })).map(function (d) {
@@ -893,6 +944,8 @@
     }
     var sel = sh.querySelector('[data-dist-sel]');
     if (sel) { sel.value = state.dist; sel.closest('.fs-sel').classList.toggle('on', state.dist !== 'all'); }
+    var asel = sh.querySelector('[data-age-sel]');
+    if (asel) { asel.value = String(state.age); asel.closest('.fs-sel').classList.toggle('on', !!state.age); }
     sh.querySelector('.fs-reset').hidden = !activeFlags();
     sh.querySelector('[data-fs-show]').textContent = sheetShowText();
   }
@@ -906,7 +959,7 @@
     var L = state.lang, T = STR[L];
     return '<section class="catalog is-home" id="catalog"><div class="wrap cs-body">' +
       '<div class="hc-head"><h2 class="hc-h">' + esc(T.home_list_h) + '</h2>' +
-      '<a class="hc-all" href="#/map">' + esc(T.home_map) + icon('arrow', 15) + '</a></div>' +
+      '<a class="hc-all" href="#/map">' + esc(T.home_map) + '</a></div>' +
       '<div class="hchips" id="chips" role="group" aria-label="' + esc(T.cats_h) + '">' + catsHTML() + '</div>' +
       '<div id="results">' + resultsHTML() + '</div></div></section>';
   }
@@ -919,7 +972,7 @@
       [ALL.filter(function (c) { return !isOpen(c); }).length, T.cs_ok]
     ];
     return '<section class="catalog' + (page ? ' is-page' : '') + '" id="catalog">' +
-      '<div class="cs-top"><span class="cs-glow" aria-hidden="true"></span>' + MARK('cs-mark') +
+      '<div class="cs-top">' + MARK('cs-mark') +
       // Слово «Каталог» — самое крупное на экране: так с первого взгляда ясно, где ты.
       '<div class="wrap cs-top-in" data-kids>' +
       '<' + H + ' class="cs-h' + (T.cs_word.length > 7 ? ' long' : '') + '"><span class="cs-word">' + esc(T.cs_word) + '</span>' +
@@ -968,8 +1021,9 @@
 
   function homeView() {
     var L = state.lang, T = STR[L];
-    // Первый экран: что это за сайт, один поиск и как им пользоваться в три слова.
-    // Плитки, цифры и вращающееся кольцо убраны: они повторяли каталог (разбор дизайна 23.12).
+    // Первый экран: что это за сайт и один поиск. Плитки, цифры и вращающееся кольцо
+    // убраны: они повторяли каталог (разбор дизайна 23.12). Справа на широком экране —
+    // три ближайших дедлайна (heroSideHTML), на телефоне они ниже, под клубами.
     var hero = '<section class="hero hero-lite">' +
       '<div class="wrap hero-in"><div class="hero-copy">' +
       '<h1 class="hero-h">' + esc(T.hero_h1) + '</h1>' +
@@ -978,20 +1032,58 @@
       '<label class="sr-only" for="q">' + esc(T.search_label) + '</label>' +
       '<input id="q" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(state.q) + '" placeholder="' + esc(T.search_ph) + '">' +
       '<button class="hero-go" type="submit">' + esc(T.search_go) + '</button></form>' +
-      '<div id="hero-found">' + heroFoundHTML() + '</div>' +
-      '<ol class="hero-steps">' + [[T.st1h, T.st1p], [T.st2h, T.st2p], [T.st3h, T.st3p]].map(function (x) {
-        return '<li><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></li>';
-      }).join('') + '</ol>' +
-      '</div></div></section>';
+      '<div id="hero-found">' + heroFoundHTML() + '</div></div>' +
+      '<aside class="hero-side" id="hero-side" aria-label="' + esc(T.dl_h) + '">' + heroSideHTML() + '</aside>' +
+      '</div></section>';
 
     var helper = window.QOSYL_HELPER ? window.QOSYL_HELPER.blockHTML() : '';
 
     // Сначала клубы, потом подбор, дедлайны конкурсов и лагеря: за списком приходят.
-    return '<div class="home">' + hero + homeCatalogHTML() +
+    return '<div class="home">' + hero + recentHTML() + homeCatalogHTML() +
       (helper ? '<div class="wrap hp-helper">' + helper + '</div>' : '') +
       '<div id="home-pulse">' + homePulseHTML() + '</div>' +
       (followLinks().length ? '<div class="sec wrap">' + followHTML('home') + '</div>' : '') +
       '<div class="sec wrap">' + ownBlock() + '</div></div>';
+  }
+
+  // Справа от поиска (только на широком экране): три ближайших дедлайна с датой-плиткой.
+  // Здесь раньше крутилось кольцо направлений: оно повторяло чипы, а задние плитки
+  // выглядели пустыми квадратами. Сроки меняются каждую неделю — с ними есть зачем вернуться.
+  function heroSideHTML() {
+    var L = state.lang, T = STR[L];
+    var soon = liveContests().filter(function (x) { return !x.m.closed; }).slice(0, 3);
+    if (!soon.length) return '';
+    return '<div class="hs-head"><h2 class="hs-h">' + esc(T.dl_h) + '</h2><a class="hs-all" href="#/contests">' + esc(T.dl_all) + '</a></div>' +
+      '<ol class="hs-list">' + soon.map(function (x) {
+        var c = x.c, m = x.m, d = dayStart(m.d), t = CT_TYPES[c.type] || CT_TYPES.biz;
+        var left = m.n < 0 ? T.dl_now : leftText(m.n, L);
+        return '<li><a href="#/contests/' + esc(encodeURIComponent(c.id)) + '" style="--h:' + t[0] + '">' +
+          '<span class="hs-date"><b>' + (d ? d.getDate() : '') + '</b><span>' + esc(d ? shortMonth(d, L) : '') + '</span></span>' +
+          '<span class="hs-txt"><span class="hs-name">' + esc(tr(c.name, L)) + '</span>' +
+          '<span class="hs-meta"><span' + (m.n <= 7 ? ' class="hot"' : '') + '>' + esc(left.charAt(0).toUpperCase() + left.slice(1)) + '</span> · ' +
+          esc(T['ct_t_' + c.type] || '') + '</span></span></a></li>';
+      }).join('') + '</ol>';
+  }
+  function shortMonth(d, L) {
+    if (L === 'kz') return KZ_MONTHS[d.getMonth()].slice(0, 3);
+    try { return d.toLocaleDateString(L === 'en' ? 'en-GB' : 'ru-RU', { month: 'short' }).replace('.', ''); } catch (e) { return ''; }
+  }
+
+  // «Недавно открывали»: карточки, которые смотрели в этом браузере. Подросток открыл
+  // клуб, ушёл подумать — вернулся, и клуб в одно касание, не надо искать заново.
+  function noteRecent(slug) {
+    if (!slug || state.recent[0] === slug) return;
+    state.recent = [slug].concat(state.recent.filter(function (s) { return s !== slug; })).slice(0, 8);
+    save(RECENT_KEY, state.recent);
+  }
+  function recentHTML() {
+    var L = state.lang, T = STR[L];
+    var list = state.recent.map(function (s) { return findClub(s); }).filter(Boolean).slice(0, 6);
+    if (!list.length) return '';
+    return '<div class="recent wrap"><span class="recent-h">' + icon('clock', 15) + esc(T.recent_h) + '</span><div class="recent-list">' +
+      list.map(function (c) {
+        return '<a class="since-chip" href="#/club/' + esc(encodeURIComponent(c.slug)) + '" style="--h:' + hueOf(c.cat) + '">' + icon(c.cat, 15) + '<span>' + esc(c.name[L]) + '</span></a>';
+      }).join('') + '</div></div>';
   }
 
   // Полоса под бренд-блоком: что появилось с прошлого визита и ближайшие дедлайны.
@@ -1014,7 +1106,7 @@
         '<div class="since-list">' + chips.join('') + '</div></div>';
     }
     var dl = soon.length ? '<div class="dl"><div class="dl-head"><h2 class="dl-h">' + esc(T.dl_h) + '</h2>' +
-      '<a class="dl-all" href="#/contests">' + esc(T.dl_all) + icon('arrow', 15) + '</a></div>' +
+      '<a class="dl-all" href="#/contests">' + esc(T.dl_all) + '</a></div>' +
       '<div class="dl-list">' + soon.map(function (x) { return dlCardHTML(x, L, T); }).join('') + '</div></div>' : '';
     return '<section class="hp-strip wrap" data-reveal>' + since + dl + '</section>';
   }
@@ -1061,12 +1153,9 @@
   // Призыв для организаторов: ведёт на форму прямо на сайте.
   function ownBlock() {
     var T = STR[state.lang];
-    return '<section class="own" id="own" data-reveal>' + MARK('mark') +
-      '<div class="own-txt"><h2>' + esc(T.own_h) + '</h2><p>' + esc(T.own_p) + '</p>' +
-      '<a class="own-btn" href="#/join">' + icon('plus', 20) + esc(T.own_b) + '</a></div>' +
-      '<ul class="perks">' + [T.perk1, T.perk2, T.perk3, T.perk4].map(function (p) {
-        return '<li><span class="ok-ic">' + icon('check', 16) + '</span>' + esc(p) + '</li>';
-      }).join('') + '</ul></section>';
+    return '<section class="own own-lite" id="own" data-reveal>' +
+      '<div class="own-txt"><h2>' + esc(T.own_h) + '</h2><p>' + esc(T.own_p) + '</p></div>' +
+      '<a class="own-btn" href="#/join">' + icon('plus', 20) + esc(T.own_b) + '</a></section>';
   }
 
   function aboutParas(text) {
@@ -1098,6 +1187,7 @@
         '<div class="empty"><span class="ic">' + icon('search', 28) + '</span><h2>' + esc(T.not_found_h) + '</h2><p>' + esc(T.not_found_p) + '</p>' +
         '<div class="empty-btns"><a class="btn-outline" href="#/">' + esc(T.empty_cta) + '</a></div></div></section>';
     }
+    noteRecent(c.slug);
     var h = hueOf(c.cat);
     var photo = photoSrc(c.photo);
     var tel = digits(c.tel);
@@ -2256,8 +2346,7 @@
       var lbl = esc(T[n[1]]);
       return '<li class="pn-slot"><a class="pn-item' + (n[0] === '#/camps' ? ' camp' : '') + '" href="' + n[0] + '" data-nav="' + i + '"' + (i === idx ? ' aria-current="page"' : '') + '>' +
         '<span class="pn-fill" aria-hidden="true"></span><span class="pn-face">' + lbl + '</span>' +
-        '<span class="pn-face-alt" aria-hidden="true">' + lbl + '</span></a>' +
-        (n[0] === '#/camps' ? '<span class="pn-new" aria-hidden="true">' + esc(T.cx_newtag) + '</span>' : '') + '</li>';
+        '<span class="pn-face-alt" aria-hidden="true">' + lbl + '</span></a></li>';
     }).join('') + '</ul><span class="pn-dot" aria-hidden="true"></span></div></div>';
   }
   function syncNav(r) {
@@ -2284,19 +2373,28 @@
   // ---------- конкурсы ----------
   // Олимпиады, стартап-батлы, конференции и программы на ближайшие месяцы.
   // Список лежит в contests.json; прошедшие конкурсы прячутся сами по дате.
-  var CONTESTS = null, contestsLoading = null;
+  var CONTESTS = LIVE && LIVE.contests && Array.isArray(LIVE.contests.items) ? LIVE.contests : null, contestsLoading = null;
+  var CONTESTS_SIG = CONTESTS ? JSON.stringify(CONTESTS) : '';
   // mun — MUN-конференции и дебатные турниры; вид появляется в фильтре, только когда такие конкурсы есть.
   var CT_TYPES = { biz: [82, 'biz'], sci: [212, 'stem'], olymp: [262, 'trophy'], it: [285, 'it'], social: [174, 'vol'], program: [20, 'globe'], mun: [20, 'debate'] };
   function loadContests() {
     if (contestsLoading) return contestsLoading;
     contestsLoading = fetch('contests.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (data) { CONTESTS = data && Array.isArray(data.items) ? data : { updated: '', items: [] }; })
-      .catch(function () { CONTESTS = { updated: '', items: [] }; })
-      .then(function () {
-        // Главная уже нарисована без конкурсов — дорисовываем полосу дедлайнов на месте.
-        var hp = document.getElementById('home-pulse');
-        if (hp && route().screen === 'home') { hp.innerHTML = homePulseHTML(); reveal(hp); }
+      .catch(function () { return null; })
+      .then(function (data) {
+        var ok = !!(data && Array.isArray(data.items));
+        // Совпало со встроенным в страницу (live-data.js) или сеть подвела — оставляем как есть.
+        if (ok && CONTESTS_SIG && JSON.stringify(data) === CONTESTS_SIG) return false;
+        if (!ok && CONTESTS) return false;
+        CONTESTS = ok ? data : { updated: '', items: [] };
+        // Главная уже нарисована без конкурсов — дорисовываем дедлайны на месте.
+        if (route().screen === 'home') {
+          var hp = document.getElementById('home-pulse'), hs = document.getElementById('hero-side');
+          if (hp) { hp.innerHTML = homePulseHTML(); reveal(hp); }
+          if (hs) hs.innerHTML = heroSideHTML();
+        }
+        return true;
       });
     return contestsLoading;
   }
@@ -3163,6 +3261,7 @@
       case 'reset-flags':
         state.free = false; state.beg = false; state.ok = false; state.dist = 'all';
         state.near = null; state.nearState = null; state.shown = PAGE;
+        if (state.age) { state.age = 0; save(AGE_KEY, 0); paintChips(); }
         repaintList();
         break;
       case 'near':
@@ -3289,6 +3388,7 @@
     if (!t.hasAttribute) return;
     if (t.hasAttribute('data-photo')) handlePhotoFile(t.files[0]);
     if (t.hasAttribute('data-dist-sel')) { state.dist = t.value || 'all'; state.shown = PAGE; repaintList(); }
+    if (t.hasAttribute('data-age-sel')) setAge(+t.value || 0);
   });
 
   // Поиск есть в двух местах — в бренд-блоке и в шапке каталога. Текст держим одинаковым.
@@ -3450,12 +3550,18 @@
   }
 
   // Каталог лежит в communities.json: так размер страницы не зависит от числа сообществ.
+  // Каталог уже встроен (live-data.js)? Файл всё равно сверяем: вдруг communities.json
+  // поправили, а сборку не запустили. Совпал — ничего не перерисовываем.
   function loadCatalogue() {
     return fetch('communities.json', { cache: 'no-cache' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (list) { if (Array.isArray(list)) CLUBS = list; })
-      .catch(function () { /* файла нет или сайт открыт через file:// — каталог остаётся пустым */ })
-      .then(function () { catLoaded = true; });
+      .then(function (list) {
+        if (!Array.isArray(list) || (LIVE && !list.length)) return false;
+        if (LIVE && JSON.stringify(list) === LIVE_SIG) return false;
+        CLUBS = list; return true;
+      })
+      .catch(function () { return false; /* файла нет или сайт открыт через file:// */ })
+      .then(function (changed) { catLoaded = true; return changed; });
   }
 
   // Мост для helper.js (помощник выбора на главной): он не держит своих данных
@@ -3525,10 +3631,15 @@
   // позже, чтобы вкладка открывалась мгновенно и с анимацией.
   var painted = false;
   function firstPaint() { if (!painted) { painted = true; render(); } }
-  var boot = [loadCatalogue()];
-  if (route().screen === 'contests' || route().screen === 'home') boot.push(loadContests());
-  if (route().screen === 'camps' || route().screen === 'camp') boot.push(loadCamps());
-  Promise.all(boot).then(function () { if (painted) render({ keepScroll: true }); else firstPaint(); });
+  var scr = route().screen, boot = [loadCatalogue()];
+  if (scr === 'contests' || scr === 'home') boot.push(loadContests());
+  if (scr === 'camps' || scr === 'camp') boot.push(loadCamps());
+  // Каталог встроен в страницу — рисуем сразу, а перерисуем, только если файлы на сервере новее.
+  if (LIVE && scr !== 'camps' && scr !== 'camp') firstPaint();
+  Promise.all(boot).then(function (res) {
+    if (!painted) return firstPaint();
+    if (!LIVE || res.some(function (x) { return x === true; })) render({ keepScroll: true });
+  });
   setTimeout(firstPaint, 1500);
   setTimeout(loadContests, 700);
   setTimeout(loadCamps, 900);

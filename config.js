@@ -9,8 +9,8 @@ window.QOSYL_CONFIG = {
   reportEmail: 'wwhenlix@gmail.com',
   // Контакты проекта для подвала (разбор дизайна 23.12: без личной почты и ника).
   // Пока пусто — в подвале ссылка на заявку. Вписать почту и Instagram проекта, когда будут.
-  projectEmail: '',
-  projectIg: '',
+  projectEmail: 'wwhenlix@gmail.com',
+  projectIg: '_zhagaparov_',
   // GoatCounter code for anonymous visit statistics (no cookies, no personal data), e.g. 'youths-astana'
   // from https://youths-astana.goatcounter.com. Empty = statistics are off.
   goatcounter: 'youths-astana',

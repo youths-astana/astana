@@ -287,7 +287,6 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
               radial-gradient(45% 80% at 0% 100%, oklch(0.55 0.13 174 / .38) 0%, rgb(0 0 0 / 0) 66%),
               linear-gradient(160deg, #0F2160 0%, #0A1638 100%) }
 .cs-top::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgb(255 255 255 / .1) 1px, rgb(0 0 0 / 0) 1.3px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / .2) 100%); mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / .2) 100%) }
-.cs-glow { position: absolute; left: 50%; top: -40%; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, oklch(0.6 0.16 262 / .28), rgb(0 0 0 / 0)); pointer-events: none }
 .cs-mark { position: absolute; right: -70px; bottom: -150px; width: 440px; height: 440px; color: #fff; opacity: .06; pointer-events: none }
 .cs-top-in { position: relative; display: grid; gap: 22px }
 @media (min-width: 900px) {
@@ -1463,11 +1462,6 @@ button.cd-b2 { background: none; font-family: inherit; cursor: pointer }
 
 /* Метка «Новое!» над пунктом «Лагеря» в меню и жёлтая плитка в кольце на главной */
 .pn-slot { position: relative }
-.pn-new { position: absolute; z-index: 2; top: -9px; right: -6px; padding: 3px 6px 2px; border-radius: 6px; background: var(--sun); color: #14183A;
-  font-size: 9.5px; font-weight: 800; line-height: 1.1; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; pointer-events: none;
-  box-shadow: 0 0 0 2px #fff, 0 4px 10px -3px rgb(255 170 0 / .7); transform: rotate(6deg) }
-html[data-screen^="camp"] .pnav-h .pn-new { box-shadow: 0 0 0 2px var(--night), 0 4px 10px -3px rgb(255 170 0 / .7) }
-.pnav-b .pn-new { top: -11px }
 .ring-card.camp .float-tile { color: #14183A; border-color: rgb(255 255 255 / .5);
   background: radial-gradient(120% 90% at 22% 12%, #FFF3B0 0%, rgb(255 243 176 / 0) 58%), linear-gradient(155deg, #FFD84D 0%, #FFA31A 100%) }
 .ring-card.camp .float-tile b { color: #14183A }
@@ -1971,10 +1965,8 @@ html[data-screen="club"][data-card-theme="midnight"] .nav-saved:hover { backgrou
 .hero.hero-lite { background: var(--navy) }
 .hero-lite .hero-in { display: block; padding-top: 26px; padding-bottom: 24px }
 @media (min-width: 940px) { .hero-lite .hero-in { padding-top: 48px; padding-bottom: 44px } }
-.hero-lite .hero-h { margin: 0 0 12px; max-width: 18em; font-size: clamp(25px, 4.6vw, 46px); line-height: 1.1; letter-spacing: -0.03em }
+.hero-lite .hero-h { margin: 0 0 12px; max-width: none; font-size: clamp(25px, 4.4vw, 46px); line-height: 1.1; letter-spacing: -0.03em }
 .hero-lite .hero-lead { margin-bottom: 18px }
-.hero-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 620px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 13.5px; line-height: 1.35; color: #BFCBEE }
-.hero-steps b { display: block; margin-bottom: 2px; font-size: 15px; color: #fff }
 /* Каталог на главной: заголовок, строка чипов, 6 карточек. */
 .catalog.is-home { background: var(--paper) }
 .catalog.is-home .cs-body { padding-top: 24px }
@@ -2035,3 +2027,93 @@ html[data-screen="club"][data-card-theme="midnight"] .nav-saved:hover { backgrou
 /* 320 px: заголовок «Каталог 24» не вылезает за экран. */
 @media (max-width: 359px) { .cs-h { font-size: 40px } .cs-top { overflow: hidden } }
 .catalog { overflow-x: clip }
+
+/* ---------- разбор по taste-skill, 23.12 ---------- */
+/* Кнопка поиска: белый текст на #2F6BFF давал ровно 4,5:1 — берём тёмный синий. */
+.hero-go { background: var(--accent-dk) }
+.hero-go:hover { background: #1440B8 }
+
+/* Справа от поиска на широком экране — три ближайших дедлайна. */
+.hero-side { display: none }
+@media (min-width: 1100px) {
+  .hero-lite .hero-in { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: center }
+  /* Заголовок набран широким Unbounded: в две строки он встаёт при 34 px. */
+  .hero-lite .hero-h { font-size: 34px }
+  .hero-side:not(:empty) { display: block; padding: 16px 18px 6px; border-radius: 20px; background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .13) }
+  .home .hp-strip .dl { display: none }
+  .home .hp-strip:not(:has(.since)) { display: none }
+}
+.hs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 4px }
+.hs-h { margin: 0; font-size: 15px; font-weight: 700; color: #fff }
+.hs-all { font-size: 13.5px; font-weight: 600; color: #AFC3FF }
+.hs-all:hover { color: #fff }
+.hs-list { margin: 0; padding: 0; list-style: none }
+.hs-list li + li { border-top: 1px solid rgb(255 255 255 / .1) }
+.hs-list a { display: flex; align-items: center; gap: 14px; padding: 12px 0; color: #fff }
+.hs-date { flex: none; display: grid; justify-items: center; align-content: center; width: 50px; height: 54px; border-radius: 12px; background: rgb(255 255 255 / .09); line-height: 1 }
+.hs-date b { font-size: 21px; font-weight: 700 }
+.hs-date span { margin-top: 4px; font-size: 12px; color: #BFCBEE }
+.hs-txt { display: grid; gap: 4px; min-width: 0 }
+.hs-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; font-weight: 600; line-height: 1.3 }
+.hs-meta { font-size: 13px; color: #9FB0E0 }
+.hs-meta .hot { color: #FFD27A; font-weight: 600 }
+.hs-list a:hover .hs-name { text-decoration: underline; text-underline-offset: 3px }
+
+/* «Все сообщества (24)»: ссылка была оформлена как кнопка, а текст прилипал к углу. */
+a.more { display: flex; align-items: center; justify-content: center; text-align: center }
+
+/* Подбор: ровная плашка вместо сине-фиолетового градиента. */
+.helper .helper-call { color: var(--ink); background: var(--accent-bg); box-shadow: inset 0 0 0 1px #D6E2FF }
+.helper .helper-call p { color: var(--muted) }
+.helper .helper-go { background: var(--accent-dk); color: #fff; box-shadow: none }
+.helper .helper-go:hover { background: #1440B8; color: #fff; transform: none }
+
+/* Организаторам: строка и кнопка вместо большого тёмного блока. */
+.own.own-lite { display: grid; gap: 16px; padding: 22px 20px; color: var(--ink); background: var(--card); box-shadow: inset 0 0 0 1px var(--line) }
+.own.own-lite h2 { margin: 0 0 6px; font-size: clamp(19px, 2.6vw, 24px) }
+.own.own-lite p { margin: 0; max-width: 40em; font-size: 15px; color: var(--muted) }
+.own.own-lite .own-btn { justify-self: start; min-height: 50px; padding: 0 20px; border-radius: 14px; background: var(--ink); color: #fff; font-size: 15px }
+.own.own-lite .own-btn:hover { background: var(--navy); color: #fff; transform: none }
+@media (min-width: 760px) { .own.own-lite { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 28px; padding: 26px 30px } }
+
+/* Подвал: подпись обычными буквами, а не капсом с разрядкой. */
+.foot-creator .h { font-size: 15px; font-weight: 700; letter-spacing: 0; text-transform: none; color: #fff }
+
+/* Возраст: чип с выпадающим списком. */
+.hchip.hage { position: relative; gap: 2px; padding: 0 0 0 13px }
+.hchip.hage .ic-svg { flex: none; color: var(--soft); pointer-events: none }
+.hchip.hage select { -webkit-appearance: none; appearance: none; height: 42px; padding: 0 30px 0 4px; border: 0; outline: none; background: transparent; font: inherit; color: inherit; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 16px center, right 11px center; background-size: 5px 5px; background-repeat: no-repeat }
+.hchip.hage select option { color: var(--ink) }
+.hchip.hage.on { background: var(--accent-dk); border-color: var(--accent-dk); color: #fff }
+.hchip.hage.on .ic-svg { color: #C9D8FF }
+.hchip.hage:focus-within { outline: 2.5px solid var(--accent); outline-offset: 2px }
+.tone-age { --hb: var(--accent-bg); --hc: var(--accent-dk); --on: var(--accent-dk) }
+
+/* Недавно открывали. */
+.recent { display: flex; align-items: center; gap: 10px; padding-top: 18px; min-width: 0 }
+.recent-h { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--muted) }
+.recent-list { display: flex; gap: 8px; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 2px }
+.recent-list::-webkit-scrollbar { display: none }
+.recent-list .since-chip { flex: none }
+@media (max-width: 560px) { .recent { flex-direction: column; align-items: stretch; gap: 8px } .recent-list { margin: 0 -16px; padding: 2px 16px } }
+.recent + .catalog.is-home { margin-top: 6px }
+/* Телефон: место под плавающее меню — внизу подвала, а не между страницей и подвалом
+   (было 84 + 64 = 148 px пустоты перед подвалом). */
+@media (max-width: 759px) {
+  .main, html[data-screen="club"] .main { padding-bottom: 0 }
+  .foot { margin-top: 40px; padding-bottom: calc(84px + env(safe-area-inset-bottom)) }
+  html[data-screen="club"] .foot { padding-bottom: calc(150px + env(safe-area-inset-bottom)) }
+  .foot-in { justify-content: center; text-align: center }
+}
+@media (max-width: 759px) { .club-meta .cost-more { display: none } }
+@media (max-width: 359px) { .hero-lite .hero-h { font-size: 22px } }
+/* 320 px: казахские пункты нижнего меню длиннее, а «Qosyl × Лагеря» в шапке выталкивал
+   переключатель языков за край экрана. */
+@media (max-width: 359px) {
+  .pnav-b { --pn-x: 8px; --pn-font: 13px }
+  .qx b { display: none }
+}
+@media (max-width: 400px) { .dl-head { flex-wrap: wrap; row-gap: 0 } }
+.seg button[aria-pressed="true"] { background: var(--accent-dk) }
