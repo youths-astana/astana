@@ -866,7 +866,8 @@ Object.assign(STR.ru, {
   how_3p: '«Проверен» — карточку подтвердил организатор. «Открытые данные» — собрали из открытых источников, уточняйте у организатора.',
   foot_mission: 'Помогаем подросткам найти своё сообщество, а сообществам — новых участников.',
   creator: 'Связаться с проектом', creator_note: 'Добавить сообщество, предложить идею или исправить ошибку.',
-  wa_sticky: 'Написать в WhatsApp', where_join: 'Где записаться'
+  wa_sticky: 'Написать в WhatsApp', where_join: 'Где записаться',
+  open_sep_p: 'Собрали сами по реестру qosymsha.kz и сайтам. Организаторы ещё не подтвердили — запись лучше уточнить.'
 });
 Object.assign(STR.kz, {
   hero_h1: 'Астана жасөспірімдеріне арналған үйірмелер, секциялар және еріктілік',
@@ -878,7 +879,8 @@ Object.assign(STR.kz, {
   how_3p: '«Тексерілген» — карточканы ұйымдастырушы растады. «Ашық деректер» — ашық дереккөздерден жиналды, ұйымдастырушыдан нақтылаңыз.',
   foot_mission: 'Жасөспірімдерге өз ортасын, қоғамдастықтарға жаңа қатысушыларды табуға көмектесеміз.',
   creator: 'Жобамен байланыс', creator_note: 'Қоғамдастық қосу, идея ұсыну немесе қатені түзету.',
-  wa_sticky: 'WhatsApp-қа жазу', where_join: 'Қайда жазылуға болады'
+  wa_sticky: 'WhatsApp-қа жазу', where_join: 'Қайда жазылуға болады',
+  open_sep_p: 'Өзіміз qosymsha.kz тізілімі мен сайттар бойынша жинадық. Ұйымдастырушылар әлі растаған жоқ — жазылуды нақтылаңыз.'
 });
 Object.assign(STR.en, {
   hero_h1: 'Clubs, sports and volunteering for Astana teens',
@@ -890,7 +892,8 @@ Object.assign(STR.en, {
   how_3p: '“Verified” means the organiser confirmed the listing. “Open data” was collected from public sources, so check with the organiser.',
   foot_mission: 'We help teens find their community, and communities find new members.',
   creator: 'Contact the project', creator_note: 'Add a community, suggest an idea or report a mistake.',
-  wa_sticky: 'Message on WhatsApp', where_join: 'Where to sign up'
+  wa_sticky: 'Message on WhatsApp', where_join: 'Where to sign up',
+  open_sep_p: 'Compiled by us from the qosymsha.kz registry and websites. Not yet confirmed by the organisers — check before joining.'
 });
 
   return STR;

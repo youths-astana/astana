@@ -457,7 +457,8 @@
 
   // Сколько опечаток прощаем. В коротком слове — ни одной: иначе «бег»
   // начинает совпадать с «бокс» и поиск превращается в лотерею.
-  function slack(w) { return w.length >= 7 ? 2 : w.length >= 4 ? 1 : 0; }
+  // В коротких словах опечатку не прощаем: «бокс» иначе находил «больших».
+  function slack(w) { return w.length >= 8 ? 2 : w.length >= 5 ? 1 : 0; }
 
   function hitsWord(w, tokens) {
     var max = slack(w), i, t;
@@ -642,6 +643,25 @@
 
   // Карточка сообщества. Одна и та же в каталоге, в помощнике и в «похожих»:
   // она самодостаточна, поэтому её нельзя «сломать», вложив в другой блок.
+  // При поиске направления, которые совпали с запросом, встают в начало строки
+  // «Танцы, вокал, …, робототехника»: строка на карточке обрезается, и без этого
+  // непонятно, почему клуб попал в выдачу. Порядок карточек не меняется.
+  function tagFirst(t) {
+    var words = toks(state.q);
+    if (!words.length) return t;
+    // Только описания-списки: «Танцы, вокал, театр, … — второй дворец школьников».
+    // Обычное предложение с запятыми не трогаем.
+    var cut = t.search(/\s[—–]\s|:/), head = cut < 0 ? t : t.slice(0, cut), tail = cut < 0 ? '' : t.slice(cut);
+    var parts = head.split(/,\s*/);
+    if (parts.length < 3 || parts.some(function (x) { return x.split(/\s+/).length > 4 || x.length > 32; })) return t;
+    var hit = [], rest = [];
+    parts.forEach(function (x) { (words.every(function (w) { return hitsWord(w, toks(x)); }) ? hit : rest).push(x); });
+    if (!hit.length || hit[0] === parts[0]) return t;
+    var low = function (x) { return /^\S\p{Ll}/u.test(x) ? x.charAt(0).toLowerCase() + x.slice(1) : x; };
+    var up = function (x) { return x.charAt(0).toUpperCase() + x.slice(1); };
+    var out = hit.concat(rest).map(function (x, i) { return i ? (x === parts[0] ? low(x) : x) : up(x); });
+    return out.join(', ') + tail;
+  }
   // Цена на карточке: в телефоне — только сумма, пояснение после запятой
   // («зависит от направления») видно на компьютере и на странице клуба.
   function costChip(t) {
@@ -667,7 +687,7 @@
       '</span>' +
       '<span class="club-body">' +
       '<span class="club-name">' + esc(c.name[L]) + '</span>' +
-      (c.tag[L] ? '<span class="club-tag">' + esc(c.tag[L]) + '</span>' : '') +
+      (c.tag[L] ? '<span class="club-tag">' + esc(tagFirst(c.tag[L])) + '</span>' : '') +
       (addr ? '<span class="club-addr">' + icon('pin', 14) + esc(addr) + '</span>' : '') +
       '<span class="club-meta">' +
       (isNew(c) ? '<span class="m new">' + icon('spark', 13) + esc(T.new_badge) + '</span>' : '') + recBadge(c, T) +
@@ -695,7 +715,7 @@
   }
 
   function anyFilter() {
-    return !!(state.q.trim() || state.cat !== 'all' || state.dist !== 'all' || state.free || state.beg || state.ok);
+    return !!(state.q.trim() || state.cat !== 'all' || state.dist !== 'all' || state.free || state.beg || state.ok || state.age);
   }
 
   // Подсказка между подтверждёнными карточками и собранными из открытых данных:
@@ -3273,6 +3293,7 @@
         break;
       case 'reset': {
         state.q = ''; state.cat = 'all'; state.dist = 'all'; state.free = false; state.beg = false; state.ok = false; state.shown = PAGE;
+        state.age = 0; save(AGE_KEY, 0);
         syncSearch(null);
         paintChips();
         repaintList();

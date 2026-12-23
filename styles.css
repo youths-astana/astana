@@ -2117,3 +2117,11 @@ a.more { display: flex; align-items: center; justify-content: center; text-align
 }
 @media (max-width: 400px) { .dl-head { flex-wrap: wrap; row-gap: 0 } }
 .seg button[aria-pressed="true"] { background: var(--accent-dk) }
+/* Плашка «Из открытых источников» — компактная строка, а не карточка на полэкрана. */
+.grid-sep { align-items: center; gap: 10px; padding: 10px 12px; border-width: 1px; border-radius: 14px }
+.grid-sep .ic { width: 30px; height: 30px; border-radius: 9px }
+.grid-sep b { font-size: 13.5px }
+.grid-sep p { margin-top: 1px; font-size: 12.5px; line-height: 1.4 }
+/* Казахский заголовок длиннее русского: на телефоне 5 строк → 3. */
+@media (max-width: 400px) { html[lang="kk"] .hero-lite .hero-h { font-size: 22px } }
+@media (max-width: 374px) { html[lang="kk"] .hero-lite .hero-h { font-size: 20px } }
