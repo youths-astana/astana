@@ -2032,3 +2032,6 @@ html[data-screen="club"][data-card-theme="midnight"] .nav-saved:hover { backgrou
 /* Заявка: длинный казахский заголовок «Қоғамдастығыңызды…» не налезает на край и форму. */
 .join-aside h1 { overflow-wrap: anywhere; hyphens: auto }
 @media (max-width: 599px) { .join-aside h1 { font-size: clamp(24px, 7vw, 30px) } }
+/* 320 px: заголовок «Каталог 24» не вылезает за экран. */
+@media (max-width: 359px) { .cs-h { font-size: 40px } .cs-top { overflow: hidden } }
+.catalog { overflow-x: clip }
