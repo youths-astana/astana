@@ -311,20 +311,14 @@ header.top .top-in { max-width: 1320px }
 .hero + .catalog { margin-top: 0 }
 .hero + .catalog .cs-top { border-top: 1px solid rgb(255 255 255 / .08) }
 .home.is-catalog .catalog { margin-top: 0 }
-/* Шапка каталога — светлая и цветная (разбор 23.12: каталог и конкурсы были одинаковыми
-   тёмно-синими). Пастельные пятна цветов направлений медленно дрейфуют, поверх — сетка
-   точек; справа плавают «наклейки» больших направлений. Снизу шапка растворяется в фоне выдачи. */
-.cs-top { position: relative; overflow: hidden; isolation: isolate; padding: 30px 0 34px; color: var(--ink); background: linear-gradient(180deg, #FBFAFF 0%, var(--paper) 100%) }
-.cs-top::before { content: ""; position: absolute; inset: -20% -10%; z-index: -2; pointer-events: none;
-  background: radial-gradient(28% 40% at 86% 22%, oklch(0.86 0.1 300 / .75) 0%, rgb(255 255 255 / 0) 100%),
-              radial-gradient(26% 38% at 64% 84%, oklch(0.88 0.1 165 / .7) 0%, rgb(255 255 255 / 0) 100%),
-              radial-gradient(24% 36% at 8% 14%, oklch(0.92 0.09 75 / .8) 0%, rgb(255 255 255 / 0) 100%),
-              radial-gradient(30% 40% at 24% 92%, oklch(0.88 0.08 235 / .65) 0%, rgb(255 255 255 / 0) 100%),
-              radial-gradient(20% 30% at 46% 30%, oklch(0.92 0.06 350 / .55) 0%, rgb(255 255 255 / 0) 100%);
-  animation: cs-drift 26s ease-in-out infinite alternate }
-@keyframes cs-drift { 0% { transform: translate3d(0, 0, 0) rotate(0deg) } 50% { transform: translate3d(2.5%, -3%, 0) rotate(4deg) } 100% { transform: translate3d(-2%, 2%, 0) rotate(-3deg) } }
-.cs-top::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(rgb(16 34 92 / .1) 1px, rgb(0 0 0 / 0) 1.4px); background-size: 22px 22px;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / .35) 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / .35) 70%, transparent 100%) }
+/* Шапка каталога — снова тёмно-синяя, как до 23.12 (просили вернуть). Цвет —
+   в наклейках направлений справа и в голубо-мятном фоне выдачи ниже. */
+.cs-top { position: relative; overflow: hidden; isolation: isolate; padding: 30px 0 34px; color: #fff;
+  background: radial-gradient(55% 90% at 100% 0%, oklch(0.52 0.17 285 / .6) 0%, rgb(0 0 0 / 0) 62%),
+              radial-gradient(45% 80% at 0% 100%, oklch(0.55 0.13 174 / .38) 0%, rgb(0 0 0 / 0) 66%),
+              linear-gradient(160deg, #0F2160 0%, #0A1638 100%) }
+.cs-top::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(rgb(255 255 255 / .1) 1px, rgb(0 0 0 / 0) 1.3px); background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / .2) 100%); mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / .2) 100%) }
 .cs-top-in { position: relative; display: grid; gap: 18px }
 @media (min-width: 900px) {
   .cs-top { padding: 46px 0 40px }
@@ -334,30 +328,27 @@ header.top .top-in { max-width: 1320px }
   .cs-add { grid-column: 1 / -1; justify-self: start }
 }
 .cs-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 6px 13px 6px 10px; border-radius: 999px; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .14); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #CFE0FF }
-/* «Каталог» с числом сообществ — тёмный, с переливом в фиолетовый; мельче, чем «Конкурсы». */
+/* «Каталог» с числом сообществ — белый, мельче, чем «Конкурсы»: справа место наклейкам. */
 .cs-h { display: flex; align-items: flex-start; gap: .12em; margin: 0 0 -4px; font-family: var(--display); font-weight: 700; font-size: clamp(46px, 12.4vw, 112px); line-height: .95; letter-spacing: -0.05em }
-.cs-word { background: linear-gradient(100deg, var(--ink) 0%, #23306B 45%, oklch(0.5 0.2 290) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em }
+.cs-word { background: linear-gradient(180deg, #fff 30%, #BFD3FF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em }
 .cs-h.long { font-size: clamp(42px, 11vw, 100px) }
 .cs-n { flex: none; margin-top: .14em; padding: .18em .44em .2em; border-radius: 999px; background: var(--accent); box-shadow: 0 8px 22px rgb(47 107 255 / .4); font-size: max(.22em, 14px); line-height: 1; letter-spacing: -0.02em; color: #fff }
-.cs-sub { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(18px, 2.4vw, 24px); line-height: 1.2; letter-spacing: -0.03em; color: var(--ink) }
-.cs-lead { margin: 8px 0 0; max-width: 34em; font-size: 16px; line-height: 1.55; color: var(--muted); text-wrap: pretty }
-/* Цифры — на белом стекле, у каждой свой цвет. */
+.cs-sub { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(18px, 2.4vw, 24px); line-height: 1.2; letter-spacing: -0.03em; color: #fff }
+.cs-lead { margin: 8px 0 0; max-width: 34em; font-size: 16px; line-height: 1.55; color: rgb(255 255 255 / .74); text-wrap: pretty }
 .cs-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none }
-.cs-stats li { min-width: 104px; padding: 11px 15px 12px; border-radius: 18px; background: rgb(255 255 255 / .74); border: 1px solid rgb(255 255 255 / .95); box-shadow: 0 10px 24px -16px rgb(16 34 92 / .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px) }
-.cs-stats b { display: block; font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.1; letter-spacing: -0.04em; color: oklch(0.5 0.18 262) }
-.cs-stats li:nth-child(2) b { color: oklch(0.52 0.14 155) }
-.cs-stats li:nth-child(3) b { color: oklch(0.5 0.17 300) }
-.cs-stats span { display: block; max-width: 9.5em; font-size: 12.5px; line-height: 1.3; color: var(--soft) }
+.cs-stats li { min-width: 104px; padding: 11px 15px 12px; border-radius: 18px; background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .13) }
+.cs-stats b { display: block; font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.1; letter-spacing: -0.04em }
+.cs-stats span { display: block; max-width: 9.5em; font-size: 12.5px; line-height: 1.3; color: rgb(255 255 255 / .7) }
 @media (max-width: 520px) { .cs-stats li { flex: 1 1 0; min-width: 0; padding: 10px 12px } .cs-stats b { font-size: 22px } }
 /* Узкий телефон: длинные казахские подписи («ұйымдастырушы») не режем — плашки берут
    ширину по своему слову. */
 @media (max-width: 380px) { .cs-stats { gap: 6px } .cs-stats li { flex: 1 1 auto; min-width: auto; padding: 9px 9px } .cs-stats span { font-size: 11px } }
-.cs-search { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 10px 0 18px; border-radius: 18px; background: #fff; color: var(--soft); box-shadow: inset 0 0 0 1px rgb(16 34 92 / .08), 0 16px 40px -16px rgb(16 34 92 / .35); transition: box-shadow .35s var(--ease) }
-.cs-search:focus-within { box-shadow: 0 0 0 3px rgb(47 107 255 / .45), 0 16px 40px -16px rgb(16 34 92 / .35) }
+.cs-search { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 10px 0 18px; border-radius: 18px; background: #fff; color: var(--soft); box-shadow: 0 14px 36px rgb(0 0 0 / .28); transition: box-shadow .35s var(--ease) }
+.cs-search:focus-within { box-shadow: 0 0 0 3px rgb(47 107 255 / .55), 0 14px 36px rgb(0 0 0 / .28) }
 .cs-search input { flex: 1; min-width: 0; min-height: 54px; border: 0; outline: none; background: transparent; font-size: 16.5px; color: var(--ink) }
 .cs-search input::-webkit-search-cancel-button { cursor: pointer }
-.cs-add { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-top: -6px; padding: 0 14px 0 10px; border: 1px dashed oklch(0.75 0.06 265); border-radius: 999px; background: rgb(255 255 255 / .55); font-size: 13.5px; font-weight: 600; color: var(--accent-dk); transition: background-color .3s, border-color .3s }
-.cs-add:hover { background: #fff; border-color: var(--accent) }
+.cs-add { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-top: -6px; padding: 0 14px 0 10px; border: 1px dashed rgb(255 255 255 / .38); border-radius: 999px; background: rgb(255 255 255 / .06); font-size: 13.5px; font-weight: 600; color: #fff; transition: background-color .3s, border-color .3s }
+.cs-add:hover { background: rgb(255 255 255 / .14); border-color: rgb(255 255 255 / .6) }
 /* «Наклейки» направлений: на компьютере — справа от заголовка, на телефоне — три штуки в углу. */
 .cs-stk { position: absolute; inset: 0; pointer-events: none }
 .stk { --r: -8deg; position: absolute; display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 8px; row-gap: 0; padding: 10px 14px 10px 10px; border: 2px solid #fff; border-radius: 20px;
@@ -400,9 +391,18 @@ header.top .top-in { max-width: 1320px }
 /* Узкий телефон: наклейкам негде встать рядом с заголовком — убираем их и вводный абзац,
    чтобы выдача начиналась выше. */
 @media (max-width: 599px) { .cs-stk, .cs-lead { display: none } .cs-top { padding-bottom: 26px } }
-@media (prefers-reduced-motion: reduce) { .cs-top::before, .stk { animation: none } }
+@media (prefers-reduced-motion: reduce) { .stk { animation: none } }
 /* Выдача — на светлой «бумаге» сразу под шапкой каталога. */
 .cs-body { position: relative; padding-top: 18px }
+/* Фон выдачи каталога — мягкий голубо-мятный (просили фон там, где карточки, и не розовый).
+   Пятна мяты и неба повторяются каждые 1200 px (каждое целиком внутри своей полосы, иначе
+   на стыке полос виден шов), чтобы цвет шёл по всей длинной выдаче;
+   снизу фон растворяется в обычном перед подвалом. Белые карточки на нём читаются лучше. */
+.catalog.is-page .cs-feed { padding-bottom: 56px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0) calc(100% - 160px), var(--paper) 100%),
+              radial-gradient(50% 290px at 0% 300px, oklch(0.9 0.07 170 / .55) 0%, rgb(255 255 255 / 0) 100%) 0 0 / 100% 1200px repeat-y,
+              radial-gradient(46% 290px at 100% 900px, oklch(0.9 0.06 228 / .5) 0%, rgb(255 255 255 / 0) 100%) 0 0 / 100% 1200px repeat-y,
+              linear-gradient(180deg, oklch(0.955 0.03 200) 0%, oklch(0.965 0.025 185) 50%, oklch(0.965 0.025 215) 100%) }
 
 /* ---------- строка фильтров: «Фильтры», цветные направления, выезжающая панель ----------
    Разбор 23.12: плитки направлений и три ряда чипов занимали пол-экрана, а цвет пропал.

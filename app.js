@@ -1016,10 +1016,10 @@
       '<input id="cq" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(state.q) + '" placeholder="' + esc(T.cs_search_ph) + '"></form>' +
       '<button class="cs-add" data-action="to-own">' + icon('plus', 16) + esc(T.nav_add) + '</button>' +
       '</div></div>' +
-      '<div class="wrap cs-body">' +
+      '<div class="cs-feed"><div class="wrap cs-body">' +
       '<div class="cs-sent" aria-hidden="true"></div>' +
       '<div class="cs-bar fbar" id="dist-wrap">' + barHTML(false) + '</div>' +
-      '<div id="results">' + resultsHTML() + '</div></div></section>';
+      '<div id="results">' + resultsHTML() + '</div></div></div></section>';
   }
   function csStickersHTML() {
     var L = state.lang, T = STR[L], cnt = catCounts(), short = T.cat_short || {};
