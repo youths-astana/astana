@@ -245,7 +245,7 @@ def lang_switch(L, ru_file, kz_file):
 UI = {
     'ru': {
         'app': './', 'home': './', 'crumb': u'Qosyl · сообщества Астаны',
-        'free': u'Бесплатно', 'best': u'★ Лучшее', 'pop': u'Популярное', 'intl': u'Международное',
+        'free': u'Бесплатно', 'best': u'★ Партнёр', 'pop': u'Популярное', 'intl': u'Международное',
         'beg': u'Подходит новичкам', 'ok': u'Проверено', 'open': u'Открытые данные', 'dirs': u'Направления: ',
         'format': u'Формат', 'formats': {'offline': u'Офлайн', 'online': u'Онлайн', 'mixed': u'Онлайн и офлайн'},
         'sched': u'Расписание', 'addr': u'Адрес', 'dist': u'Район', 'cost': u'Стоимость', 'langs': u'Языки', 'age': u'Возраст',
@@ -266,7 +266,7 @@ UI = {
     },
     'kz': {
         'app': './?lang=kz', 'home': './?lang=kz#/', 'crumb': u'Qosyl · Астана қауымдастықтары',
-        'free': u'Тегін', 'best': u'★ Үздік', 'pop': u'Танымал', 'intl': u'Халықаралық',
+        'free': u'Тегін', 'best': u'★ Серіктес', 'pop': u'Танымал', 'intl': u'Халықаралық',
         'beg': u'Жаңадан бастаушыларға', 'ok': u'Тексерілген', 'open': u'Ашық деректер', 'dirs': u'Бағыттар: ',
         'format': u'Формат', 'formats': {'offline': u'Офлайн', 'online': u'Онлайн', 'mixed': u'Онлайн және офлайн'},
         'sched': u'Кесте', 'addr': u'Мекенжай', 'dist': u'Аудан', 'cost': u'Бағасы', 'langs': u'Тілдер', 'age': u'Жасы',
@@ -853,6 +853,18 @@ def camp_ad_note(prov, updated):
             u'это реклама. Цены и даты — от организатора, обновлено ' + human_date(updated) + u'.')
 
 
+def camp_items(v):
+    """Списки в camps.json хранятся как {ru: [...], kz: [...], en: [...]}."""
+    if isinstance(v, dict):
+        v = v.get('ru') or v.get('en') or []
+    return [loc(x) for x in (v or []) if loc(x)]
+
+
+def low_first(t):
+    """«Перелёт, страховка» → «перелёт, страховка» внутри фразы; «SIM-карта» не трогаем."""
+    return t[:1].lower() + t[1:] if len(t) > 1 and t[0].isupper() and not t[1].isupper() else t
+
+
 def camp_meta(p):
     age = str(p.get('age') or '').strip()
     return [x for x in [loc(p.get('dates')) + (' ' + camp_year(p) if camp_year(p) else ''), loc(p.get('len')),
@@ -907,6 +919,7 @@ def camp_page(p, prov, base, updated, topics_live):
     facts = [(u'Даты', loc(p.get('dates')) + (' ' + year if year else '')), (u'Длительность', loc(p.get('len'))),
              (u'Возраст', (age + u' лет') if age else ''), (u'Маршрут', loc(p.get('where'))),
              (u'Стоимость', str(p.get('price') or '') + ' ' + loc(p.get('price_note'))),
+             (u'Кто рядом', loc(p.get('care'))),
              (u'Организатор', prov.get('name', ''))]
     out.append('<dl>' + ''.join('<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>'
                                 for k, v in facts if v.strip()) + '</dl>')
@@ -987,6 +1000,13 @@ def camps_hub(progs, provs, base, updated, topics_live):
     out.append(u'<p><strong>Сколько стоит?</strong><br>' + esc('; '.join(
         loc(p.get('title')) + u' — ' + str(p.get('price') or '') + ' ' + loc(p.get('price_note')) for p in progs)) +
         u'. Что входит в цену, написано на странице каждой программы.</p>')
+    extra = [loc(p.get('title')) + u': ' + ', '.join(low_first(x) for x in camp_items(p.get('exc')))
+             for p in progs if camp_items(p.get('exc'))]
+    if extra:
+        out.append(u'<p><strong>Что оплачивается отдельно?</strong><br>' + esc('; '.join(extra)) + '.</p>')
+    care = [loc(p.get('title')) + u': ' + low_first(loc(p.get('care'))) for p in progs if loc(p.get('care'))]
+    if care:
+        out.append(u'<p><strong>Кто будет рядом с детьми?</strong><br>' + esc('; '.join(care)) + '.</p>')
     ages = [loc(p.get('title')) + u' — ' + str(p.get('age')) + u' лет' for p in progs if str(p.get('age') or '').strip()]
     if ages:
         out.append(u'<p><strong>С какого возраста?</strong><br>' + esc('; '.join(ages)) + '.</p>')

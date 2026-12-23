@@ -220,7 +220,7 @@
     free: false,         // только бесплатные
     beg: false,          // только те, что ждут новичков
     ok: false,           // только подтверждённые организаторами
-    sort: 'rec',         // сначала «Лучшее» и подтверждённые (кнопку «по алфавиту» убрали)
+    sort: 'rec',         // сначала «Партнёр» и подтверждённые (кнопку «по алфавиту» убрали)
     view: 'list',        // каталог списком или на карте
     ctType: 'all',       // вид конкурсов на странице «Конкурсы»
     near: null,           // координаты подростка, пока он не ушёл со страницы
@@ -535,7 +535,7 @@
         return da - db;
       });
     }
-    // Сверху — «Лучшее» (платное размещение), за ним закреплённые вручную (поле pin: 1, 2, …),
+    // Сверху — «Партнёр» (платное размещение), за ним закреплённые вручную (поле pin: 1, 2, …),
     // дальше обычный порядок. Закреп работает в порядке по умолчанию; «А–Я» и «рядом» его не трогают.
     var top = list.filter(function (c) { return c.featured; });
     var rest = list.filter(function (c) { return !c.featured; });
@@ -684,6 +684,8 @@
       (photo ? '<img src="' + esc(photo) + '" alt="" loading="lazy" decoding="async">' : coverArt(c)) +
       '<span class="club-cat">' + icon(c.cat, 16) + esc(catLabel(c.cat, L)) + '</span>' + alsoHTML +
       (isSaved(c) ? '<span class="club-fav" role="img" aria-label="' + esc(T.fav_on) + '" title="' + esc(T.fav_on) + '">' + icon('bookmarkf', 17) + '</span>' : '') +
+      // На телефоне в строке меток нет места — платную пометку пишем лентой по низу картинки.
+      (c.featured ? '<span class="club-pt">' + STAR + esc(T.featured) + '</span>' : '') +
       '</span>' +
       '<span class="club-body">' +
       '<span class="club-name">' + esc(c.name[L]) + '</span>' +
@@ -725,6 +727,22 @@
       '<div><b>' + esc(T.open_sep_h) + '</b><p>' + esc(T.open_sep_p) + '</p></div></div>';
   }
 
+  // Ищут языки — рядом уместны летние поездки с уроками английского (во всех
+  // трёх программах они есть). Раздел платный: на плашке «Реклама» и организатор.
+  // Программы кончились — плашка пропадает сама, как и раздел лагерей.
+  var LANG_Q = /англ|english|ағылшын|язык|тіл|ielts|toefl/i;
+  function campAdHTML(q) {
+    if (route().screen === 'home' || (state.cat !== 'lang' && !LANG_Q.test(q))) return '';
+    if (!CAMPS) { loadCamps().then(function () { if (campList().length) paintResults(); }); return ''; }
+    var ps = campList();
+    if (!ps.length) return '';
+    var L = state.lang, T = STR[L];
+    return '<a class="grid-ad" href="#/camps" data-ev="camps/from-lang">' +
+      '<span class="ic">' + icon('plane', 20) + '</span>' +
+      '<div><b>' + esc(T.camp_ad_h) + '</b><p>' + esc(T.camp_ad_p.replace('{y}', campYear())) + '</p></div>' +
+      '<span class="grid-ad-l">' + esc(T.cx_ad + ' · ' + campProv(ps[0]).name) + '</span>' + icon('arrow', 16) + '</a>';
+  }
+
   function resultsHTML() {
     var L = state.lang, T = STR[L], list = filtered();
     var q = state.q.trim();
@@ -742,9 +760,10 @@
     if (state.sort === 'rec' && !state.near) {
       for (var i = 0; i < shown.length; i++) if (isOpen(shown[i]) && !shown[i].featured) { sepAt = i; break; }
     }
+    var ad = campAdHTML(q), adAt = Math.min(2, shown.length);
     return head + '<div class="grid" data-items>' + shown.map(function (c, i) {
-      return (i === sepAt ? openSepHTML(T) : '') + cardHTML(c, L, T);
-    }).join('') + '</div>' +
+      return (i === adAt && ad ? ad : '') + (i === sepAt ? openSepHTML(T) : '') + cardHTML(c, L, T);
+    }).join('') + (adAt === shown.length && ad ? ad : '') + '</div>' +
       (rest > 0 ? (onHome ? '<a class="more" href="#/catalog">' + esc(T.home_all.replace('{n}', list.length)) + '</a>'
         : '<button class="more" data-action="more">' + esc(T.more) + ' (' + rest + ')</button>') : '');
   }
@@ -1998,7 +2017,7 @@
       '<label class="field" style="margin-bottom:18px"><span>Фото и видео — ссылки, по одной в строке</span>' +
       '<textarea data-field="media" rows="3" placeholder="https://www.instagram.com/p/…">' + esc(f.media) + '</textarea></label>' +
       photoBlockHTML() +
-      '<div class="toggles">' + [['beginner', 'Подходит новичкам'], ['verified', 'Я связался с организатором'], ['featured', '★ Лучшее — размещение оплачено']].map(function (tg) {
+      '<div class="toggles">' + [['beginner', 'Подходит новичкам'], ['verified', 'Я связался с организатором'], ['featured', '★ Партнёр — размещение оплачено']].map(function (tg) {
         return '<button class="toggle" data-action="toggle" data-id="' + tg[0] + '" aria-pressed="' + !!f[tg[0]] + '"><i></i>' + tg[1] + '</button>';
       }).join('') + '</div>' +
       '<p class="label">Координаты — нажми на карту</p>' +
@@ -2495,8 +2514,12 @@
       (m.n >= 0 && !(m.to && m.n < 0) ? '<span class="ct-left">' + esc(leftText(Math.max(0, m.n), L)) + '</span>' : '') + '</div>' +
       '<div class="ct-acts">' +
       (url ? '<a class="ct-go" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(T.ct_site) + icon('arrow', 15) + '</a>' : '') +
-      '<button class="ct-cal" data-action="ct-cal" data-id="' + esc(c.id) + '" aria-label="' + esc(T.ct_cal + ': ' + tr(c.name, L)) + '" title="' + esc(T.ct_cal) + '">' + icon('cal', 19) + '</button>' +
-      '</div></div></article>';
+      '<button class="ct-cal" data-action="ct-cal" data-id="' + esc(c.id) + '" aria-expanded="false" aria-controls="ctr-' + esc(c.id) + '" aria-label="' + esc(T.ct_cal + ': ' + tr(c.name, L)) + '" title="' + esc(T.ct_cal) + '">' + icon('bell', 19) + '</button>' +
+      '</div></div>' +
+      '<div class="ct-rem" id="ctr-' + esc(c.id) + '" hidden>' +
+      '<a class="ct-rem-b" href="' + esc(gcalUrl(ctEventOf(c, m, L))) + '" target="_blank" rel="noopener" data-action="ct-gcal" data-id="' + esc(c.id) + '">' + icon('cal', 16) + esc(T.ct_gcal) + '</a>' +
+      '<button class="ct-rem-b" data-action="ct-ics" data-id="' + esc(c.id) + '">' + icon('cal', 16) + esc(T.ct_ics) + '</button>' +
+      '</div></article>';
   }
   function ctListHTML() {
     var L = state.lang, T = STR[L];
@@ -2569,38 +2592,55 @@
     box.innerHTML = ctListHTML();
     reveal(box);
   }
-  // «В календарь»: файл .ics с напоминанием за два дня — его понимают
-  // и iPhone, и Android, и Google Календарь.
-  function contestICS(id) {
-    var c = CONTESTS && CONTESTS.items.filter(function (x) { return x.id === id; })[0];
-    if (!c) return;
-    var L = state.lang, T = STR[L], m = ctMain(c);
-    if (!m) return;
-    function icsText(s) { return String(s).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1'); }
-    function ymd(iso) { return iso.replace(/-/g, ''); }
-    var endIso = m.to || m.d, end = dayStart(endIso);
+  // «Напомнить»: событие в календаре в день дедлайна. Google Календарь —
+  // ссылкой (напомнит по своим настройкам), iPhone и Outlook — файлом .ics
+  // с двумя напоминаниями в 9:00: за неделю (если до дедлайна больше недели) и за день.
+  function ctEventOf(c, m, L) {
+    var T = STR[L], p = function (n) { return n < 10 ? '0' + n : '' + n; };
+    var end = dayStart(m.to || m.d);
     end.setDate(end.getDate() + 1);
-    var p = function (n) { return n < 10 ? '0' + n : '' + n; };
-    var endStr = end.getFullYear() + p(end.getMonth() + 1) + p(end.getDate());
-    var title = (m.k === 'event' || m.k === 'final' ? '' : T.ct_dl + ': ') + tr(c.name, L);
+    var url = safeUrl(c.url);
+    return {
+      id: c.id, n: m.n,
+      title: (m.k === 'event' || m.k === 'final' ? '' : T.ct_dl + ': ') + tr(c.name, L),
+      start: m.d.replace(/-/g, ''),
+      end: end.getFullYear() + p(end.getMonth() + 1) + p(end.getDate()),
+      details: tr(c.desc, L) + (c.note ? '\n' + tr(c.note, L) : '') + (url ? '\n' + url : '') + '\nqosyl.club/#/contests',
+      url: url
+    };
+  }
+  function ctEvent(id) {
+    var c = CONTESTS && CONTESTS.items.filter(function (x) { return x.id === id; })[0];
+    var m = c && ctMain(c);
+    return m ? ctEventOf(c, m, state.lang) : null;
+  }
+  function gcalUrl(ev) {
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(ev.title) +
+      '&dates=' + ev.start + '/' + ev.end + '&details=' + encodeURIComponent(ev.details);
+  }
+  function contestICS(id) {
+    var ev = ctEvent(id);
+    if (!ev) return;
+    function icsText(s) { return String(s).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/([,;])/g, '\\$1'); }
+    // У события на весь день отсчёт идёт от полуночи: -PT15H — это 9:00 накануне.
+    function alarm(trg) { return ['BEGIN:VALARM', 'TRIGGER:' + trg, 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(ev.title), 'END:VALARM']; }
     var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Qosyl//Contests//RU', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
-      'UID:' + c.id + '-' + ymd(m.d) + '@qosyl.club',
+      'UID:' + ev.id + '-' + ev.start + '@qosyl.club',
       'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z'),
-      'DTSTART;VALUE=DATE:' + ymd(m.d), 'DTEND;VALUE=DATE:' + endStr,
-      'SUMMARY:' + icsText(title),
-      'DESCRIPTION:' + icsText(tr(c.desc, L) + (c.note ? '\n' + tr(c.note, L) : '') + (c.url ? '\n' + c.url : '')),
-      (safeUrl(c.url) ? 'URL:' + c.url : ''),
-      'BEGIN:VALARM', 'TRIGGER:-P2D', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsText(title), 'END:VALARM',
-      'END:VEVENT', 'END:VCALENDAR'].filter(Boolean);
+      'DTSTART;VALUE=DATE:' + ev.start, 'DTEND;VALUE=DATE:' + ev.end,
+      'SUMMARY:' + icsText(ev.title),
+      'DESCRIPTION:' + icsText(ev.details),
+      (ev.url ? 'URL:' + ev.url : '')]
+      .concat(ev.n > 7 ? alarm('-P6DT15H') : [], alarm('-PT15H'), ['END:VEVENT', 'END:VCALENDAR']).filter(Boolean);
     var blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar;charset=utf-8' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'qosyl-' + c.id + '.ics';
+    a.download = 'qosyl-' + ev.id + '.ics';
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-    statsSend({ path: 'contests/calendar/' + c.id, title: 'Конкурсы — в календарь: ' + tr(c.name, 'ru'), event: true });
+    statsSend({ path: 'contests/calendar/' + ev.id, title: 'Конкурсы — в календарь: ' + ev.title, event: true });
   }
 
   // ---------- лагеря ----------
@@ -2706,6 +2746,33 @@
       '<span class="cc-meta">' + esc(tr(p.dates, L) + ' · ' + tr(p.len, L)) + '</span>' +
       '<span class="cc-row"><span class="cc-price">' + esc(p.price) + '<small>' + esc(tr(p.price_note, L)) + '</small></span><span class="cc-go">' + icon('arrow', 20) + '</span></span></span></a>';
   }
+  // Частые вопросы родителей — только из данных camps.json: цена и что отдельно,
+  // кто рядом с детьми (поле care), возраст. Чего в данных нет — не пишем.
+  // «Перелёт, страховка…» → «перелёт, страховка…» внутри фразы; «SIM-карта» не трогаем.
+  function lowFirst(t) {
+    var a = t.charAt(0), b = t.charAt(1);
+    return a !== a.toLowerCase() && b === b.toLowerCase() ? a.toLowerCase() + t.slice(1) : t;
+  }
+  function campFaqHTML(list, L, T) {
+    var qa = [];
+    qa.push([T.cxq_cost, list.map(function (p) {
+      var ex = (tr(p.exc, L) || []).map(lowFirst);
+      return '<p><b>' + esc(tr(p.title, L)) + '</b> — ' + esc(p.price + ' ' + tr(p.price_note, L)) +
+        (ex.length ? '. ' + esc(T.cxq_extra + ': ' + ex.join('; ')) : '') + '.</p>';
+    }).join('')]);
+    var care = list.filter(function (p) { return tr(p.care, L); });
+    if (care.length) qa.push([T.cxq_care, care.map(function (p) {
+      return '<p><b>' + esc(tr(p.title, L)) + ':</b> ' + esc(lowFirst(tr(p.care, L))) + '.</p>';
+    }).join('')]);
+    var aged = list.filter(function (p) { return String(p.age || '').trim(); });
+    if (aged.length) qa.push([T.cxq_age, aged.map(function (p) {
+      return '<p><b>' + esc(tr(p.title, L)) + '</b> — ' + esc(T.cx_age.replace('{a}', p.age)) + '.</p>';
+    }).join('') + (aged.length < list.length ? '<p>' + esc(T.cxq_age_rest) + '</p>' : '')]);
+    qa.push([T.cxq_how, '<p>' + esc(T.cxq_how_p) + '</p>']);
+    return '<section class="cx-faq wrap" data-reveal><h2 class="cx-faq-h">' + esc(T.cxq_h) + '</h2>' +
+      qa.map(function (x) { return '<details><summary>' + esc(x[0]) + '</summary><div class="cx-faq-a">' + x[1] + '</div></details>'; }).join('') +
+      '</section>';
+  }
   function campsView() {
     var L = state.lang, T = STR[L];
     loadSerif();
@@ -2754,6 +2821,7 @@
       (list.length && CAMPS ? '<h2 class="cx-h">' + esc(T.cx_h1a) + ' <em>' + esc(T.cx_h1b) + '</em></h2>'
         : '<h1 class="cx-h">' + esc(T.cx_h1a) + ' <em>' + esc(T.cx_h1b) + '</em></h1>') +
       '<p class="cx-lead">' + esc(T.cx_lead) + '</p></section>' +
+      (list.length && CAMPS ? campFaqHTML(list, L, T) : '') +
       (fine ? '<div class="wrap cx-fine">' + fine + '</div>' : '') + '</div>';
   }
   function campView(slug) {
@@ -3079,6 +3147,9 @@
     }
     var fl = e.target.closest('[data-follow]');
     if (fl) statsSend({ path: 'follow/' + fl.getAttribute('data-follow'), title: 'Подписка на Qosyl — ' + fl.getAttribute('data-follow'), event: true });
+    // Переходы, которые хотим считать: например, с плашки лагерей в разделе «Языки».
+    var ev = e.target.closest('[data-ev]');
+    if (ev) statsSend({ path: ev.getAttribute('data-ev'), title: 'Переход: ' + ev.getAttribute('data-ev'), event: true });
     var el = e.target.closest('[data-action]');
     if (!el) return;
     var action = el.getAttribute('data-action'), id = el.getAttribute('data-id');
@@ -3138,8 +3209,20 @@
         state.ctType = id || 'all';
         repaintContests();
         break;
-      case 'ct-cal':
+      case 'ct-cal': {
+        var rem = document.getElementById('ctr-' + id);
+        if (!rem) break;
+        rem.hidden = !rem.hidden;
+        el.setAttribute('aria-expanded', String(!rem.hidden));
+        if (!rem.hidden) { var rb = rem.querySelector('.ct-rem-b'); if (rb) rb.focus({ preventScroll: true }); }
+        break;
+      }
+      case 'ct-ics':
         contestICS(id);
+        break;
+      case 'ct-gcal':
+        // Ссылка открывается сама (target=_blank), здесь только считаем нажатие.
+        statsSend({ path: 'contests/gcal/' + id, title: 'Конкурсы — Google Календарь: ' + id, event: true });
         break;
       case 'lang':
         state.lang = id; save(LANG_KEY, id);
