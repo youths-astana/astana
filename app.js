@@ -784,9 +784,9 @@
       }).join('') + '</div></div>';
   }
 
-  // Направления — цветные чипы одной строкой (главная, каталог, карта): у каждого свой
-  // оттенок --h, выбранный залит цветом направления. Плитки и жёлтые «Лагеря» среди
-  // фильтров убраны (разбор 23.12: фильтров было слишком много, лагеря выделены в меню).
+  // Направления на главной и на странице карты — цветные чипы одной строкой: у каждого свой
+  // оттенок --h, выбранный залит цветом направления (разбор 23.12). В самом каталоге —
+  // плитки, как до 23.12 (tilesHTML): каталог просили вернуть целиком.
   function catCounts() {
     var cnt = {}, ALL = state.age ? allClubs().filter(fitsAge) : allClubs();
     CATS.forEach(function (k) { cnt[k.id] = ALL.filter(function (c) { return inCat(c, k.id); }).length; });
@@ -804,6 +804,29 @@
         icon(id, 17) + '<span>' + esc(label) + '</span>' + (n ? '<em>' + n + '</em>' : '') + '</button>';
     };
     return chip('all', T.all, catLoaded ? cnt.all : 0) + list.map(function (c) { return chip(c.id, c[L], cnt[c.id]); }).join('');
+  }
+
+  // Каталог (#/catalog) — как до 23.12 (просили вернуть каталог целиком): направления —
+  // цветные плитки, как полки в магазине приложений, сначала те, где уже есть сообщества.
+  // На главной и на странице карты остаётся строка чипов (catsHTML).
+  // Длинное слово на плитке переносим только в одном месте: «програм-мирование».
+  // Остальные названия помещаются целиком, а автоматические переносы Safari выглядят рвано.
+  function softLabel(t) { return esc(t).replace(/программирование/g, 'програм&shy;мирование'); }
+  function tilesHTML() {
+    var L = state.lang, T = STR[L], cnt = catCounts();
+    var full = [], empty = [];
+    CATS.forEach(function (c) { (cnt[c.id] ? full : empty).push(c); });
+    full.sort(function (a, b) { return cnt[b.id] - cnt[a.id]; });
+    var q = state.q.trim();
+    // Значок — на матовом стекле, за ним наклонная цветная пластинка (как GlassIcons).
+    function tile(id, label, n) {
+      return '<button class="cat' + (n ? '' : ' is-empty') + '" data-action="cat" data-id="' + id + '" aria-pressed="' + (state.cat === id && !(id === 'all' && q)) + '" style="--h:' + hueOf(id) + '">' +
+        '<span class="cat-art" aria-hidden="true">' + icon(id, 64) + '</span>' +
+        '<span class="gi" aria-hidden="true"><span class="gi-plate"></span><span class="gi-glass"></span><span class="gi-face">' + icon(id, 26) + '</span></span>' +
+        '<span class="cat-txt"><b>' + softLabel(label) + '</b>' +
+        '<small>' + (n ? n + ' ' + esc(plural(n, L)) : catLoaded ? esc(T.cat_none) : '&nbsp;') + '</small></span></button>';
+    }
+    return tile('all', T.all, cnt.all) + full.concat(empty).map(function (c) { return tile(c.id, c[L], cnt[c.id] || 0); }).join('') + campTileHTML();
   }
 
   // Возраст: первый чип на главной и пузырь в «Фильтрах». Выбор запоминаем в браузере.
@@ -837,10 +860,11 @@
   }
 
   // ---------- строка фильтров ----------
-  // Над выдачей одна строка: «Фильтры», цветные направления (листаются вбок) и, в каталоге,
-  // «Список / Карта». Возраст, «Бесплатно», «Для новичков», «Подтверждено», «Рядом» и район
-  // плавно выезжают под строкой по кнопке «Фильтры» (разбор 23.12: фильтры занимали
-  // пол-экрана). Строку не перерисовываем целиком — syncBar меняет только состояния, поэтому
+  // На главной над выдачей одна строка: «Фильтры» и цветные направления (листаются вбок);
+  // barHTML(false) добавляет «Список / Карта», но каталог сейчас с панелью distRowHTML.
+  // Возраст, «Бесплатно», «Для новичков», «Подтверждено», «Рядом» и район плавно выезжают
+  // под строкой по кнопке «Фильтры» (разбор 23.12: фильтры занимали пол-экрана).
+  // Строку не перерисовываем целиком — syncBar меняет только состояния, поэтому
   // направления не теряют прокрутку, открытая панель не мигает, а фокус остаётся на месте.
   var fpOpen = false, chipsResize = false;
 
@@ -979,6 +1003,138 @@
     }
   }
 
+  // ---------- каталог: панель над выдачей (как до 23.12) ----------
+  // Панель над выдачей: «Фильтры» и «Добавить сообщество» слева, «список / карта»
+  // справа. Сами фильтры открываются отдельным слоем — см. sheetHTML.
+  // «Добавить сообщество» прокручивает к карточке для организаторов внизу
+  // страницы: многие сами до неё не долистывают.
+  function distRowHTML() {
+    var L = state.lang, T = STR[L], on = activeFlags();
+    var flags = '<button class="fbtn' + (on ? ' on' : '') + '" data-action="sheet" aria-haspopup="dialog" aria-expanded="' + sheetOpen + '">' +
+      '<span class="fbtn-ic" aria-hidden="true"><span class="menu-line"></span><span class="menu-line short"></span></span>' + esc(T.filters) +
+      (on ? '<span class="fbtn-n">' + on + '</span>' : '') + '</button>';
+    var add = '<button class="addbtn" data-action="to-own">' + icon('plus', 17) + esc(T.nav_add) + '</button>';
+    var views = '<div class="seg" role="group" aria-label="' + esc(T.view_lbl) + '">' + [['list', T.view_list, 'all'], ['map', T.view_map, 'map']].map(function (v) {
+      return '<button data-action="view" data-id="' + v[0] + '" aria-pressed="' + (state.view === v[0]) + '">' + icon(v[2], 16) + esc(v[1]) + '</button>';
+    }).join('') + '</div>';
+    return '<div class="cs-bar-in"><div class="filters">' + flags + '</div>' +
+      '<div class="cs-tools">' + add + views + '</div></div>' +
+      (state.nearState === 'denied' ? '<p class="near-note">' + esc(T.near_no) + '</p>'
+        : state.near ? '<p class="near-note">' + esc(T.near_on) + '</p>' : '');
+  }
+
+  // ---------- слой фильтров ----------
+  // Как BubbleMenu из React Bits: по нажатию «Фильтры» экран затягивается
+  // матовым стеклом, и крупные кнопки-пузыри выпрыгивают по очереди.
+  // Выдача за слоем обновляется сразу, а внизу видно, сколько нашлось.
+  // Слой живёт в body, вне #app: перерисовка выдачи его не трогает.
+  var sheetOpen = false, sheetFrom = null, sheetTimer = 0;
+
+  function sheetShowText() {
+    var L = state.lang, T = STR[L], n = filtered().length;
+    return n ? T.fs_show.replace('{n}', n + ' ' + plural(n, L)) : T.fs_none;
+  }
+
+  function sheetHTML() {
+    var L = state.lang, T = STR[L], ds = districtsInUse();
+    // Наклон пузырей — как в оригинале: соседи смотрят в разные стороны.
+    var pills = [['free', T.f_free, -8], ['beg', T.f_beg, 8], ['ok', T.f_ok, 8]].map(function (f) {
+      return '<li><button class="fs-pill tone-' + f[0] + '" data-action="flag" data-id="' + f[0] + '" aria-pressed="' + !!state[f[0]] + '" style="--rot:' + f[2] + 'deg">' +
+        '<span class="fs-l">' + esc(f[1]) + '</span></button></li>';
+    });
+    if (canNear()) {
+      var np = nearPillState();
+      pills.push('<li><button class="fs-pill tone-near" data-near data-action="' + np.act + '" aria-pressed="' + np.on + '"' + (np.wait ? ' disabled' : '') + ' style="--rot:-8deg">' +
+        '<span class="fs-l">' + icon('pin', 22) + '<span data-near-l>' + esc(np.label) + '</span></span></button></li>');
+    }
+    pills.unshift('<li><label class="fs-pill fs-sel tone-age' + (state.age ? ' on' : '') + '" style="--rot:-6deg"><span class="fs-l">' + icon('user', 22) +
+      '<select data-age-sel aria-label="' + esc(T.f_age) + '">' + ageOptions(L) + '</select></span></label></li>');
+    if (ds.length >= 2) {
+      pills.push('<li><label class="fs-pill fs-sel tone-dist' + (state.dist !== 'all' ? ' on' : '') + '" style="--rot:8deg"><span class="fs-l">' + icon('map', 22) +
+        '<select data-dist-sel aria-label="' + esc(T.f_dist) + '">' + [{ id: 'all', label: T.dist_all }].concat(ds.map(function (d) { return { id: d.id, label: d[L] }; })).map(function (d) {
+          return '<option value="' + d.id + '"' + (state.dist === d.id ? ' selected' : '') + '>' + esc(d.label) + '</option>';
+        }).join('') + '</select></span></label></li>');
+    }
+    return '<div class="fs-head wrap"><span class="fs-title">' + esc(T.filters) + '</span>' +
+      '<button class="fs-reset linkish" data-action="reset-flags"' + (activeFlags() ? '' : ' hidden') + '>' + esc(T.fs_reset) + '</button>' +
+      '<button class="fs-x" data-action="sheet-close" aria-label="' + esc(T.close) + '"><span class="menu-line"></span><span class="menu-line"></span></button></div>' +
+      '<ul class="fs-list">' + pills.join('') + '</ul>' +
+      '<div class="fs-foot"><button class="fs-show" data-action="sheet-close" data-fs-show>' + esc(sheetShowText()) + '</button></div>';
+  }
+
+  function openSheet(from) {
+    var sh = document.getElementById('fsheet');
+    if (!sh) {
+      sh = document.createElement('div');
+      sh.id = 'fsheet';
+      sh.className = 'fsheet';
+      sh.setAttribute('role', 'dialog');
+      sh.setAttribute('aria-modal', 'true');
+      sh.addEventListener('click', function (e) { if (e.target === sh || e.target.classList.contains('fs-list')) closeSheet(); });
+      document.body.appendChild(sh);
+    }
+    clearTimeout(sheetTimer);
+    sh.setAttribute('aria-label', STR[state.lang].filters);
+    sh.innerHTML = sheetHTML();
+    // Задержка у каждого пузыря своя, с лёгким разбросом — чтобы не маршировали строем.
+    Array.prototype.forEach.call(sh.querySelectorAll('.fs-pill'), function (p, i) {
+      p.style.setProperty('--dl', Math.max(0, i * 0.12 + (Math.random() - 0.5) * 0.1).toFixed(3) + 's');
+    });
+    sh.classList.remove('closing');
+    sh.hidden = false;
+    sheetOpen = true;
+    sheetFrom = from || null;
+    document.documentElement.classList.add('sheet-open');
+    window.requestAnimationFrame(function () { sh.classList.add('open'); });
+    var first = sh.querySelector('.fs-pill');
+    if (first) first.focus({ preventScroll: true });
+    syncSheetBtn();
+  }
+
+  function closeSheet(now) {
+    var sh = document.getElementById('fsheet');
+    if (!sh || !sheetOpen) return;
+    sheetOpen = false;
+    document.documentElement.classList.remove('sheet-open');
+    sh.classList.remove('open');
+    if (now || (window.QOSYL_FX && window.QOSYL_FX.reduced)) { sh.hidden = true; }
+    else {
+      sh.classList.add('closing');
+      sheetTimer = setTimeout(function () { sh.hidden = true; sh.classList.remove('closing'); }, 240);
+    }
+    syncSheetBtn();
+    if (!now && sheetFrom && document.body.contains(sheetFrom)) sheetFrom.focus({ preventScroll: true });
+    else if (!now) { var b = document.querySelector('.fbtn'); if (b) b.focus({ preventScroll: true }); }
+  }
+
+  function syncSheetBtn() {
+    var b = document.querySelector('.fbtn');
+    if (b) b.setAttribute('aria-expanded', String(sheetOpen));
+  }
+
+  // Фильтр переключили — обновляем пузыри на месте, без повторной анимации.
+  function updateSheet() {
+    var sh = document.getElementById('fsheet');
+    if (!sh || !sheetOpen) return;
+    Array.prototype.forEach.call(sh.querySelectorAll('[data-action="flag"]'), function (b) {
+      b.setAttribute('aria-pressed', String(!!state[b.getAttribute('data-id')]));
+    });
+    var nb = sh.querySelector('[data-near]');
+    if (nb) {
+      var np = nearPillState();
+      nb.setAttribute('data-action', np.act);
+      nb.setAttribute('aria-pressed', String(np.on));
+      nb.disabled = !!np.wait;
+      nb.querySelector('[data-near-l]').textContent = np.label;
+    }
+    var sel = sh.querySelector('[data-dist-sel]');
+    if (sel) { sel.value = state.dist; sel.closest('.fs-sel').classList.toggle('on', state.dist !== 'all'); }
+    var asel = sh.querySelector('[data-age-sel]');
+    if (asel) { asel.value = String(state.age); asel.closest('.fs-sel').classList.toggle('on', !!state.age); }
+    sh.querySelector('.fs-reset').hidden = !activeFlags();
+    sh.querySelector('[data-fs-show]').textContent = sheetShowText();
+  }
+
   // Каталог целиком: своя тёмная шапка с названием, цифрами, поиском и плитками
   // направлений (тёмно-синий тянется до самой выдачи), под ней панель фильтров
   // и выдача. На главной он идёт сразу за бренд-блоком, а по адресу #/catalog
@@ -992,9 +1148,6 @@
       '<div class="fbar" id="dist-wrap">' + barHTML(true) + '</div>' +
       '<div id="results">' + resultsHTML() + '</div></div></section>';
   }
-  // Шапка каталога светлая и цветная (разбор 23.12: каталог и конкурсы были одинаковыми
-  // тёмно-синими). Справа плавают «наклейки» самых больших направлений — нажатие
-  // выбирает направление, как чип. Под шапкой — строка фильтров и выдача.
   function catalogHTML(page) {
     var L = state.lang, T = STR[L], ALL = allClubs();
     var H = page ? 'h1' : 'h2';
@@ -1004,7 +1157,8 @@
       [ALL.filter(function (c) { return !isOpen(c); }).length, T.cs_ok]
     ];
     return '<section class="catalog' + (page ? ' is-page' : '') + '" id="catalog">' +
-      '<div class="cs-top">' + csStickersHTML() +
+      '<div class="cs-top">' + MARK('cs-mark') +
+      // Слово «Каталог» — самое крупное на экране: так с первого взгляда ясно, где ты.
       '<div class="wrap cs-top-in" data-kids>' +
       '<' + H + ' class="cs-h' + (T.cs_word.length > 7 ? ' long' : '') + '"><span class="cs-word">' + esc(T.cs_word) + '</span>' +
       (catLoaded ? '<span class="cs-n" aria-label="' + esc(ALL.length + ' ' + plural(ALL.length, L)) + '">' + ALL.length + '</span>' : '') + '</' + H + '>' +
@@ -1014,26 +1168,14 @@
       '<form class="cs-search" role="search" data-search>' + icon('search', 20) +
       '<label class="sr-only" for="cq">' + esc(T.search_label) + '</label>' +
       '<input id="cq" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(state.q) + '" placeholder="' + esc(T.cs_search_ph) + '"></form>' +
-      '<button class="cs-add" data-action="to-own">' + icon('plus', 16) + esc(T.nav_add) + '</button>' +
-      '</div></div>' +
-      '<div class="cs-feed"><div class="wrap cs-body">' +
+      '</div>' +
+      '<div class="wrap"><p class="cats-h" id="cats-h"><span class="cats-ic">' + icon('filter', 20) + '</span><b>' + esc(T.cats_h) + '</b>' +
+      '<span class="cats-hint">' + esc(T.cats_hint) + '</span></p>' +
+      '<div class="cats" id="chips" role="group" aria-labelledby="cats-h" data-kids>' + tilesHTML() + '</div></div></div>' +
+      '<div class="wrap cs-body">' +
       '<div class="cs-sent" aria-hidden="true"></div>' +
-      '<div class="cs-bar fbar" id="dist-wrap">' + barHTML(false) + '</div>' +
-      '<div id="results">' + resultsHTML() + '</div></div></div></section>';
-  }
-  function csStickersHTML() {
-    var L = state.lang, T = STR[L], cnt = catCounts(), short = T.cat_short || {};
-    var list = CATS.filter(function (c) { return cnt[c.id]; }).sort(function (a, b) { return cnt[b.id] - cnt[a.id]; }).slice(0, 6);
-    return '<div class="cs-stk" aria-hidden="true">' + list.map(function (c, i) {
-      return '<button class="stk s' + i + '" data-action="cat" data-id="' + c.id + '" tabindex="-1" style="--h:' + hueOf(c.id) + '">' +
-        '<span class="stk-ic">' + icon(c.id, 24) + '</span><b>' + esc(short[c.id] || c[L]) + '</b><em>' + cnt[c.id] + '</em></button>';
-    }).join('') + '</div>';
-  }
-  // К строке фильтров каталога — после нажатия «наклейки» в шапке.
-  function toBar() {
-    var el = document.getElementById('dist-wrap');
-    if (!el) return;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - 84, behavior: FX && FX.reduced ? 'auto' : 'smooth' });
+      '<div class="cs-bar" id="dist-wrap">' + distRowHTML() + '</div>' +
+      '<div id="results">' + resultsHTML() + '</div></div></section>';
   }
 
   // Плитки направлений в бренд-блоке стоят по кругу и вращаются (motion.js → ring).
@@ -2340,8 +2482,11 @@
   }
   // Перерисовываем только список и фильтры, чтобы страница не прыгала.
   function repaintList() {
-    syncBar();
+    // Каталог: панель над выдачей перерисовываем целиком (как до 23.12), на главной — только состояния.
+    var wrap = document.getElementById('dist-wrap');
+    if (wrap && wrap.querySelector('.cs-bar-in')) wrap.innerHTML = distRowHTML(); else syncBar();
     paintResults();
+    updateSheet();
     var hf = document.getElementById('hero-found');
     if (hf) hf.innerHTML = heroFoundHTML();
   }
@@ -2357,6 +2502,8 @@
   function paintChips() {
     var ch = document.getElementById('chips');
     if (!ch) return;
+    // В каталоге — плитки направлений, на главной и на карте — строка чипов.
+    if (ch.classList.contains('cats')) { ch.innerHTML = tilesHTML(); return; }
     ch.innerHTML = catsHTML();
     chipEdges();
     showActiveChip(true);
@@ -2447,6 +2594,8 @@
     if (word) FX.fold(word, { instant: true });
     var ctWord = app.querySelector('.ct-word');
     if (ctWord) FX.fold(ctWord, { instant: true });
+    var tiles = app.querySelector('.cats');
+    if (tiles && FX.glass) FX.glass(tiles);
     var d = app.querySelector('[data-dots]');
     if (d && FX.dots) FX.dots(d, Object.assign({ intro: intro }, DOTS));
     var dc = app.querySelector('[data-depth]');
@@ -2789,6 +2938,14 @@
     l.rel = 'stylesheet';
     l.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap';
     document.head.appendChild(l);
+  }
+  function campTileHTML() {
+    var T = STR[state.lang];
+    loadSerif();
+    return '<a class="cat camp" href="#/camps" style="--h:85">' +
+      '<span class="cat-art" aria-hidden="true">' + icon('plane', 64) + '</span>' +
+      '<span class="gi" aria-hidden="true"><span class="gi-plate"></span><span class="gi-glass"></span><span class="gi-face">' + icon('plane', 26) + '</span></span>' +
+      '<span class="cat-txt"><span class="cat-serif">' + esc(T.cx_tile_k.replace('{y}', campYear())) + '</span><b>' + esc(T.cx_tile_b) + '</b><small>' + esc(T.cx_tile_s) + '</small></span></a>';
   }
   function igLink(h) { return 'https://instagram.com/' + encodeURIComponent(h); }
   // Логотип-обложка на ноутбуке показывается целиком в невысокой полосе, а поля по бокам
@@ -3145,7 +3302,7 @@
     destroyMaps();
     stopCamps();
     if (FX) FX.reset();
-    if (changedPage) fpOpen = false;
+    if (changedPage) { fpOpen = false; closeSheet(true); } else updateSheet();
     renderChrome(r);
     syncNav(r);
     document.documentElement.setAttribute('data-screen', r.screen);
@@ -3358,8 +3515,6 @@
         paintChips();
         if (route().screen === 'map') { repaintMap(); break; }
         repaintList();
-        // Нажали «наклейку» в шапке каталога — доезжаем до выдачи, чтобы выбор был виден.
-        if (el.classList.contains('stk')) toBar();
         break;
       case 'view':
         state.view = id === 'map' ? 'map' : 'list';
@@ -3481,6 +3636,12 @@
         state[id] = !state[id];
         state.shown = PAGE;
         repaintList();
+        break;
+      case 'sheet':
+        if (sheetOpen) closeSheet(); else openSheet(el);
+        break;
+      case 'sheet-close':
+        closeSheet();
         break;
       case 'fpanel':
         togglePanel();
@@ -3685,6 +3846,7 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       closeLightbox();
+      closeSheet();
       // Esc внутри открытой панели фильтров закрывает её и возвращает фокус на «Фильтры».
       if (fpOpen && document.activeElement && document.activeElement.closest('#fpanel')) togglePanel(false, true);
     }

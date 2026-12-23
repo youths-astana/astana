@@ -311,103 +311,97 @@ header.top .top-in { max-width: 1320px }
 .hero + .catalog { margin-top: 0 }
 .hero + .catalog .cs-top { border-top: 1px solid rgb(255 255 255 / .08) }
 .home.is-catalog .catalog { margin-top: 0 }
-/* Шапка каталога — снова тёмно-синяя, как до 23.12 (просили вернуть). Цвет —
-   в наклейках направлений справа и в голубо-мятном фоне выдачи ниже. */
-.cs-top { position: relative; overflow: hidden; isolation: isolate; padding: 30px 0 34px; color: #fff;
+.cs-top { position: relative; overflow: hidden; padding: 40px 0 22px; color: #fff;
   background: radial-gradient(55% 90% at 100% 0%, oklch(0.52 0.17 285 / .6) 0%, rgb(0 0 0 / 0) 62%),
               radial-gradient(45% 80% at 0% 100%, oklch(0.55 0.13 174 / .38) 0%, rgb(0 0 0 / 0) 66%),
               linear-gradient(160deg, #0F2160 0%, #0A1638 100%) }
-.cs-top::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(rgb(255 255 255 / .1) 1px, rgb(0 0 0 / 0) 1.3px); background-size: 22px 22px;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / .2) 100%); mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / .2) 100%) }
-.cs-top-in { position: relative; display: grid; gap: 18px }
+.cs-top::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgb(255 255 255 / .1) 1px, rgb(0 0 0 / 0) 1.3px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / .2) 100%); mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / .2) 100%) }
+.cs-mark { position: absolute; right: -70px; bottom: -150px; width: 440px; height: 440px; color: #fff; opacity: .06; pointer-events: none }
+.cs-top-in { position: relative; display: grid; gap: 22px }
 @media (min-width: 900px) {
-  .cs-top { padding: 46px 0 40px }
-  .cs-top-in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; column-gap: 40px; row-gap: 20px }
-  .cs-h, .cs-title, .cs-stats { grid-column: 1 }
-  .cs-search { grid-column: 1 / -1 }
-  .cs-add { grid-column: 1 / -1; justify-self: start }
+  .cs-top { padding: 48px 0 30px }
+  .cs-top-in { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 40px }
+  .cs-h, .cs-search { grid-column: 1 / -1 }
 }
 .cs-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 6px 13px 6px 10px; border-radius: 999px; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .14); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #CFE0FF }
-/* «Каталог» с числом сообществ — белый, мельче, чем «Конкурсы»: справа место наклейкам. */
-.cs-h { display: flex; align-items: flex-start; gap: .12em; margin: 0 0 -4px; font-family: var(--display); font-weight: 700; font-size: clamp(46px, 12.4vw, 112px); line-height: .95; letter-spacing: -0.05em }
+/* Огромное слово «Каталог» с числом сообществ — главный знак раздела. */
+.cs-h { display: flex; align-items: flex-start; gap: .12em; margin: 0 0 -6px; font-family: var(--display); font-weight: 700; font-size: clamp(54px, 14.5vw, 168px); line-height: .92; letter-spacing: -0.055em }
 .cs-word { background: linear-gradient(180deg, #fff 30%, #BFD3FF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em }
-.cs-h.long { font-size: clamp(42px, 11vw, 100px) }
-.cs-n { flex: none; margin-top: .14em; padding: .18em .44em .2em; border-radius: 999px; background: var(--accent); box-shadow: 0 8px 22px rgb(47 107 255 / .4); font-size: max(.22em, 14px); line-height: 1; letter-spacing: -0.02em; color: #fff }
-.cs-sub { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(18px, 2.4vw, 24px); line-height: 1.2; letter-spacing: -0.03em; color: #fff }
-.cs-lead { margin: 8px 0 0; max-width: 34em; font-size: 16px; line-height: 1.55; color: rgb(255 255 255 / .74); text-wrap: pretty }
+.cs-h.long { font-size: clamp(46px, 12.4vw, 150px) }
+.cs-n { flex: none; margin-top: .14em; padding: .16em .42em .18em; border-radius: 999px; background: var(--accent); box-shadow: 0 8px 24px rgb(47 107 255 / .45); font-size: max(.2em, 14px); line-height: 1; letter-spacing: -0.02em; color: #fff }
+.cs-sub { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(19px, 2.6vw, 26px); line-height: 1.2; letter-spacing: -0.03em; color: #fff }
+.cs-lead { margin: 10px 0 0; max-width: 34em; font-size: 16px; line-height: 1.55; color: rgb(255 255 255 / .74); text-wrap: pretty }
 .cs-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none }
-.cs-stats li { min-width: 104px; padding: 11px 15px 12px; border-radius: 18px; background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .13) }
-.cs-stats b { display: block; font-family: var(--display); font-weight: 700; font-size: 26px; line-height: 1.1; letter-spacing: -0.04em }
+.cs-stats li { min-width: 104px; padding: 12px 16px 13px; border-radius: 18px; background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .13) }
+.cs-stats b { display: block; font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.04em }
 .cs-stats span { display: block; max-width: 9.5em; font-size: 12.5px; line-height: 1.3; color: rgb(255 255 255 / .7) }
-@media (max-width: 520px) { .cs-stats li { flex: 1 1 0; min-width: 0; padding: 10px 12px } .cs-stats b { font-size: 22px } }
-/* Узкий телефон: длинные казахские подписи («ұйымдастырушы») не режем — плашки берут
-   ширину по своему слову. */
-@media (max-width: 380px) { .cs-stats { gap: 6px } .cs-stats li { flex: 1 1 auto; min-width: auto; padding: 9px 9px } .cs-stats span { font-size: 11px } }
-.cs-search { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 10px 0 18px; border-radius: 18px; background: #fff; color: var(--soft); box-shadow: 0 14px 36px rgb(0 0 0 / .28); transition: box-shadow .35s var(--ease) }
+@media (max-width: 520px) { .cs-stats li { flex: 1 1 0; min-width: 0; padding: 10px 12px } .cs-stats b { font-size: 23px } }
+.cs-search { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 10px 0 18px; border-radius: 18px; background: #fff; color: var(--soft); box-shadow: 0 14px 36px rgb(0 0 0 / .28) }
 .cs-search:focus-within { box-shadow: 0 0 0 3px rgb(47 107 255 / .55), 0 14px 36px rgb(0 0 0 / .28) }
 .cs-search input { flex: 1; min-width: 0; min-height: 54px; border: 0; outline: none; background: transparent; font-size: 16.5px; color: var(--ink) }
 .cs-search input::-webkit-search-cancel-button { cursor: pointer }
-.cs-add { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-top: -6px; padding: 0 14px 0 10px; border: 1px dashed rgb(255 255 255 / .38); border-radius: 999px; background: rgb(255 255 255 / .06); font-size: 13.5px; font-weight: 600; color: #fff; transition: background-color .3s, border-color .3s }
-.cs-add:hover { background: rgb(255 255 255 / .14); border-color: rgb(255 255 255 / .6) }
-/* «Наклейки» направлений: на компьютере — справа от заголовка, на телефоне — три штуки в углу. */
-.cs-stk { position: absolute; inset: 0; pointer-events: none }
-.stk { --r: -8deg; position: absolute; display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 8px; row-gap: 0; padding: 10px 14px 10px 10px; border: 2px solid #fff; border-radius: 20px;
-  background: linear-gradient(150deg, oklch(0.66 0.15 var(--h)) 0%, oklch(0.52 0.16 var(--h)) 100%); color: #fff; text-align: left; pointer-events: auto; cursor: pointer;
-  box-shadow: 0 16px 30px -14px oklch(0.4 0.14 var(--h) / .7); transform: rotate(var(--r)); animation: stk-float 7s ease-in-out infinite alternate; animation-delay: var(--d, 0s);
-  transition: box-shadow .4s var(--ease) }
-.stk:hover { animation-play-state: paused; box-shadow: 0 22px 36px -14px oklch(0.4 0.14 var(--h) / .8) }
-.stk-ic { grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: rgb(255 255 255 / .22); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35) }
-.stk b { font-size: 15px; font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap }
-.stk em { font-style: normal; font-size: 12.5px; font-weight: 600; opacity: .85 }
-@keyframes stk-float { from { transform: translateY(0) rotate(var(--r)) } to { transform: translateY(-10px) rotate(calc(var(--r) * -.4)) } }
-.stk.s0 { --r: -7deg; --d: -1s; top: 54px; right: 21% }
-.stk.s1 { --r: 6deg; --d: -3s; top: 40px; right: 5% }
-.stk.s2 { --r: 9deg; --d: -5s; top: 142px; right: 25% }
-.stk.s3 { --r: -5deg; --d: -2s; top: 150px; right: 8% }
-.stk.s4 { --r: -9deg; --d: -4s; top: 236px; right: 19% }
-.stk.s5 { --r: 7deg; --d: -6s; top: 252px; right: 3% }
-@media (max-width: 899px) {
-  /* Телефон: три маленькие наклейки без подписей в правом верхнем углу — просто цвет. */
-  .stk { grid-template-columns: auto; padding: 6px; border-radius: 16px }
-  .stk b, .stk em, .stk.s3, .stk.s4, .stk.s5 { display: none }
-  .stk-ic { width: 34px; height: 34px; border-radius: 11px }
-  .stk-ic .ic-svg { width: 20px; height: 20px }
-  .stk.s0 { top: 14px; right: 74px }
-  .stk.s1 { top: 52px; right: 14px }
-  .stk.s2 { top: 100px; right: 62px }
-}
-@media (max-width: 899px) and (min-width: 600px) { .stk.s0 { right: 140px } .stk.s2 { right: 120px } }
-/* Маленький ноутбук: заголовок чуть меньше, внутренний ряд наклеек убираем — иначе
-   они наезжали на слово «Каталог». */
-@media (min-width: 900px) and (max-width: 1179px) {
-  .cs-h { font-size: clamp(46px, 9.5vw, 112px) }
-  .cs-h.long { font-size: clamp(42px, 8.5vw, 100px) }
-  .stk.s2, .stk.s4 { display: none }
-  .stk.s0 { top: 46px; right: 27% }
-  .stk.s1 { top: 122px; right: 4% }
-  .stk.s3 { top: 204px; right: 22% }
-  .stk.s5 { top: 272px; right: 3% }
-}
-/* Узкий телефон: наклейкам негде встать рядом с заголовком — убираем их и вводный абзац,
-   чтобы выдача начиналась выше. */
-@media (max-width: 599px) { .cs-stk, .cs-lead { display: none } .cs-top { padding-bottom: 26px } }
-@media (prefers-reduced-motion: reduce) { .stk { animation: none } }
-/* Выдача — на светлой «бумаге» сразу под шапкой каталога. */
+/* Выдача — на светлой «бумаге» сразу под тёмно-синей шапкой каталога. */
 .cs-body { position: relative; padding-top: 18px }
-/* Фон выдачи каталога — мягкий голубо-мятный (просили фон там, где карточки, и не розовый).
-   Пятна мяты и неба повторяются каждые 1200 px (каждое целиком внутри своей полосы, иначе
-   на стыке полос виден шов), чтобы цвет шёл по всей длинной выдаче;
-   снизу фон растворяется в обычном перед подвалом. Белые карточки на нём читаются лучше. */
-.catalog.is-page .cs-feed { padding-bottom: 56px;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0) calc(100% - 160px), var(--paper) 100%),
-              radial-gradient(50% 290px at 0% 300px, oklch(0.9 0.07 170 / .55) 0%, rgb(255 255 255 / 0) 100%) 0 0 / 100% 1200px repeat-y,
-              radial-gradient(46% 290px at 100% 900px, oklch(0.9 0.06 228 / .5) 0%, rgb(255 255 255 / 0) 100%) 0 0 / 100% 1200px repeat-y,
-              linear-gradient(180deg, oklch(0.955 0.03 200) 0%, oklch(0.965 0.025 185) 50%, oklch(0.965 0.025 215) 100%) }
+
+/* ---------- каталог: плитки направлений ----------
+   Цветные плитки, как полки в магазине приложений: у каждой секции свой цвет
+   (меняется только оттенок --h), белая подпись и большой значок в углу. */
+.cs-top .cats { position: relative; margin-top: 14px }
+/* Подпись над плитками: сразу видно, что это фильтр */
+.cats-h { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 30px 0 0; color: #fff }
+.cats-ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgb(255 255 255 / .12); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16) }
+.cats-h b { font-family: var(--display); font-weight: 700; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.15; letter-spacing: -0.03em }
+.cats-hint { flex-basis: 100%; font-size: 15px; line-height: 1.4; color: rgb(255 255 255 / .72) }
+@media (min-width: 760px) { .cats-hint { flex-basis: auto; font-size: 16px } }
+.cats { display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; margin: 0 -18px; padding: 6px 18px 16px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 26px), transparent); scroll-padding-left: 18px }
+.cats::-webkit-scrollbar { display: none }
+@media (min-width: 760px) { .cats { margin: 0 -28px; padding-left: 28px; padding-right: 28px; scroll-padding-left: 28px } }
+@media (min-width: 1000px) {
+  .cats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; overflow: visible; margin: 0; padding: 6px 0 16px; -webkit-mask-image: none; mask-image: none }
+}
+.cat { position: relative; overflow: hidden; flex: none; width: 150px; min-height: 140px; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 13px 13px 14px; border: 0; border-radius: 20px; text-align: left; color: #fff;
+  background: linear-gradient(150deg, oklch(0.63 0.15 var(--h)) 0%, oklch(0.5 0.16 var(--h)) 100%);
+  box-shadow: 0 8px 22px oklch(0.42 0.14 var(--h) / .26); transition: transform .2s var(--ease), box-shadow .2s, opacity .2s, filter .2s }
+@media (min-width: 1000px) { .cat { width: auto; min-height: 150px } }
+.cat:hover { transform: translateY(-3px); box-shadow: 0 14px 30px oklch(0.42 0.14 var(--h) / .34) }
+.cat-art { position: absolute; right: -16px; bottom: -18px; color: rgb(255 255 255 / .2); transform: rotate(-14deg); transition: transform .35s var(--ease); pointer-events: none }
+.cat-art .ic-svg { width: 86px; height: 86px; stroke-width: 1.5 }
+.cat:hover .cat-art { transform: rotate(-4deg) scale(1.08) }
+.cat-txt { position: relative; display: grid; gap: 3px }
+/* Переносы только там, где их разрешили мягким дефисом (Safari иначе режет «олим-пиады»). */
+.cat b { font-size: 16.5px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; text-shadow: 0 1px 2px oklch(0.3 0.1 var(--h) / .3); -webkit-hyphens: manual; hyphens: manual; overflow-wrap: break-word }
+.cat small { font-size: 14px; font-weight: 600; color: rgb(255 255 255 / .88) }
+/* На телефоне значок чуть меньше: место отдаём подписи, а плитка остаётся прежнего размера */
+@media (max-width: 999px) { .cat .gi { width: 46px; height: 46px } .cat .gi-plate, .cat .gi-glass, .cat .gi-face { border-radius: 15px } .cat .gi-face .ic-svg { width: 24px; height: 24px } }
+@media (min-width: 1000px) { .cat b { font-size: 18px } .cat small { font-size: 14.5px }
+  /* Оба ряда одной высоты; у жёлтой плитки лагерей без подзаголовка, чтобы она не тянула ряд вниз */
+  .cats { grid-auto-rows: 1fr } }
+/* У жёлтой плитки лагерей без подзаголовка: иначе она одна тянет весь ряд плиток вниз */
+.cat.camp small { display: none }
+.cat[aria-pressed="true"] { box-shadow: 0 0 0 3px #fff, 0 14px 30px rgb(0 0 0 / .3) }
+.cat[aria-pressed="true"]::after { content: "✓"; position: absolute; right: 10px; top: 10px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: oklch(0.45 0.16 var(--h)); font-size: 13px; font-weight: 800 }
+/* Выбрана секция — остальные приглушаем, чтобы выбор читался издалека. */
+.cats:has(.cat[aria-pressed="true"]:not([data-id="all"])) .cat[aria-pressed="false"] { opacity: .5; filter: saturate(.6) }
+.cats:has(.cat[aria-pressed="true"]:not([data-id="all"])) .cat[aria-pressed="false"]:hover { opacity: 1; filter: none }
+/* Плитка «Лагеря» — ссылка, а не кнопка-фильтр: гасим её вместе с остальными, когда выбрано направление */
+.cats:has(.cat[aria-pressed="true"]:not([data-id="all"])) .cat.camp { opacity: .5; filter: saturate(.6) }
+.cats:has(.cat[aria-pressed="true"]:not([data-id="all"])) .cat.camp:hover { opacity: 1; filter: none }
+.cat.is-empty { background: rgb(255 255 255 / .05); color: #fff; box-shadow: none; outline: 1.5px dashed rgb(255 255 255 / .22); outline-offset: -1.5px }
+.cat.is-empty .cat-art { color: rgb(255 255 255 / .06) }
+.cat.is-empty b { color: rgb(255 255 255 / .78); text-shadow: none }
+.cat.is-empty small { color: rgb(255 255 255 / .5); font-weight: 500 }
+.cat.is-empty[aria-pressed="true"] { outline: 0; box-shadow: 0 0 0 2px rgb(255 255 255 / .7) }
+.cat.is-empty[aria-pressed="true"]::after { background: #fff; color: var(--navy) }
+/* Фон под карточками каталога — чуть голубоватый (просили 23.12: шапку и плитки
+   вернуть как было, а фон там, где сами карточки, сделать голубоватым). Тёмная шапка
+   лежит поверх; внизу голубой растворяется в обычном фоне перед подвалом. */
+.catalog.is-page { padding-bottom: 48px; background: linear-gradient(180deg, #EAF2FF 0, #EAF2FF calc(100% - 220px), var(--paper) 100%) }
 
 /* ---------- строка фильтров: «Фильтры», цветные направления, выезжающая панель ----------
    Разбор 23.12: плитки направлений и три ряда чипов занимали пол-экрана, а цвет пропал.
    Теперь направления — одна строка цветных чипов (у каждого свой оттенок --h, выбранный
-   залит цветом), а остальные фильтры выезжают по кнопке «Фильтры». */
+   залит цветом), а остальные фильтры выезжают по кнопке «Фильтры». Так — на главной и на
+   странице карты; каталог (#/catalog) с 23.12 снова с плитками и пузырями, как раньше. */
 .fbar { position: relative; margin: 0 0 14px }
 .fb-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "btn chips seg"; align-items: center; gap: 10px }
 .fb-row > .fbtn { grid-area: btn }
@@ -499,13 +493,38 @@ header.top .top-in { max-width: 1320px }
    прилипает под шапкой сайта, и тогда кнопки собираются в стеклянную
    капсулу (класс stuck ставит app.js). */
 .cs-sent { height: 1px; margin-bottom: -1px }
-.cs-bar { z-index: 600 }
-/* На компьютере строка прилипает под шапкой сайта и становится стеклянной (класс stuck ставит app.js). */
+.cs-bar { position: relative; z-index: 600; margin: 0 }
+.cs-bar-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px }
+.cs-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
 @media (min-width: 760px) {
-  .cs-bar { position: sticky; top: 70px; margin: 0 -8px 14px; padding: 6px 8px; border-radius: 28px; transition: background-color .4s, box-shadow .4s, -webkit-backdrop-filter .4s, backdrop-filter .4s }
-  .cs-bar.stuck { background: rgb(255 255 255 / .84); -webkit-backdrop-filter: saturate(1.5) blur(14px); backdrop-filter: saturate(1.5) blur(14px); box-shadow: inset 0 0 0 1px rgb(16 34 92 / .07), 0 14px 34px -14px rgb(16 34 92 / .35) }
-  .cs-bar.stuck .fp-in { padding: 6px 2px 2px; border-color: transparent; background: transparent; box-shadow: none }
+  .cs-bar { position: sticky; top: 70px; margin: 0 -7px }
+  .cs-bar-in { padding: 6px; border-radius: 999px; transition: background-color .25s, box-shadow .25s, -webkit-backdrop-filter .25s, backdrop-filter .25s }
+  .cs-bar.stuck .cs-bar-in { background: rgb(255 255 255 / .8); -webkit-backdrop-filter: saturate(1.5) blur(14px); backdrop-filter: saturate(1.5) blur(14px); box-shadow: inset 0 0 0 1px rgb(16 34 92 / .07), 0 14px 34px -14px rgb(16 34 92 / .35) }
 }
+@media (max-width: 759px) {
+  /* Телефон: «Фильтры» и «Список / Карта» в первой строке, «Добавить» — под ними. */
+  .cs-bar-in { display: grid; grid-template-columns: auto auto; justify-content: space-between; column-gap: 8px }
+  .cs-bar .seg button { padding: 0 11px }
+  .cs-tools { display: contents }
+  .cs-tools .seg { grid-column: 2; grid-row: 1 }
+  .cs-tools .addbtn { grid-column: 1 / -1; justify-self: start }
+}
+/* Узкие телефоны (до 389 px): подписи у цифр обрезались, а «Список / Карта» рядом с
+   «Фильтрами» (особенно с цифрой) вылезал за край. На обычных телефонах всё как было. */
+@media (max-width: 389px) {
+  .cs-stats { gap: 6px }
+  .cs-stats li { flex: 1 1 auto; min-width: auto; padding: 9px 9px }
+  .cs-stats span { font-size: 11px }
+  .cs-bar .seg .ic-svg { display: none }
+}
+@media (max-width: 359px) {
+  .cs-bar .seg button { padding: 0 10px; font-size: 13px }
+  .cs-bar .fbtn { gap: 7px; padding: 0 12px 0 11px; font-size: 13px }
+}
+/* «Добавить сообщество» — тёмная таблетка, как кнопка в шапке: для организаторов. */
+.addbtn { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 13px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 16px -6px rgb(14 21 48 / .5); transition: background .15s, scale .15s }
+.addbtn:hover { background: var(--navy-2) }
+.addbtn:active { scale: .96 }
 /* Доехали до карточки «Добавить своё» — она вспыхивает голубым кольцом. */
 .own.ping { animation: own-ping 1.8s var(--out3) }
 @keyframes own-ping {
@@ -1223,6 +1242,44 @@ html.sheet-open { overflow: hidden }
 @media (max-width: 359px) { .pnav-b { --pn-x: 12px; --pn-font: 14px } }
 
 
+/* ---------- стеклянные значки направлений ----------
+   Как GlassIcons: значок на матовом стекле, за ним — наклонная пластинка
+   посветлее цвета плитки. При наведении стекло приподнимается, пластинка
+   доворачивается и выглядывает сильнее, блик идёт за курсором (--px, --py
+   ставит motion.js → glass), а при нажатии стекло вдавливается. */
+.gi { --px: 0; --py: 0; --tilt: 18deg; position: relative; display: block; flex: none; width: 54px; height: 54px }
+@media (min-width: 1000px) { .gi { width: 58px; height: 58px } }
+.gi-plate, .gi-glass, .gi-face { position: absolute; inset: 0; border-radius: 17px }
+.gi-plate { background: linear-gradient(135deg, oklch(0.9 0.08 calc(var(--h) + 30)) 0%, oklch(0.76 0.16 calc(var(--h) - 12)) 100%); box-shadow: 0 8px 16px -8px oklch(0.25 0.12 var(--h) / .6);
+  transform-origin: 100% 100%; transform: translate(calc(var(--px) * -4px), calc(var(--py) * -4px)) rotate(var(--tilt)); transition: transform .75s cubic-bezier(.34, 1.56, .64, 1), opacity .5s var(--out3) }
+.gi-glass { overflow: hidden; background: linear-gradient(150deg, rgb(255 255 255 / .5) 0%, rgb(255 255 255 / .16) 48%, rgb(255 255 255 / .26) 100%);
+  -webkit-backdrop-filter: blur(6px) saturate(1.7); backdrop-filter: blur(6px) saturate(1.7);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), inset 0 0 0 1px rgb(255 255 255 / .3), inset 0 -12px 18px -12px rgb(255 255 255 / .45), 0 14px 24px -14px rgb(0 0 0 / .5);
+  transition: transform .55s cubic-bezier(.34, 1.56, .64, 1), opacity .5s var(--out3) }
+.gi-glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px; pointer-events: none;
+  background: linear-gradient(140deg, rgb(255 255 255 / .95), rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0) 62%, rgb(255 255 255 / .55));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0) }
+.gi-glass::after { content: ""; position: absolute; inset: -30%; pointer-events: none; background: radial-gradient(closest-side, rgb(255 255 255 / .55), rgb(255 255 255 / 0));
+  transform: translate(calc(-22% + var(--px) * 18%), calc(-22% + var(--py) * 18%)); opacity: .5; transition: transform .6s var(--out3), opacity .3s }
+.gi-face { display: grid; place-items: center; color: #fff; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .3)); transition: transform .55s cubic-bezier(.34, 1.56, .64, 1), opacity .5s var(--out3) }
+.gi-face .ic-svg { width: 27px; height: 27px; stroke-width: 2 }
+@media (hover: hover) {
+  .cat:hover .gi { --tilt: 28deg }
+  .cat:hover .gi-plate { transform: translate(calc(var(--px) * -4px - 4px), calc(var(--py) * -4px - 4px)) rotate(var(--tilt)) }
+  .cat:hover .gi-glass, .cat:hover .gi-face { transform: translateY(-4px) }
+  .cat:hover .gi-glass::after { opacity: .85 }
+}
+.cat:active .gi-glass, .cat:active .gi-face { transform: translateY(-1px) scale(.92); transition-duration: .15s }
+.cat.is-empty .gi-plate { background: rgb(255 255 255 / .16); box-shadow: none }
+.cat.is-empty .gi-face { color: rgb(255 255 255 / .7) }
+/* Плитки выезжают по очереди — следом стекло «оседает», а пластинка разворачивается. */
+.js-reveal .cats:not(.in) .gi-plate { transform: rotate(0deg); opacity: 0 }
+.js-reveal .cats:not(.in) .gi-glass { transform: scale(.9); opacity: 0 }
+.js-reveal .cats:not(.in) .gi-face { transform: translateY(8px); opacity: 0 }
+.js-reveal .cats:not(.done) .gi-plate { transition-delay: calc(var(--k, 0) * 80ms + 280ms) }
+.js-reveal .cats:not(.done) .gi-glass { transition-delay: calc(var(--k, 0) * 80ms + 120ms) }
+.js-reveal .cats:not(.done) .gi-face { transition-delay: calc(var(--k, 0) * 80ms + 200ms) }
+
 /* ---------- появление внутри карточек ----------
    Карточка выезжает снизу, а следом: обложка открывается сверху вниз и мягко
    «отъезжает», плашка направления выпрыгивает, строки поднимаются по очереди. */
@@ -1332,7 +1389,7 @@ html[data-screen="contests"] body { background: #0A1638 }
 .ct-suggest .own-btn { justify-self: start }
 
 @media (prefers-reduced-motion: reduce) {
-  .pn-face, .pn-face-alt, .pn-fill, .pn-item, .own.ping { transition: none; animation: none }
+  .pn-face, .pn-face-alt, .pn-fill, .pn-item, .gi-plate, .gi-glass, .gi-glass::after, .gi-face, .own.ping { transition: none; animation: none }
 }
 
 /* ---------- лагеря ---------- */
@@ -1375,6 +1432,20 @@ html[data-screen^="camp"] .pn-dot { opacity: 0 !important }
 /* Узкие телефоны: «Лагерьлер 2027» по-казахски длиннее всего — ужимаем отступы и плашку. */
 @media (max-width: 374px) { .pnav-b { --pn-x: 7px; --pn-font: 13px } .pnav-b .pn-list { gap: 1px } }
 @media (max-width: 340px) { .pnav-b .pn-yr { font-size: .68em; padding: 2px 5px } }
+
+/* Жёлтая плитка «Лагеря за границей» среди направлений каталога */
+.cat.camp { color: #14183A;
+  background: radial-gradient(120% 90% at 0% 0%, #FFF1A8 0%, rgb(255 241 168 / 0) 55%), linear-gradient(150deg, #FFDF5E 0%, #FFC531 52%, #FF9F1C 100%);
+  box-shadow: 0 10px 30px rgb(255 176 32 / .42), inset 0 0 0 1px rgb(255 255 255 / .35) }
+.cat.camp:hover { box-shadow: 0 16px 34px rgb(255 176 32 / .5), inset 0 0 0 1px rgb(255 255 255 / .35) }
+.cat.camp b { text-shadow: none }
+.cat.camp small { color: rgb(20 24 58 / .72) }
+.cat.camp .cat-art { color: rgb(255 255 255 / .5) }
+.cat.camp .gi-plate { background: linear-gradient(135deg, #fff 0%, #FFE9A0 100%) }
+.cat.camp .gi-face { color: #14183A }
+.cat-serif { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 20px; line-height: 1; letter-spacing: 0 }
+@media (min-width: 1000px) { .cat-serif { font-size: 22px } }
+@media (max-width: 999px) { .cats > :first-child { order: -2 } .cats > .camp { order: -1 } }
 
 /* Страница «Лагеря» */
 /* С 22.12.2026: ровный тёмный фон без свечений и «неба»; сначала карточки, заголовок с текстом — под ними */
