@@ -860,10 +860,10 @@
   }
 
   // ---------- строка фильтров ----------
-  // На главной над выдачей одна строка: «Фильтры» и цветные направления (листаются вбок);
-  // barHTML(false) добавляет «Список / Карта», но каталог сейчас с панелью distRowHTML.
+  // На главной над выдачей одна строка: «Фильтры» и цветные направления (листаются вбок).
   // Возраст, «Бесплатно», «Для новичков», «Подтверждено», «Рядом» и район плавно выезжают
-  // под строкой по кнопке «Фильтры» (разбор 23.12: фильтры занимали пол-экрана).
+  // под строкой по кнопке «Фильтры» (разбор 23.12: фильтры занимали пол-экрана). Та же
+  // панель с 25.12 и в каталоге, под его строкой (distRowHTML).
   // Строку не перерисовываем целиком — syncBar меняет только состояния, поэтому
   // направления не теряют прокрутку, открытая панель не мигает, а фокус остаётся на месте.
   var fpOpen = false, chipsResize = false;
@@ -912,17 +912,23 @@
       : state.near ? '<p class="near-note">' + esc(T.near_on) + '</p>' : '';
   }
 
-  // home — главная: без «Список / Карта».
-  function barHTML(home) {
-    var L = state.lang, T = STR[L];
-    var views = home ? '' : '<div class="seg" role="group" aria-label="' + esc(T.view_lbl) + '">' + [['list', T.view_list, 'all'], ['map', T.view_map, 'map']].map(function (v) {
+  // Кнопка «Фильтры» и выезжающая под ней панель — общие для главной и каталога.
+  function filtersBtnHTML(T) {
+    return '<button class="fbtn' + (activeFlags() ? ' on' : '') + '" data-action="fpanel" aria-expanded="' + fpOpen + '" aria-controls="fpanel">' + fbtnHTML(T) + '</button>';
+  }
+  function fpanelHTML() {
+    return '<div class="fpanel' + (fpOpen ? ' open' : '') + '" id="fpanel"><div class="fp-clip"><div class="fp-in" id="fp-in">' + panelHTML() + '</div></div></div>' +
+      '<div id="near-note">' + nearNoteHTML() + '</div>';
+  }
+  function viewsHTML(T) {
+    return '<div class="seg" role="group" aria-label="' + esc(T.view_lbl) + '">' + [['list', T.view_list, 'all'], ['map', T.view_map, 'map']].map(function (v) {
       return '<button data-action="view" data-id="' + v[0] + '" aria-pressed="' + (state.view === v[0]) + '">' + icon(v[2], 16) + esc(v[1]) + '</button>';
     }).join('') + '</div>';
-    return '<div class="fb-row">' +
-      '<button class="fbtn' + (activeFlags() ? ' on' : '') + '" data-action="fpanel" aria-expanded="' + fpOpen + '" aria-controls="fpanel">' + fbtnHTML(T) + '</button>' +
-      chipsRowHTML(T) + views + '</div>' +
-      '<div class="fpanel' + (fpOpen ? ' open' : '') + '" id="fpanel"><div class="fp-clip"><div class="fp-in" id="fp-in">' + panelHTML() + '</div></div></div>' +
-      '<div id="near-note">' + nearNoteHTML() + '</div>';
+  }
+  // home — главная: без «Список / Карта».
+  function barHTML(home) {
+    var T = STR[state.lang];
+    return '<div class="fb-row">' + filtersBtnHTML(T) + chipsRowHTML(T) + (home ? '' : viewsHTML(T)) + '</div>' + fpanelHTML();
   }
   // Строка направлений со стрелками по краям (стрелки — только для мыши: с клавиатуры
   // чипы и так прокручиваются за фокусом).
@@ -1003,136 +1009,16 @@
     }
   }
 
-  // ---------- каталог: панель над выдачей (как до 23.12) ----------
-  // Панель над выдачей: «Фильтры» и «Добавить сообщество» слева, «список / карта»
-  // справа. Сами фильтры открываются отдельным слоем — см. sheetHTML.
+  // ---------- каталог: панель над выдачей ----------
+  // «Фильтры» и «Добавить сообщество» слева, «Список / Карта» справа, а по «Фильтрам»
+  // под строкой выезжает та же панель, что на главной (25.12: вместо слоя с пузырями).
   // «Добавить сообщество» прокручивает к карточке для организаторов внизу
   // страницы: многие сами до неё не долистывают.
   function distRowHTML() {
-    var L = state.lang, T = STR[L], on = activeFlags();
-    var flags = '<button class="fbtn' + (on ? ' on' : '') + '" data-action="sheet" aria-haspopup="dialog" aria-expanded="' + sheetOpen + '">' +
-      '<span class="fbtn-ic" aria-hidden="true"><span class="menu-line"></span><span class="menu-line short"></span></span>' + esc(T.filters) +
-      (on ? '<span class="fbtn-n">' + on + '</span>' : '') + '</button>';
+    var T = STR[state.lang];
     var add = '<button class="addbtn" data-action="to-own">' + icon('plus', 17) + esc(T.nav_add) + '</button>';
-    var views = '<div class="seg" role="group" aria-label="' + esc(T.view_lbl) + '">' + [['list', T.view_list, 'all'], ['map', T.view_map, 'map']].map(function (v) {
-      return '<button data-action="view" data-id="' + v[0] + '" aria-pressed="' + (state.view === v[0]) + '">' + icon(v[2], 16) + esc(v[1]) + '</button>';
-    }).join('') + '</div>';
-    return '<div class="cs-bar-in"><div class="filters">' + flags + '</div>' +
-      '<div class="cs-tools">' + add + views + '</div></div>' +
-      (state.nearState === 'denied' ? '<p class="near-note">' + esc(T.near_no) + '</p>'
-        : state.near ? '<p class="near-note">' + esc(T.near_on) + '</p>' : '');
-  }
-
-  // ---------- слой фильтров ----------
-  // Как BubbleMenu из React Bits: по нажатию «Фильтры» экран затягивается
-  // матовым стеклом, и крупные кнопки-пузыри выпрыгивают по очереди.
-  // Выдача за слоем обновляется сразу, а внизу видно, сколько нашлось.
-  // Слой живёт в body, вне #app: перерисовка выдачи его не трогает.
-  var sheetOpen = false, sheetFrom = null, sheetTimer = 0;
-
-  function sheetShowText() {
-    var L = state.lang, T = STR[L], n = filtered().length;
-    return n ? T.fs_show.replace('{n}', n + ' ' + plural(n, L)) : T.fs_none;
-  }
-
-  function sheetHTML() {
-    var L = state.lang, T = STR[L], ds = districtsInUse();
-    // Наклон пузырей — как в оригинале: соседи смотрят в разные стороны.
-    var pills = [['free', T.f_free, -8], ['beg', T.f_beg, 8], ['ok', T.f_ok, 8]].map(function (f) {
-      return '<li><button class="fs-pill tone-' + f[0] + '" data-action="flag" data-id="' + f[0] + '" aria-pressed="' + !!state[f[0]] + '" style="--rot:' + f[2] + 'deg">' +
-        '<span class="fs-l">' + esc(f[1]) + '</span></button></li>';
-    });
-    if (canNear()) {
-      var np = nearPillState();
-      pills.push('<li><button class="fs-pill tone-near" data-near data-action="' + np.act + '" aria-pressed="' + np.on + '"' + (np.wait ? ' disabled' : '') + ' style="--rot:-8deg">' +
-        '<span class="fs-l">' + icon('pin', 22) + '<span data-near-l>' + esc(np.label) + '</span></span></button></li>');
-    }
-    pills.unshift('<li><label class="fs-pill fs-sel tone-age' + (state.age ? ' on' : '') + '" style="--rot:-6deg"><span class="fs-l">' + icon('user', 22) +
-      '<select data-age-sel aria-label="' + esc(T.f_age) + '">' + ageOptions(L) + '</select></span></label></li>');
-    if (ds.length >= 2) {
-      pills.push('<li><label class="fs-pill fs-sel tone-dist' + (state.dist !== 'all' ? ' on' : '') + '" style="--rot:8deg"><span class="fs-l">' + icon('map', 22) +
-        '<select data-dist-sel aria-label="' + esc(T.f_dist) + '">' + [{ id: 'all', label: T.dist_all }].concat(ds.map(function (d) { return { id: d.id, label: d[L] }; })).map(function (d) {
-          return '<option value="' + d.id + '"' + (state.dist === d.id ? ' selected' : '') + '>' + esc(d.label) + '</option>';
-        }).join('') + '</select></span></label></li>');
-    }
-    return '<div class="fs-head wrap"><span class="fs-title">' + esc(T.filters) + '</span>' +
-      '<button class="fs-reset linkish" data-action="reset-flags"' + (activeFlags() ? '' : ' hidden') + '>' + esc(T.fs_reset) + '</button>' +
-      '<button class="fs-x" data-action="sheet-close" aria-label="' + esc(T.close) + '"><span class="menu-line"></span><span class="menu-line"></span></button></div>' +
-      '<ul class="fs-list">' + pills.join('') + '</ul>' +
-      '<div class="fs-foot"><button class="fs-show" data-action="sheet-close" data-fs-show>' + esc(sheetShowText()) + '</button></div>';
-  }
-
-  function openSheet(from) {
-    var sh = document.getElementById('fsheet');
-    if (!sh) {
-      sh = document.createElement('div');
-      sh.id = 'fsheet';
-      sh.className = 'fsheet';
-      sh.setAttribute('role', 'dialog');
-      sh.setAttribute('aria-modal', 'true');
-      sh.addEventListener('click', function (e) { if (e.target === sh || e.target.classList.contains('fs-list')) closeSheet(); });
-      document.body.appendChild(sh);
-    }
-    clearTimeout(sheetTimer);
-    sh.setAttribute('aria-label', STR[state.lang].filters);
-    sh.innerHTML = sheetHTML();
-    // Задержка у каждого пузыря своя, с лёгким разбросом — чтобы не маршировали строем.
-    Array.prototype.forEach.call(sh.querySelectorAll('.fs-pill'), function (p, i) {
-      p.style.setProperty('--dl', Math.max(0, i * 0.12 + (Math.random() - 0.5) * 0.1).toFixed(3) + 's');
-    });
-    sh.classList.remove('closing');
-    sh.hidden = false;
-    sheetOpen = true;
-    sheetFrom = from || null;
-    document.documentElement.classList.add('sheet-open');
-    window.requestAnimationFrame(function () { sh.classList.add('open'); });
-    var first = sh.querySelector('.fs-pill');
-    if (first) first.focus({ preventScroll: true });
-    syncSheetBtn();
-  }
-
-  function closeSheet(now) {
-    var sh = document.getElementById('fsheet');
-    if (!sh || !sheetOpen) return;
-    sheetOpen = false;
-    document.documentElement.classList.remove('sheet-open');
-    sh.classList.remove('open');
-    if (now || (window.QOSYL_FX && window.QOSYL_FX.reduced)) { sh.hidden = true; }
-    else {
-      sh.classList.add('closing');
-      sheetTimer = setTimeout(function () { sh.hidden = true; sh.classList.remove('closing'); }, 240);
-    }
-    syncSheetBtn();
-    if (!now && sheetFrom && document.body.contains(sheetFrom)) sheetFrom.focus({ preventScroll: true });
-    else if (!now) { var b = document.querySelector('.fbtn'); if (b) b.focus({ preventScroll: true }); }
-  }
-
-  function syncSheetBtn() {
-    var b = document.querySelector('.fbtn');
-    if (b) b.setAttribute('aria-expanded', String(sheetOpen));
-  }
-
-  // Фильтр переключили — обновляем пузыри на месте, без повторной анимации.
-  function updateSheet() {
-    var sh = document.getElementById('fsheet');
-    if (!sh || !sheetOpen) return;
-    Array.prototype.forEach.call(sh.querySelectorAll('[data-action="flag"]'), function (b) {
-      b.setAttribute('aria-pressed', String(!!state[b.getAttribute('data-id')]));
-    });
-    var nb = sh.querySelector('[data-near]');
-    if (nb) {
-      var np = nearPillState();
-      nb.setAttribute('data-action', np.act);
-      nb.setAttribute('aria-pressed', String(np.on));
-      nb.disabled = !!np.wait;
-      nb.querySelector('[data-near-l]').textContent = np.label;
-    }
-    var sel = sh.querySelector('[data-dist-sel]');
-    if (sel) { sel.value = state.dist; sel.closest('.fs-sel').classList.toggle('on', state.dist !== 'all'); }
-    var asel = sh.querySelector('[data-age-sel]');
-    if (asel) { asel.value = String(state.age); asel.closest('.fs-sel').classList.toggle('on', !!state.age); }
-    sh.querySelector('.fs-reset').hidden = !activeFlags();
-    sh.querySelector('[data-fs-show]').textContent = sheetShowText();
+    return '<div class="cs-bar-in"><div class="filters">' + filtersBtnHTML(T) + '</div>' +
+      '<div class="cs-tools">' + add + viewsHTML(T) + '</div></div>' + fpanelHTML();
   }
 
   // Каталог целиком: своя тёмная шапка с названием, цифрами, поиском и плитками
@@ -2482,11 +2368,8 @@
   }
   // Перерисовываем только список и фильтры, чтобы страница не прыгала.
   function repaintList() {
-    // Каталог: панель над выдачей перерисовываем целиком (как до 23.12), на главной — только состояния.
-    var wrap = document.getElementById('dist-wrap');
-    if (wrap && wrap.querySelector('.cs-bar-in')) wrap.innerHTML = distRowHTML(); else syncBar();
+    syncBar();
     paintResults();
-    updateSheet();
     var hf = document.getElementById('hero-found');
     if (hf) hf.innerHTML = heroFoundHTML();
   }
@@ -2907,7 +2790,7 @@
   // (логотип, Instagram) и программы с фото. Фото меняются правкой одного файла.
   // Это платный раздел, поэтому «Реклама» стоит на каждой карточке и странице.
   // Программа сама пропадает после даты окончания.
-  var CAMPS = null, campsLoading = null, campFlip = false;
+  var CAMPS = null, campsLoading = null;
   function loadCamps() {
     if (campsLoading) return campsLoading;
     campsLoading = fetch('camps.json', { cache: 'no-cache' })
@@ -3065,7 +2948,7 @@
     // card_n — сколько фото листается на карточке (вместе с обложкой), по умолчанию 4.
     var shots = [{ src: p.cover, pos: p.cover_pos }].concat((p.photos || []).filter(function (x) { return x.src !== p.cover; }).slice(0, Math.max(0, (p.card_n || 4) - 1)));
     var tag = tr(p.tag, L) + (p.age ? ' · ' + T.cx_age.replace('{a}', p.age) : '');
-    return '<a class="cc" href="#/camps/' + esc(p.slug) + '" data-action="camp-open" data-id="' + esc(p.slug) + '" data-n="' + shots.length + '" aria-label="' + esc(T.cx_open + ': ' + tr(p.title, L)) + '">' +
+    return '<a class="cc" href="#/camps/' + esc(p.slug) + '" data-id="' + esc(p.slug) + '" data-n="' + shots.length + '" aria-label="' + esc(T.cx_open + ': ' + tr(p.title, L)) + '">' +
       '<span class="cc-ph">' + shots.map(function (s, i) {
         return '<img ' + (i ? 'data-src' : 'src') + '="' + esc(s.src) + '" alt="" decoding="async"' + (s.pos ? ' style="object-position:' + esc(s.pos) + '"' : '') + (i ? '' : ' class="on"') + '>';
       }).join('') + '</span>' +
@@ -3374,7 +3257,7 @@
     destroyMaps();
     stopCamps();
     if (FX) FX.reset();
-    if (changedPage) { fpOpen = false; closeSheet(true); } else updateSheet();
+    if (changedPage) fpOpen = false;
     renderChrome(r);
     syncNav(r);
     document.documentElement.setAttribute('data-screen', r.screen);
@@ -3411,9 +3294,6 @@
     mountChips(app);
     fitLogos(app);
     if (r.screen === 'camps') mountCamps(app);
-    // Открыли программу из карточки: страница доворачивается, как обратная сторона карточки.
-    if (r.screen === 'camp' && campFlip && changedPage) { var hero = app.querySelector('.cd-hero'); if (hero) hero.classList.add('flip-in'); }
-    if (changedPage) campFlip = false;
         mountFX(app, changedPage);
     watchBar(app);
 
@@ -3524,26 +3404,6 @@
         el._svT = setTimeout(function () { el.classList.remove('sv-go', 'sv-off'); }, 800);
         syncSavedNav();
         toast(on ? T5.fav_added_t : T5.fav_removed_t);
-        break;
-      }
-      case 'camp-open': {
-        // Карточка поворачивается ребром и чуть растёт, а новая страница
-        // доворачивается с другой стороны. Пока крутится — грузим главное фото.
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) break;
-        e.preventDefault();
-        var href = el.getAttribute('href'), cp = campBy(id);
-        var goCamp = function () { if (window.location.hash !== href) window.location.hash = href; };
-        if (!cp || (FX && FX.reduced) || !el.animate) { goCamp(); break; }
-        campFlip = true;
-        var pre = new Image();
-        pre.src = cp.hero || cp.cover;
-        var spin = el.animate([
-          { transform: 'perspective(1100px) rotateY(0deg) scale(1)', opacity: 1 },
-          { transform: 'perspective(1100px) rotateY(-88deg) scale(1.1)', opacity: .4 }
-        ], { duration: 380, easing: 'cubic-bezier(.55, 0, .8, .4)', fill: 'forwards' });
-        var went = false, once = function () { if (!went) { went = true; goCamp(); } };
-        Promise.all([spin.finished, pre.decode ? pre.decode().catch(function () {}) : null]).then(once, once);
-        setTimeout(once, 900);
         break;
       }
       case 'to-own': {
@@ -3709,12 +3569,6 @@
         state[id] = !state[id];
         state.shown = PAGE;
         repaintList();
-        break;
-      case 'sheet':
-        if (sheetOpen) closeSheet(); else openSheet(el);
-        break;
-      case 'sheet-close':
-        closeSheet();
         break;
       case 'fpanel':
         togglePanel();
@@ -3919,9 +3773,9 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       closeLightbox();
-      closeSheet();
-      // Esc внутри открытой панели фильтров закрывает её и возвращает фокус на «Фильтры».
-      if (fpOpen && document.activeElement && document.activeElement.closest('#fpanel')) togglePanel(false, true);
+      // Esc в открытой панели фильтров или на самой кнопке «Фильтры» закрывает панель
+      // и возвращает фокус на кнопку.
+      if (fpOpen && document.activeElement && document.activeElement.closest('#fpanel, .fbtn[aria-controls="fpanel"]')) togglePanel(false, true);
     }
   });
 

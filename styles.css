@@ -401,7 +401,7 @@ header.top .top-in { max-width: 1320px }
    Разбор 23.12: плитки направлений и три ряда чипов занимали пол-экрана, а цвет пропал.
    Теперь направления — одна строка цветных чипов (у каждого свой оттенок --h, выбранный
    залит цветом), а остальные фильтры выезжают по кнопке «Фильтры». Так — на главной и на
-   странице карты; каталог (#/catalog) с 23.12 снова с плитками и пузырями, как раньше. */
+   странице карты. В каталоге (#/catalog) направления — плитки, а панель та же (с 25.12). */
 .fbar { position: relative; margin: 0 0 14px }
 .fb-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "btn chips seg"; align-items: center; gap: 10px }
 .fb-row > .fbtn { grid-area: btn }
@@ -458,7 +458,9 @@ header.top .top-in { max-width: 1320px }
 /* Панель выезжает плавно: высота 0 → по содержимому (grid 0fr → 1fr), кнопки следом по очереди. */
 .fpanel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.22, 1, .36, 1) }
 .fpanel.open { grid-template-rows: 1fr }
-.fp-clip { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility 0s linear .6s }
+/* Скругление снизу — как у самой панели: иначе её тень, обрезанная прямыми углами,
+   оставляла под панелью светлую полоску (видно и на главной, и в каталоге). */
+.fp-clip { min-height: 0; overflow: hidden; visibility: hidden; border-radius: 0 0 22px 22px; transition: visibility 0s linear .6s }
 .fpanel.open .fp-clip { visibility: visible; transition-delay: 0s }
 .fp-in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 22px; background: rgb(255 255 255 / .86); box-shadow: 0 14px 34px -20px rgb(16 34 92 / .35) }
 .fp-in > * { opacity: 0; transform: translateY(-8px) scale(.96); transition: opacity .35s var(--out3), transform .35s var(--out3) }
@@ -491,7 +493,8 @@ header.top .top-in { max-width: 1320px }
    Фильтров немного, поэтому они в строку над выдачей, а не в боковой колонке.
    Своего фона у панели нет — никакой светлой полосы. На компьютере она
    прилипает под шапкой сайта, и тогда кнопки собираются в стеклянную
-   капсулу (класс stuck ставит app.js). */
+   капсулу (класс stuck ставит app.js). По «Фильтрам» под строкой выезжает
+   та же панель .fpanel, что на главной; прилипает вместе со строкой. */
 .cs-sent { height: 1px; margin-bottom: -1px }
 .cs-bar { position: relative; z-index: 600; margin: 0 }
 .cs-bar-in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px }
@@ -499,15 +502,21 @@ header.top .top-in { max-width: 1320px }
 @media (min-width: 760px) {
   .cs-bar { position: sticky; top: 70px; margin: 0 -7px }
   .cs-bar-in { padding: 6px; border-radius: 999px; transition: background-color .25s, box-shadow .25s, -webkit-backdrop-filter .25s, backdrop-filter .25s }
+  .cs-bar > .fpanel, .cs-bar > #near-note { margin: 0 7px }
+  .cs-bar.stuck .fp-in { background: rgb(255 255 255 / .94); -webkit-backdrop-filter: saturate(1.5) blur(14px); backdrop-filter: saturate(1.5) blur(14px) }
   .cs-bar.stuck .cs-bar-in { background: rgb(255 255 255 / .8); -webkit-backdrop-filter: saturate(1.5) blur(14px); backdrop-filter: saturate(1.5) blur(14px); box-shadow: inset 0 0 0 1px rgb(16 34 92 / .07), 0 14px 34px -14px rgb(16 34 92 / .35) }
 }
 @media (max-width: 759px) {
-  /* Телефон: «Фильтры» и «Список / Карта» в первой строке, «Добавить» — под ними. */
-  .cs-bar-in { display: grid; grid-template-columns: auto auto; justify-content: space-between; column-gap: 8px }
+  /* Телефон: «Фильтры» и «Список / Карта» в первой строке, под ними выезжает панель
+     фильтров, а «Добавить» — ещё ниже. */
+  .cs-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px }
+  .cs-bar-in, .cs-tools { display: contents }
+  .cs-bar .filters { grid-column: 1; grid-row: 1 }
   .cs-bar .seg button { padding: 0 11px }
-  .cs-tools { display: contents }
   .cs-tools .seg { grid-column: 2; grid-row: 1 }
-  .cs-tools .addbtn { grid-column: 1 / -1; justify-self: start }
+  .cs-bar > .fpanel { grid-column: 1 / -1; grid-row: 2 }
+  .cs-tools .addbtn { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin-top: 10px }
+  .cs-bar > #near-note { grid-column: 1 / -1; grid-row: 4 }
 }
 /* Узкие телефоны (до 389 px): подписи у цифр обрезались, а «Список / Карта» рядом с
    «Фильтрами» (особенно с цифрой) вылезал за край. На обычных телефонах всё как было. */
@@ -520,6 +529,11 @@ header.top .top-in { max-width: 1320px }
 @media (max-width: 359px) {
   .cs-bar .seg button { padding: 0 10px; font-size: 13px }
   .cs-bar .fbtn { gap: 7px; padding: 0 12px 0 11px; font-size: 13px }
+}
+/* Когда фильтры выбраны, у «Фильтров» появляется цифра, и на телефонах до 413 px кнопка
+   наезжала на «Список / Карта». Цифра встаёт на место стрелки: панель и так открыта. */
+@media (max-width: 413px) {
+  .cs-bar .fbtn.on .fbtn-chev { display: none }
 }
 /* «Добавить сообщество» — тёмная таблетка, как кнопка в шапке: для организаторов. */
 .addbtn { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 13px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 16px -6px rgb(14 21 48 / .5); transition: background .15s, scale .15s }
@@ -1109,11 +1123,9 @@ header.top .top-in { max-width: 1320px }
 .cs-bar .sel { padding-right: 26px }
 .cs-bar .sel::after { right: 11px }
 
-/* ---------- слой фильтров ----------
-   Как BubbleMenu из React Bits, но в цветах Qosyl. Кнопка «Фильтры» над
-   выдачей открывает матовый слой, и пузыри-кнопки выпрыгивают по очереди
-   (scale 0 → 1 с перелётом, задержка --dl у каждого своя), а подписи
-   выезжают снизу. На компьютере пузыри стоят с наклоном --rot, по три в ряд. */
+/* ---------- кнопка «Фильтры» ----------
+   Голубая таблетка; если выбран хоть один фильтр — залита синим и с цифрой.
+   По ней выезжает панель .fpanel (выше) — на главной и в каталоге одинаково. */
 .fbtn { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 14px; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--accent-bg); font-size: 14px; font-weight: 700; color: var(--accent-dk); box-shadow: 0 4px 14px rgb(47 107 255 / .18); transition: background .15s, color .15s, scale .15s }
 .fbtn:hover { background: #E2ECFF }
 .fbtn:active { scale: .96 }
@@ -1122,66 +1134,6 @@ header.top .top-in { max-width: 1320px }
 .fbtn .menu-line { display: block; width: 16px; height: 2px; border-radius: 2px; background: currentColor }
 .fbtn .menu-line.short { width: 10px }
 .fbtn-n { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #fff; color: var(--accent-dk); font-size: 12.5px; font-weight: 800 }
-
-html.sheet-open { overflow: hidden }
-.fsheet { position: fixed; inset: 0; z-index: 1200; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 26px; overflow-y: auto; overscroll-behavior: contain; padding: 84px 0 28px;
-  background: rgb(245 247 252 / .88); -webkit-backdrop-filter: saturate(1.3) blur(18px); backdrop-filter: saturate(1.3) blur(18px); opacity: 0; transition: opacity .22s ease }
-.fsheet.open { opacity: 1 }
-.fsheet.closing { opacity: 0; transition-delay: .08s }
-.fs-head { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 14px; min-height: 76px }
-.fs-title { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.035em; color: var(--ink) }
-.fs-reset { margin-left: auto }
-.fs-x { position: relative; flex: none; display: grid; place-items: center; width: 52px; height: 52px; margin-left: auto; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 4px 16px rgb(16 34 92 / .14) }
-.fs-reset:not([hidden]) + .fs-x { margin-left: 4px }
-.fs-x .menu-line { position: absolute; width: 22px; height: 2px; border-radius: 2px; background: var(--ink); transition: transform .3s ease }
-.fs-x .menu-line:first-child { transform: translateY(-4px) }
-.fs-x .menu-line:last-child { transform: translateY(4px) }
-.fsheet.open .fs-x .menu-line:first-child { transform: rotate(45deg) }
-.fsheet.open .fs-x .menu-line:last-child { transform: rotate(-45deg) }
-
-.fs-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 0; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 18px; list-style: none }
-.fs-list li { display: flex; flex: 0 0 100%; min-width: 0; justify-content: center }
-.fs-pill { --hb: var(--chip); --hc: var(--navy); --on: var(--navy);
-  position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-width: 0; min-height: 76px; padding: 0 28px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff;
-  font-family: var(--display); font-weight: 600; font-size: clamp(19px, 2.3vw, 30px); letter-spacing: -0.03em; color: var(--ink); text-align: center;
-  box-shadow: 0 4px 14px rgb(16 34 92 / .1); cursor: pointer; transition: background .3s ease, color .3s ease, border-color .3s ease, scale .3s ease }
-.fs-pill:hover { scale: 1.06; background: var(--hb); border-color: var(--hb); color: var(--hc) }
-.fs-pill:active { scale: .94 }
-.fs-pill[disabled] { cursor: progress; opacity: .7 }
-.fs-pill[aria-pressed="true"], .fs-sel.on { background: var(--on); border-color: var(--on); color: #fff }
-.fs-pill[aria-pressed="true"] .fs-l::after { content: "✓"; margin-left: .35em; font-size: .8em }
-.fs-l { display: inline-flex; align-items: center; justify-content: center; gap: .4em; min-width: 0; line-height: 1.2 }
-.fs-l .ic-svg { width: .9em; height: .9em }
-.tone-free, .tone-ok { --hb: var(--ok-bg); --hc: var(--ok); --on: var(--ok) }
-.tone-beg { --hb: var(--accent-bg); --hc: var(--accent-dk); --on: var(--accent) }
-.fs-sel select { -webkit-appearance: none; appearance: none; min-width: 0; max-width: 100%; padding: 0 1.1em 0 0; border: 0; outline: none; background: transparent; font: inherit; letter-spacing: inherit; color: inherit; text-overflow: ellipsis; cursor: pointer;
-  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: right .35em center, right .05em center; background-size: .3em .3em; background-repeat: no-repeat }
-.fs-sel select option { color: var(--ink); font-family: "Golos Text", system-ui, sans-serif; font-size: 16px }
-.fs-sel:focus-within { outline: 2.5px solid var(--accent); outline-offset: 3px }
-.fs-foot { display: flex; justify-content: center; padding: 0 18px }
-.fs-show { min-height: 56px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font-size: 16px; font-weight: 700; box-shadow: 0 12px 30px rgb(47 107 255 / .35); transition: background .15s }
-.fs-show:hover { background: var(--accent-dk) }
-
-@keyframes fs-pop { from { scale: 0 } to { scale: 1 } }
-@keyframes fs-lbl { from { opacity: 0; translate: 0 24px } to { opacity: 1; translate: 0 0 } }
-@keyframes fs-out { to { scale: 0 } }
-@keyframes fs-fade { from { opacity: 0; translate: 0 12px } }
-.fsheet.open .fs-pill { animation: fs-pop .5s cubic-bezier(.34, 1.56, .64, 1) var(--dl, 0s) backwards }
-.fsheet.open .fs-l { animation: fs-lbl .5s var(--out3) calc(var(--dl, 0s) + .05s) backwards }
-.fsheet.open .fs-show { animation: fs-fade .4s var(--out3) .45s backwards }
-.fsheet.closing .fs-pill { animation: fs-out .2s cubic-bezier(.55, .055, .675, .19) forwards }
-
-@media (min-width: 900px) {
-  .fs-list { gap: 8px 0; padding: 0 24px }
-  .fs-list li { flex: 0 0 calc(100% / 3); padding: 0 6px }
-  .fs-list li:nth-child(4):nth-last-child(2) { margin-left: calc(100% / 6) }
-  .fs-list li:nth-child(4):last-child { margin-left: calc(100% / 3) }
-  .fs-pill { min-height: 132px; rotate: var(--rot, 0deg) }
-  .fs-title { font-size: 26px }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fsheet, .fsheet.open .fs-pill, .fsheet.open .fs-l, .fsheet.open .fs-show, .fsheet.closing .fs-pill { animation: none; transition: none }
-}
 
 /* ---------- меню разделов ----------
    Как PillNav из React Bits, в цветах Qosyl. У каждого раздела своя белая
@@ -1545,11 +1497,9 @@ b.cx-logo { height: auto; font-size: 22px; font-weight: 700 }
 .cc-txt > :nth-child(2) { --j: 1 } .cc-txt > :nth-child(3) { --j: 2 } .cc-txt > :nth-child(4) { --j: 3 } .cc-txt > :nth-child(5) { --j: 4 }
 .js-reveal [data-items] > .cc:not(.done) .cc-txt > * { transition-delay: calc(.2s + var(--j, 0) * 70ms) }
 
-/* Страница программы: «обратная сторона» карточки */
+/* Страница программы */
 .cd { color: #fff; background: var(--night); padding-bottom: 72px }
-.cd-hero { position: relative; display: flex; min-height: min(80vh, 680px); overflow: hidden; background: #0B1230; transform-origin: 50% 40% }
-.cd-hero.flip-in { animation: cdFlip .62s cubic-bezier(.2, .75, .25, 1) both }
-@keyframes cdFlip { from { transform: perspective(1200px) rotateY(80deg) scale(1.05); opacity: .35 } to { transform: none; opacity: 1 } }
+.cd-hero { position: relative; display: flex; min-height: min(80vh, 680px); overflow: hidden; background: #0B1230 }
 .cd-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
 .cd-hero::after { content: ""; position: absolute; inset: 0;
   background: linear-gradient(90deg, rgb(8 12 30 / .88) 0%, rgb(8 12 30 / .55) 48%, rgb(8 12 30 / .08) 82%), linear-gradient(0deg, rgb(11 18 48 / .75) 0%, rgb(11 18 48 / 0) 34%) }
@@ -1695,7 +1645,6 @@ button.cd-b2 { background: none; font-family: inherit; cursor: pointer }
 @media (prefers-reduced-motion: reduce) {
   .cc-ph img, .cc, .cc-go, .cd-hl img { transition: none }
   .cc-bars i.run::after { animation: none; transform: scaleX(1) }
-  .cd-hero.flip-in { animation: none }
 }
 
 /* Метка «Новое!» над пунктом «Лагеря» в меню и жёлтая плитка в кольце на главной */

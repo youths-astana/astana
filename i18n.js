@@ -650,9 +650,9 @@ Object.assign(STR.en, {
 });
 
 // Слой фильтров (кнопка «Фильтры» над выдачей).
-Object.assign(STR.ru, { filters: 'Фильтры', fs_show: 'Показать {n}', fs_none: 'Ничего не нашлось — сними пару фильтров', fs_reset: 'Сбросить' });
-Object.assign(STR.kz, { filters: 'Сүзгілер', fs_show: 'Көрсету: {n}', fs_none: 'Ештеңе табылмады — бірнеше сүзгіні алып таста', fs_reset: 'Тазалау' });
-Object.assign(STR.en, { filters: 'Filters', fs_show: 'Show {n}', fs_none: 'Nothing found — remove a filter or two', fs_reset: 'Reset' });
+Object.assign(STR.ru, { filters: 'Фильтры', fs_reset: 'Сбросить' });
+Object.assign(STR.kz, { filters: 'Сүзгілер', fs_reset: 'Тазалау' });
+Object.assign(STR.en, { filters: 'Filters', fs_reset: 'Reset' });
 
 // Меню разделов и страница «Конкурсы».
 Object.assign(STR.ru, {
