@@ -48,6 +48,9 @@ TYPES = {
     '.mp4': 'video/mp4', '.mov': 'video/quicktime', '.m4v': 'video/x-m4v', '.webm': 'video/webm',
     '.mpeg': 'video/mpeg', '.mpg': 'video/mpeg', '.avi': 'video/x-msvideo',
 }
+# Instagram Qosyl. Если в PostZen подключены и другие аккаунты, скрипт берёт этот,
+# а другой — только когда его назвали явно (--account, --any-account).
+QOSYL_IG = os.environ.get('POSTZEN_IG_USERNAME', 'qosyl.club').lstrip('@').lower()
 CAP_MAX = 2200   # подпись и первый комментарий в Instagram
 MEDIA_MAX = 10
 
@@ -173,16 +176,36 @@ def handle(acc):
     return '@' + (acc.get('username') or '?').lstrip('@')
 
 
+_ACCS = None
+
+
+def accounts_map():
+    """accountId → аккаунт (один запрос на запуск)."""
+    global _ACCS
+    if _ACCS is None:
+        _ACCS = {a['_id']: a for a in call('GET', '/v1/accounts', query={'platform': 'instagram'}).get('accounts', [])}
+    return _ACCS
+
+
+def is_qosyl(acc):
+    return (acc.get('username') or '').lstrip('@').lower() == QOSYL_IG
+
+
 def instagram_account(given):
+    """(id, ник) аккаунта для поста: названный явно, иначе только Instagram Qosyl."""
+    accs = accounts_map()
     if given:
-        return given
-    accs = call('GET', '/v1/accounts', query={'platform': 'instagram', 'status': 'connected'}).get('accounts', [])
-    if not accs:
+        a = accs.get(given) or next((x for x in accs.values() if x.get('providerAccountId') == given), None)
+        return given, handle(a) if a else given
+    ok = [a for a in accs.values() if a.get('status') == 'connected']
+    mine = [a for a in ok if is_qosyl(a)]
+    if mine:
+        return mine[0]['_id'], handle(mine[0])
+    if not ok:
         raise Fail('В PostZen нет подключённого Instagram. Ссылка для подключения: python3 _tools/postzen.py connect')
-    if len(accs) > 1:
-        raise Fail('Подключено несколько Instagram: %s. Укажи нужный через --account.'
-                   % ', '.join('%s (%s)' % (handle(a), a.get('_id')) for a in accs))
-    return accs[0]['_id']
+    raise Fail('@%s не подключён к PostZen, а другие аккаунты сам не беру. Подключены: %s. '
+               'Подключить: python3 _tools/postzen.py connect; другой аккаунт — только явно, через --account.'
+               % (QOSYL_IG, ', '.join('%s (%s)' % (handle(a), a['_id']) for a in ok)))
 
 
 def show_post(p, verbose=True):
@@ -192,7 +215,8 @@ def show_post(p, verbose=True):
         print('  подпись: %s' % ((c[:90] + '…') if len(c) > 90 else c or '—'))
         print('  медиа: %s' % len(p.get('mediaItems') or []))
         for t in p.get('platforms') or []:
-            line = '  %s %s: %s' % (t.get('platform'), t.get('accountId'), t.get('status') or '—')
+            acc = accounts_map().get(t.get('accountId')) if t.get('platform') == 'instagram' else None
+            line = '  %s %s: %s' % (t.get('platform'), handle(acc) if acc else t.get('accountId'), t.get('status') or '—')
             if t.get('platformPostUrl'):
                 line += '  ' + t['platformPostUrl']
             print(line)
@@ -288,7 +312,11 @@ def cmd_draft(a):
         settings['isAiGenerated'] = True
     if ptype == 'reel':
         settings['shareToFeed'] = not a.reel_only
-    account = '<accountId>' if a.dry_run and not a.account else instagram_account(a.account)
+    if a.dry_run and not a.account:
+        account, who = '<accountId>', '@' + QOSYL_IG
+    else:
+        account, who = instagram_account(a.account)
+    print('аккаунт: ' + who)
     for m in media:
         if not (m.startswith('https://') or os.path.isfile(m)):
             raise Fail('%s: нет такого файла, а ссылка должна начинаться с https://.' % m)
@@ -326,9 +354,23 @@ def need_yes(a, what):
         raise Fail('%s — только после явного «да» Дамира на этот пост. Тогда добавь --yes.' % what)
 
 
+def check_target(a):
+    """Пост должен идти в Instagram Qosyl, если другой аккаунт не разрешили явно."""
+    if a.any_account:
+        return
+    p = call('GET', '/v1/posts/' + urllib.parse.quote(a.id)).get('post', {})
+    accs = accounts_map()
+    other = [t.get('accountId') for t in p.get('platforms') or []
+             if t.get('platform') == 'instagram' and not (accs.get(t.get('accountId')) and is_qosyl(accs[t['accountId']]))]
+    if other:
+        raise Fail('Пост идёт не в @%s, а в %s. Если так и задумано и Дамир сказал «да» именно на этот аккаунт, '
+                   'добавь --any-account.' % (QOSYL_IG, ', '.join(handle(accs[i]) if i in accs else str(i) for i in other)))
+
+
 def cmd_schedule(a):
     need_yes(a, 'Расписание')
     at = parse_at(a.at)
+    check_target(a)
     j = call('PUT', '/v1/posts/' + urllib.parse.quote(a.id), {'scheduledFor': at, 'timezone': 'Asia/Almaty'})
     print(j.get('message') or 'Готово')
     for w in j.get('warnings') or []:
@@ -342,6 +384,7 @@ def cmd_schedule(a):
 
 def cmd_publish(a):
     need_yes(a, 'Публикация')
+    check_target(a)
     j = call('PUT', '/v1/posts/' + urllib.parse.quote(a.id), {'publishNow': True})
     print(j.get('message') or 'Отправлено')
     for w in j.get('warnings') or []:
@@ -417,7 +460,7 @@ def main(argv=None):
     s.add_argument('--first-comment', help='первый комментарий')
     s.add_argument('--ai', action='store_true', help='пометка Instagram «сделано с ИИ»')
     s.add_argument('--reel-only', action='store_true', help='рилс не показывать в ленте профиля')
-    s.add_argument('--account', help='id аккаунта PostZen (по умолчанию единственный Instagram)')
+    s.add_argument('--account', help='id аккаунта PostZen (по умолчанию Instagram Qosyl)')
     s.add_argument('--title', help='внутреннее название в PostZen')
     s.add_argument('--request-id', help='ключ идемпотентности (по умолчанию — хеш поста)')
     s.add_argument('--dry-run', action='store_true', help='показать запрос и ничего не отправлять')
@@ -426,10 +469,12 @@ def main(argv=None):
     s.add_argument('id')
     s.add_argument('--at', required=True, help='"ГГГГ-ММ-ДД ЧЧ:ММ" по Астане или ISO со сдвигом')
     s.add_argument('--yes', action='store_true', help='Дамир сказал «да» на этот пост')
+    s.add_argument('--any-account', action='store_true', help='разрешить Instagram не Qosyl (только по просьбе Дамира)')
     s.set_defaults(fn=cmd_schedule)
     s = sub.add_parser('publish', help='опубликовать черновик сейчас (после «да»)')
     s.add_argument('id')
     s.add_argument('--yes', action='store_true', help='Дамир сказал «да» на этот пост')
+    s.add_argument('--any-account', action='store_true', help='разрешить Instagram не Qosyl (только по просьбе Дамира)')
     s.set_defaults(fn=cmd_publish)
     s = sub.add_parser('post', help='статус поста по площадкам')
     s.add_argument('id')
