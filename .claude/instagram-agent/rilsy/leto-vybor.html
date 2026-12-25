@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0B1230 }
+  * { box-sizing: border-box }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Golos Text", system-ui, sans-serif; color: #fff;
+    background: radial-gradient(900px 700px at 85% 10%, rgb(255 210 63 / .16), transparent 70%),
+                radial-gradient(900px 700px at 0% 100%, rgb(47 107 255 / .3), transparent 70%),
+                linear-gradient(165deg, #10225C 0%, #0B1230 100%) }
+  .abs { position: absolute; will-change: transform, opacity }
+  .y { color: #FFD23F }
+  #ad { left: 60px; top: 150px; z-index: 20; padding: 12px 22px; border-radius: 999px; background: rgb(11 18 48 / .55);
+    border: 1.5px solid rgb(255 255 255 / .25); font: 500 30px/1 "Golos Text", sans-serif; color: rgb(255 255 255 / .9) }
+  /* 1. крючок */
+  #hook { left: 70px; right: 70px; top: 250px; z-index: 3 }
+  #hook .k { font: 700 62px/1 Unbounded, sans-serif; letter-spacing: -0.03em; color: #FFD23F }
+  #hook h1 { margin: 18px 0 0; font: 700 98px/1.04 Unbounded, sans-serif; letter-spacing: -0.045em }
+  .strip { top: 640px; width: 300px; height: 860px; border-radius: 36px; overflow: hidden; z-index: 2; border: 4px solid rgb(255 255 255 / .9);
+    box-shadow: 0 40px 80px -20px rgb(0 0 0 / .6) }
+  .strip img { position: absolute; left: 50%; top: 50%; height: 100%; transform: translate(-50%, -50%) }
+  .strip .n { position: absolute; left: 20px; top: 20px; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; background: #FFD23F; color: #0B1230; font: 700 50px/1 Unbounded, sans-serif }
+  .strip b { position: absolute; left: 0; right: 0; bottom: 0; padding: 90px 20px 24px; font: 700 42px/1 Unbounded, sans-serif; letter-spacing: -0.03em;
+    background: linear-gradient(180deg, transparent, rgb(0 0 0 / .7)) }
+  /* 2. страны */
+  .scene { left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; z-index: 5 }
+  .scene img.bg { position: absolute; left: 50%; top: 50%; will-change: transform }
+  .scene img.blur { filter: blur(28px) brightness(.7) saturate(1.2) }
+  .scene .shade { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgb(0 0 0 / .45) 0%, rgb(0 0 0 / 0) 22%, rgb(0 0 0 / 0) 40%, rgb(8 14 40 / .85) 60%, rgb(8 14 40 / .94) 100%) }
+  .pc { position: absolute; left: 60px; top: 300px; width: 960px; height: 585px; border-radius: 40px; overflow: hidden;
+    border: 5px solid rgb(255 255 255 / .9); box-shadow: 0 50px 100px -30px rgb(0 0 0 / .7) }
+  .pc img { position: absolute; left: 0; top: 0; width: 960px; height: 585px; transform-origin: 60% 60% }
+  .txt { position: absolute; left: 80px; right: 140px; top: 1000px }
+  .txt .num { display: inline-grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: #FFD23F; color: #0B1230; font: 700 56px/1 Unbounded, sans-serif }
+  .txt h2 { margin: 18px 0 0; font: 700 124px/1 Unbounded, sans-serif; letter-spacing: -0.045em }
+  .txt .w { margin-top: 20px; font: 600 40px/1.25 "Golos Text", sans-serif }
+  .txt .chips { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px }
+  .txt .chips span { padding: 14px 24px; border-radius: 999px; background: rgb(255 255 255 / .16); border: 1.5px solid rgb(255 255 255 / .3); font: 600 36px/1 "Golos Text", sans-serif }
+  .txt .price { display: inline-block; margin-top: 26px; padding: 16px 26px; border-radius: 18px; background: #FFD23F; color: #0B1230; font: 700 42px/1 "Golos Text", sans-serif }
+  .txt .price small { font: 600 32px/1 "Golos Text", sans-serif; opacity: .75 }
+  /* 3. финал */
+  #end { left: 80px; right: 80px; top: 460px; z-index: 8 }
+  #end .k { font: 600 62px/1.1 Unbounded, sans-serif; letter-spacing: -0.03em }
+  #end .big { margin-top: 14px; font: 700 124px/1 Unbounded, sans-serif; letter-spacing: -0.05em; color: #FFD23F; white-space: nowrap }
+  #end p { margin: 46px 0 0; max-width: 860px; font: 500 44px/1.3 "Golos Text", sans-serif; color: #D5DDF7 }
+  #end .u { margin-top: 60px; display: inline-flex; align-items: center; gap: 22px; padding: 26px 38px; border-radius: 28px; background: #fff; color: #0B1230;
+    font: 700 62px/1 Unbounded, sans-serif; letter-spacing: -0.035em }
+  #end .u span { font: 700 44px/1 "Golos Text", sans-serif; color: #1B52DA; letter-spacing: 0 }
+</style></head>
+<body><div id="stage">
+  <div id="ad" class="abs">Реклама · организатор StudyMe</div>
+
+  <div id="hook" class="abs"><div class="k">Лето 2027</div><h1>Япония, Европа<br>или Англия?</h1></div>
+  <div class="strip abs" id="k1"><img src="../../../photos/camps/japan-pagoda.jpg"><span class="n">1</span><b>Япония</b></div>
+  <div class="strip abs" id="k2"><img src="../../../photos/camps/europe-alps.jpg"><span class="n">2</span><b>Европа</b></div>
+  <div class="strip abs" id="k3"><img src="england-campus-top.jpg" style="left: 62%"><span class="n">3</span><b>Англия</b></div>
+
+  <div class="scene abs" id="s1"><img class="bg" src="../../../photos/camps/japan-pagoda.jpg" data-w="960" data-h="1280" data-fy="0.42"><div class="shade"></div>
+    <div class="txt"><span class="num">1</span><h2>Япония</h2><div class="w">Токио · Фудзи · Киото · Нара · Осака</div>
+      <div class="chips"><span>2–15 июля</span><span>14 дней</span><span>13–17 лет</span></div>
+      <div class="price">$3 800 <small>без перелёта</small></div></div></div>
+  <div class="scene abs" id="s2"><img class="bg" src="../../../photos/camps/europe-alps.jpg" data-w="851" data-h="1280" data-fy="0.4"><div class="shade"></div>
+    <div class="txt"><span class="num">2</span><h2>Европа</h2><div class="w">Живём в Праге, 6 стран — от Вены до Диснейленда</div>
+      <div class="chips"><span>3–23 июля</span><span>21 день</span><span>11–20 лет</span></div>
+      <div class="price">€3 600 <small>без перелёта</small></div></div></div>
+  <div class="scene abs" id="s3"><img class="bg blur" src="england-campus-top.jpg" data-w="960" data-h="585" data-fy="0.5"><div class="shade"></div><div class="pc"><img src="england-campus-top.jpg"></div>
+    <div class="txt"><span class="num">3</span><h2>Англия</h2><div class="w">Кампус University of Surrey, Лондон и Оксфорд</div>
+      <div class="chips"><span>3–17 августа</span><span>15 дней</span></div>
+      <div class="price">£2 990 <small>без перелёта</small></div></div></div>
+
+  <div id="end" class="abs">
+    <div class="k">Пиши в комментах:</div>
+    <div class="big">1, 2 или 3?</div>
+    <p>Маршрут по дням, что входит в цену и WhatsApp организатора — на сайте</p>
+    <div class="u">qosyl.club <span>→ Лагеря</span></div>
+  </div>
+</div>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var easeOut = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var p = function (t, a, b) { return clamp((t - a) / (b - a)); };
+  function env(t, a, b, fi, fo) { if (t < a || t > b) return 0; return Math.min(clamp((t - a) / fi), clamp((b - t) / fo)); }
+  function kb(img, k, drift) {
+    var w = +img.dataset.w, h = +img.dataset.h, fy = +img.dataset.fy;
+    var s = Math.max(1080 / w, 1920 / h) * (1.02 + .08 * k);
+    img.style.width = w + 'px'; img.style.height = h + 'px';
+    var dy = (0.5 - fy) * h * s * .35;
+    img.style.transform = 'translate(-50%, -50%) translate(' + (drift * (k - .5) * 60) + 'px,' + dy + 'px) scale(' + s + ')';
+  }
+  var T1 = 2.7, S = [['s1', 2.45, 4.75, 1], ['s2', 4.55, 6.85, -1], ['s3', 6.65, 8.95, 1]], T2 = 8.85;
+  window.seek = function (t) {
+    // 1. Крючок целиком на первом кадре; полосы с фото плывут навстречу друг другу.
+    var io = 1 - p(t, T1 - .3, T1);
+    $('hook').style.opacity = io;
+    [['k1', 60, 1], ['k2', 390, -1], ['k3', 720, 1]].forEach(function (c, i) {
+      var el = $(c[0]);
+      el.style.left = c[1] + 'px';
+      el.style.opacity = io;
+      el.style.transform = 'translateY(' + (c[2] * 28 * Math.sin(t * 1.6 + i)) + 'px) rotate(' + (c[2] * -1.2) + 'deg)';
+      el.querySelector('img').style.transform = 'translate(-50%, -50%) scale(' + (1 + .05 * t) + ')';
+    });
+    S.forEach(function (sc) {
+      var el = $(sc[0]), o = env(t, sc[1], sc[2], .35, .35);
+      el.style.opacity = o;
+      if (o <= 0) return;
+      kb(el.querySelector('img.bg'), p(t, sc[1], sc[2]), sc[3]);
+      var pc = el.querySelector('.pc');
+      if (pc) { var kk = easeOut(p(t, sc[1], sc[1] + .6)); pc.style.transform = 'translateY(' + (60 * (1 - kk)) + 'px) rotate(' + (-1.5 * kk) + 'deg)'; pc.querySelector('img').style.transform = 'scale(' + (1 + .07 * p(t, sc[1], sc[2])) + ')'; }
+      var tx = el.querySelector('.txt'), k = easeOut(p(t, sc[1] + .15, sc[1] + .7));
+      tx.style.opacity = k; tx.style.transform = 'translateY(' + (50 * (1 - k)) + 'px)';
+    });
+    var eo = easeOut(p(t, T2, T2 + .5));
+    $('end').style.opacity = eo;
+    $('end').style.transform = 'translateY(' + (40 * (1 - eo)) + 'px)';
+    var big = $('end').querySelector('.big'), kb2 = easeOut(p(t, T2 + .25, T2 + .75));
+    big.style.transform = 'scale(' + (.85 + .15 * kb2) + ')'; big.style.transformOrigin = '0 50%'; big.style.opacity = kb2;
+    var u = $('end').querySelector('.u'), ku = easeOut(p(t, T2 + 1.1, T2 + 1.6));
+    u.style.opacity = ku; u.style.transform = 'scale(' + (.92 + .08 * ku) + ')';
+  };
+  window.seek(0);
+</script>
+</body></html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0B1230 }
+  * { box-sizing: border-box }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Golos Text", system-ui, sans-serif; color: #fff;
+    background: radial-gradient(1000px 800px at 100% 0%, rgb(52 199 123 / .22), transparent 70%),
+                radial-gradient(900px 800px at 0% 100%, rgb(47 107 255 / .3), transparent 70%),
+                linear-gradient(165deg, #0F2A57 0%, #0B1230 100%) }
+  .abs { position: absolute; will-change: transform, opacity }
+  .y { color: #FFD23F }
+  .eb { font: 600 34px/1 "Golos Text", sans-serif; letter-spacing: .22em; text-transform: uppercase; color: rgb(255 255 255 / .72) }
+  /* 1. крючок */
+  #hook { left: 84px; right: 84px; top: 170px }
+  #hook .zero { margin-top: 10px; font: 700 330px/1 Unbounded, sans-serif; letter-spacing: -0.06em; color: #FFD23F; white-space: nowrap }
+  #hook .zero small { font: 700 250px/1 "Golos Text", sans-serif; letter-spacing: 0 }
+  #hook h1 { margin: 10px 0 0; font: 700 84px/1.06 Unbounded, sans-serif; letter-spacing: -0.045em }
+  #hook p { margin: 30px 0 0; font: 500 48px/1.3 "Golos Text", sans-serif; color: #D5DDF7 }
+  #hook p b { color: #FFD23F; font-weight: 700 }
+  .chip { position: absolute; padding: 18px 30px; border-radius: 999px; background: rgb(255 255 255 / .1); border: 2px solid rgb(255 255 255 / .22);
+    font: 600 38px/1 "Golos Text", sans-serif; white-space: nowrap; will-change: transform, opacity }
+  /* 2. список */
+  #list { left: 70px; top: 170px; width: 900px }
+  #list .eb { margin-bottom: 30px }
+  .row { display: flex; align-items: center; gap: 24px; height: 150px; margin-bottom: 16px; padding: 0 24px; border-radius: 28px; background: rgb(255 255 255 / .08); border: 2px solid rgb(255 255 255 / .13); will-change: transform, opacity }
+  .row .ic { flex: none; width: 92px; height: 92px; border-radius: 24px; display: grid; place-items: center; background: oklch(0.86 0.09 var(--h)); color: oklch(0.32 0.1 var(--h)) }
+  .row .tx { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 8px }
+  .row .tx b { font: 700 38px/1.1 "Golos Text", sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  .row .tx span { font: 500 29px/1.2 "Golos Text", sans-serif; color: #C9D3F5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  .row .tx i { align-self: flex-start; font-style: normal; padding: 7px 14px; border-radius: 999px; background: rgb(52 199 123 / .22); color: #7BE3A8; font: 600 26px/1 "Golos Text", sans-serif }
+  #more { left: 70px; top: 1384px; font: 700 52px/1 Unbounded, sans-serif; letter-spacing: -0.03em }
+  /* 3. финал */
+  #end { left: 84px; right: 84px; top: 170px }
+  #end h2 { margin: 0; font: 700 92px/1.04 Unbounded, sans-serif; letter-spacing: -0.045em }
+  #end p { margin: 26px 0 0; font: 500 42px/1.3 "Golos Text", sans-serif; color: #D5DDF7 }
+  #shot { left: 70px; top: 700px; width: 940px; height: 300px; border-radius: 36px; overflow: hidden; border: 5px solid rgb(255 255 255 / .9); box-shadow: 0 50px 100px -30px rgb(0 0 0 / .75); background: #12205A }
+  #shot img { position: absolute; left: -38px; top: -745px; width: 1000px }
+  #ring { left: 0; top: 0; width: 300px; height: 230px; border-radius: 36px; border: 8px solid #FFD23F; box-shadow: 0 0 0 10px rgb(255 210 63 / .25) }
+  #url { left: 50%; top: 1170px; display: inline-flex; align-items: center; gap: 22px; padding: 26px 40px; border-radius: 30px; background: #fff; color: #0B1230;
+    font: 700 60px/1 Unbounded, sans-serif; letter-spacing: -0.035em; white-space: nowrap }
+  #url span { font: 700 42px/1 "Golos Text", sans-serif; color: #1B52DA; letter-spacing: 0 }
+</style></head>
+<body><div id="stage">
+  <div id="hook" class="abs">
+    <div class="eb">Астана · 12–18 лет</div>
+    <div class="zero">0 <small>₸</small></div>
+    <h1>за секции<br>и кружки</h1>
+    <p>Бесплатные места есть. На qosyl.club их собрано <b>20</b></p>
+  </div>
+  <div id="chips"></div>
+
+  <div id="list" class="abs"><div class="eb">Например</div></div>
+  <div id="more" class="abs">+ ещё <span class="y">13</span> в каталоге</div>
+
+  <div id="end" class="abs"><h2>Все 20 —<br><span class="y">на qosyl.club</span></h2><p>Каталог → Фильтры → «Бесплатно»</p></div>
+  <div id="shot" class="abs"><img src="ui-catalog-free.png"></div>
+  <div id="ring" class="abs"></div>
+  <div id="url" class="abs">qosyl.club <span>→ Каталог</span></div>
+</div>
+<script>
+  var IC = {
+    eng: '<rect x="5" y="8.5" width="14" height="10.5" rx="3"/><path d="M12 5.2v3.3M9 19v1.5M15 19v1.5"/><circle cx="12" cy="4.2" r="1"/>',
+    sport: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M3.5 12h17M6.2 5.8c2 1.7 3.1 3.8 3.1 6.2s-1.1 4.5-3.1 6.2M17.8 5.8c-2 1.7-3.1 3.8-3.1 6.2s1.1 4.5 3.1 6.2"/>',
+    stem: '<path d="M9.5 3.5h5M10.5 3.5V9l-4.9 8.6a2 2 0 0 0 1.8 2.9h9.2a2 2 0 0 0 1.8-2.9L13.5 9V3.5"/><path d="M7.6 14.5h8.8"/>',
+    debate: '<path d="M4 6.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9.5L6 16.5v-3a2 2 0 0 1-2-2z"/><path d="M16 9h2a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v2.5L15 18h-3.5a2 2 0 0 1-2-2v-.5"/>',
+    lang: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5s1.2-6.1 3.6-8.5z"/>',
+    vol: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>'
+  };
+  var HUE = { eng: 250, sport: 148, stem: 212, debate: 20, lang: 318, vol: 174 };
+  // Только сообщества из communities.json с ценой «Бесплатно…» — как на сайте.
+  var ROWS = [
+    ['eng', 'Дворец школьников им. аль-Фараби', 'От робототехники и астрономии до бокса', 'бесплатно по госзаказу · 6–18'],
+    ['eng', 'Центр технического творчества', 'Робототехника, ракетомоделирование, 3D', 'бесплатно по госзаказу · 6–18'],
+    ['sport', 'Центр «Өркен»', 'Футбол, волейбол, таэквондо, қазақ күресі', 'бесплатно по госзаказу · 6–18'],
+    ['stem', 'Комплекс «Tanym»', 'Беспилотники, программирование, кино', 'бесплатно по госзаказу · 6–18'],
+    ['debate', 'Школьные дебатные клубы', 'Клуб есть почти в каждой школе', 'бесплатно — в своей школе · 12–18'],
+    ['lang', 'American Corner & Maker Space', 'Разговорные клубы на английском, 3D-принтер', 'бесплатно'],
+    ['vol', 'QazVolunteer', 'Волонтёрские проекты страны в одном месте', 'бесплатно · 14+']
+  ];
+  document.getElementById('list').insertAdjacentHTML('beforeend', ROWS.map(function (r) {
+    return '<div class="row" style="--h:' + HUE[r[0]] + '"><span class="ic"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + IC[r[0]] + '</svg></span>' +
+      '<div class="tx"><b>' + r[1] + '</b><span>' + r[2] + '</span><i>' + r[3] + '</i></div></div>';
+  }).join(''));
+  // Облако занятий — из описаний тех же сообществ.
+  var CH = [['Футбол', 84, 1180], ['Робототехника', 330, 1160], ['Дебаты', 150, 1310], ['Домбыра', 430, 1300], ['Бокс', 720, 1320],
+            ['Волонтёрство', 84, 1450], ['Шахматы', 500, 1440], ['Английский', 200, 1590], ['3D', 590, 1580], ['Плавание', 730, 1600]];
+  document.getElementById('chips').innerHTML = CH.map(function (c, i) { return '<span class="chip" data-i="' + i + '" style="left:' + c[1] + 'px;top:' + c[2] + 'px">' + c[0] + '</span>'; }).join('');
+
+  var $ = function (id) { return document.getElementById(id); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var easeOut = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var p = function (t, a, b) { return clamp((t - a) / (b - a)); };
+  var T1 = 2.7, T2 = 8.9;
+  window.seek = function (t) {
+    // 1. Крючок целиком на первом кадре; «0 ₸» дышит, занятия плывут вверх.
+    var ho = 1 - p(t, T1 - .25, T1);
+    $('hook').style.opacity = ho;
+    $('hook').querySelector('.zero').style.transform = 'scale(' + (1 + .04 * Math.sin(t * 3)) + ')';
+    $('hook').querySelector('.zero').style.transformOrigin = '0 60%';
+    [].forEach.call(document.querySelectorAll('.chip'), function (c, i) {
+      var sp = 22 + (i % 3) * 10;
+      c.style.opacity = ho * (0.55 + .45 * ((i + 1) % 2));
+      c.style.transform = 'translate(' + (14 * Math.sin(t * 1.3 + i)) + 'px,' + (-sp * t) + 'px) rotate(' + ((i % 2 ? 1 : -1) * (3 + i % 3)) + 'deg)';
+    });
+    // 2. Список: строки по одной.
+    var lo = p(t, T1 - .1, T1 + .3) * (1 - p(t, T2 - .25, T2));
+    $('list').style.opacity = lo; $('more').style.opacity = lo * easeOut(p(t, T1 + .35 + 7 * .7, T1 + .8 + 7 * .7));
+    $('more').style.transform = 'scale(' + (.9 + .1 * easeOut(p(t, T1 + .35 + 7 * .7, T1 + .8 + 7 * .7))) + ')';
+    [].forEach.call(document.querySelectorAll('.row'), function (r, i) {
+      var k = easeOut(p(t, T1 + .3 + i * .7, T1 + .85 + i * .7));
+      r.style.opacity = k;
+      r.style.transform = 'translateY(' + (60 * (1 - k)) + 'px)';
+    });
+    // 3. Финал: цифры с сайта, «20 бесплатно» в рамке.
+    var eo = easeOut(p(t, T2, T2 + .5));
+    $('end').style.opacity = eo;
+    $('end').style.transform = 'translateY(' + (40 * (1 - eo)) + 'px)';
+    var so = easeOut(p(t, T2 + .2, T2 + .8));
+    $('shot').style.opacity = so;
+    $('shot').style.transform = 'translateY(' + (100 * (1 - so)) + 'px)';
+    // плитка «20 бесплатно» на снимке: x 418–752, y 912–1148 (пиксели снимка), масштаб 1000/1170
+    var s = 1000 / 1170, rx = 70 + 5 - 38 + 418 * s - 12, ry = 700 + 5 - 745 + 912 * s - 12;
+    var ro = p(t, T2 + .9, T2 + 1.2), pulse = (Math.sin((t - T2) * 7) + 1) / 2;
+    $('ring').style.width = (334 * s + 24) + 'px'; $('ring').style.height = (236 * s + 24) + 'px';
+    $('ring').style.opacity = ro;
+    $('ring').style.transform = 'translate(' + rx + 'px,' + (ry + 100 * (1 - so)) + 'px) scale(' + (0.97 + .05 * pulse) + ')';
+    var uo = easeOut(p(t, T2 + 1.3, T2 + 1.8));
+    $('url').style.opacity = uo;
+    $('url').style.transform = 'translateX(-50%) scale(' + (.92 + .08 * uo) + ')';
+  };
+  window.seek(0);
+</script>
+</body></html>

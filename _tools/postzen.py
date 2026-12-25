@@ -187,6 +187,14 @@ def accounts_map():
     return _ACCS
 
 
+def target(t):
+    """(id, аккаунт) площадки поста. В ответах API accountId — объект аккаунта, в запросах — строка."""
+    a = t.get('accountId')
+    if isinstance(a, dict):
+        return a.get('_id'), a
+    return a, accounts_map().get(a)
+
+
 def is_qosyl(acc):
     return (acc.get('username') or '').lstrip('@').lower() == QOSYL_IG
 
@@ -215,8 +223,8 @@ def show_post(p, verbose=True):
         print('  подпись: %s' % ((c[:90] + '…') if len(c) > 90 else c or '—'))
         print('  медиа: %s' % len(p.get('mediaItems') or []))
         for t in p.get('platforms') or []:
-            acc = accounts_map().get(t.get('accountId')) if t.get('platform') == 'instagram' else None
-            line = '  %s %s: %s' % (t.get('platform'), handle(acc) if acc else t.get('accountId'), t.get('status') or '—')
+            aid, acc = target(t)
+            line = '  %s %s: %s' % (t.get('platform'), handle(acc) if acc and acc.get('username') else aid, t.get('status') or '—')
             if t.get('platformPostUrl'):
                 line += '  ' + t['platformPostUrl']
             print(line)
@@ -359,12 +367,15 @@ def check_target(a):
     if a.any_account:
         return
     p = call('GET', '/v1/posts/' + urllib.parse.quote(a.id)).get('post', {})
-    accs = accounts_map()
-    other = [t.get('accountId') for t in p.get('platforms') or []
-             if t.get('platform') == 'instagram' and not (accs.get(t.get('accountId')) and is_qosyl(accs[t['accountId']]))]
+    other = []
+    for t in p.get('platforms') or []:
+        if t.get('platform') == 'instagram':
+            aid, acc = target(t)
+            if not (acc and is_qosyl(acc)):
+                other.append(handle(acc) if acc and acc.get('username') else str(aid))
     if other:
         raise Fail('Пост идёт не в @%s, а в %s. Если так и задумано и Дамир сказал «да» именно на этот аккаунт, '
-                   'добавь --any-account.' % (QOSYL_IG, ', '.join(handle(accs[i]) if i in accs else str(i) for i in other)))
+                   'добавь --any-account.' % (QOSYL_IG, ', '.join(other)))
 
 
 def cmd_schedule(a):
@@ -409,8 +420,8 @@ def cmd_post(a):
 def cmd_posts(a):
     j = call('GET', '/v1/posts', query={'platform': 'instagram', 'status': a.status, 'limit': a.limit, 'sortBy': 'createdAt'})
     for p in j.get('posts', []):
-        c = (p.get('content') or '').strip().replace('\n', ' ')
-        print('%s  %-10s  %s  %s' % (p.get('_id'), p.get('status'), when(p.get('scheduledFor')), c[:50]))
+        c = (p.get('title') or p.get('content') or '').strip().replace('\n', ' ')
+        print('%s  %-10s  %s  %s' % (p.get('_id'), p.get('status'), when(p.get('scheduledFor')), c[:70]))
     if not j.get('posts'):
         print('Постов нет.')
 

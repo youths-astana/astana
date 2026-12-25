@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0B1230 }
+  * { box-sizing: border-box }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Golos Text", system-ui, sans-serif; color: #fff;
+    background: radial-gradient(900px 700px at 85% 10%, rgb(255 210 63 / .16), transparent 70%),
+                radial-gradient(900px 700px at 0% 100%, rgb(47 107 255 / .3), transparent 70%),
+                linear-gradient(165deg, #10225C 0%, #0B1230 100%) }
+  .abs { position: absolute; will-change: transform, opacity }
+  #ad { left: 60px; top: 168px; z-index: 20; padding: 12px 22px; border-radius: 999px; background: rgb(11 18 48 / .55);
+    border: 1.5px solid rgb(255 255 255 / .25); font: 500 30px/1 "Golos Text", sans-serif; color: rgb(255 255 255 / .9) }
+  /* вступление */
+  #intro { left: 80px; right: 80px; top: 430px; z-index: 3 }
+  #intro h1 { margin: 0; font: 700 112px/1.02 Unbounded, sans-serif; letter-spacing: -0.04em }
+  #intro h1 em { font-style: normal; color: #FFD23F }
+  #intro p { margin: 34px 0 0; font: 500 44px/1.3 "Golos Text", sans-serif; color: #D5DDF7 }
+  .card { width: 290px; height: 430px; top: 1020px; border-radius: 34px; overflow: hidden; z-index: 2;
+    box-shadow: 0 40px 80px -20px rgb(0 0 0 / .6); border: 4px solid rgb(255 255 255 / .9) }
+  .card img { width: 100%; height: 100%; object-fit: cover }
+  .card b { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 18px 18px; font: 700 34px/1 Unbounded, sans-serif;
+    background: linear-gradient(180deg, transparent, rgb(0 0 0 / .65)) }
+  /* сцены с фото */
+  .scene { left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; z-index: 5 }
+  .scene img { position: absolute; left: 50%; top: 50%; will-change: transform }
+  .scene .shade { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgb(0 0 0 / .45) 0%, rgb(0 0 0 / 0) 22%, rgb(0 0 0 / 0) 42%, rgb(8 14 40 / .82) 62%, rgb(8 14 40 / .92) 100%) }
+  .txt { position: absolute; left: 80px; right: 80px; top: 1010px }
+  .txt h2 { margin: 0; font: 700 128px/1 Unbounded, sans-serif; letter-spacing: -0.045em }
+  .txt .w { margin-top: 22px; font: 600 42px/1.25 "Golos Text", sans-serif; color: #fff }
+  .txt .chips { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px }
+  .txt .chips span { padding: 14px 24px; border-radius: 999px; background: rgb(255 255 255 / .16); border: 1.5px solid rgb(255 255 255 / .3);
+    font: 600 36px/1 "Golos Text", sans-serif }
+  .txt .price { display: inline-block; margin-top: 30px; padding: 16px 26px; border-radius: 18px; background: #FFD23F; color: #0B1230;
+    font: 700 42px/1 "Golos Text", sans-serif }
+  .txt .price small { font: 600 32px/1 "Golos Text", sans-serif; opacity: .75 }
+  .scene img.blur { filter: blur(28px) brightness(.7) saturate(1.2) }
+  .pc { position: absolute; left: 60px; top: 300px; width: 960px; height: 585px; border-radius: 40px; overflow: hidden;
+    border: 5px solid rgb(255 255 255 / .9); box-shadow: 0 50px 100px -30px rgb(0 0 0 / .7) }
+  .pc img { position: absolute; left: 0; top: 0; width: 960px; height: 585px; transform-origin: 60% 60% }
+  /* финал */
+  #end { left: 80px; right: 80px; top: 470px; z-index: 8 }
+  #end .k { font: 600 58px/1.18 Unbounded, sans-serif; letter-spacing: -0.03em }
+  #end ul { margin: 40px 0 0; padding: 0; list-style: none; display: grid; gap: 22px }
+  #end li { display: flex; gap: 20px; align-items: center; font: 500 42px/1.25 "Golos Text", sans-serif; color: #E3E9FF }
+  #end li i { flex: none; width: 18px; height: 18px; border-radius: 50%; background: #FFD23F }
+  #end .u { margin-top: 70px; display: inline-flex; align-items: center; gap: 22px; padding: 26px 38px; border-radius: 28px; background: #fff; color: #0B1230;
+    font: 700 62px/1 Unbounded, sans-serif; letter-spacing: -0.035em }
+  #end .u span { font: 700 44px/1 "Golos Text", sans-serif; color: #1B52DA; letter-spacing: 0 }
+</style></head>
+<body><div id="stage">
+  <div id="ad" class="abs">Реклама · организатор StudyMe</div>
+
+  <div id="intro" class="abs">
+    <h1>Лето 2027<br><em>за границей</em></h1>
+    <p>Три поездки с английским<br>для подростков</p>
+  </div>
+  <div class="card abs" id="k1"><img src="../../../photos/camps/japan-pagoda.jpg"><b>Япония</b></div>
+  <div class="card abs" id="k2"><img src="../../../photos/camps/europe-alps.jpg"><b>Европа</b></div>
+  <div class="card abs" id="k3"><img src="england-campus-top.jpg" style="object-position: 62% 50%"><b>Англия</b></div>
+
+  <div class="scene abs" id="s1"><img src="../../../photos/camps/japan-pagoda.jpg" data-w="960" data-h="1280" data-fy="0.42"><div class="shade"></div>
+    <div class="txt"><h2>Япония</h2><div class="w">Токио · Фудзи · Киото · Нара · Осака</div>
+      <div class="chips"><span>2–15 июля</span><span>14 дней</span><span>13–17 лет</span></div>
+      <div class="price">$3 800 <small>без перелёта</small></div></div></div>
+  <div class="scene abs" id="s2"><img src="../../../photos/camps/europe-alps.jpg" data-w="851" data-h="1280" data-fy="0.4"><div class="shade"></div>
+    <div class="txt"><h2>Европа</h2><div class="w">Живём в Праге, ездим от Вены до Диснейленда</div>
+      <div class="chips"><span>3–23 июля</span><span>21 день</span><span>11–20 лет</span></div>
+      <div class="price">€3 600 <small>без перелёта</small></div></div></div>
+  <div class="scene abs" id="s3"><img class="blur" src="england-campus-top.jpg" data-w="960" data-h="585" data-fy="0.5"><div class="shade"></div><div class="pc"><img src="england-campus-top.jpg"></div>
+    <div class="txt"><h2>Англия</h2><div class="w">Кампус University of Surrey, Лондон и Оксфорд</div>
+      <div class="chips"><span>3–17 августа</span><span>15 дней</span></div>
+      <div class="price">£2 990 <small>без перелёта</small></div></div></div>
+
+  <div id="end" class="abs">
+    <div class="k">Всё про поездку —<br>на одной странице</div>
+    <ul><li><i></i>Маршрут по дням</li><li><i></i>Что входит в цену</li><li><i></i>WhatsApp организатора</li></ul>
+    <div class="u">qosyl.club <span>→ Лагеря</span></div>
+  </div>
+</div>
+<script>
+  var $ = function (id) { return document.getElementById(id); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var easeOut = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var p = function (t, a, b) { return clamp((t - a) / (b - a)); };
+  function env(t, a, b, fi, fo) { if (t < a || t > b) return 0; return Math.min(clamp((t - a) / fi), clamp((b - t) / fo)); }
+  // фото на весь кадр: масштаб «cover» плюс медленное приближение
+  function kb(img, k, drift) {
+    var w = +img.dataset.w, h = +img.dataset.h, fy = +img.dataset.fy;
+    var s = Math.max(1080 / w, 1920 / h) * (1.02 + .08 * k);
+    img.style.width = w + 'px'; img.style.height = h + 'px';
+    var dy = (0.5 - fy) * h * s * .35;
+    img.style.transform = 'translate(-50%, -50%) translate(' + (drift * (k - .5) * 60) + 'px,' + dy + 'px) scale(' + s + ')';
+  }
+  var S = [['s1', 2.5, 5.9, 1], ['s2', 5.7, 9.1, -1], ['s3', 8.9, 12.3, 1]];
+  window.seek = function (t) {
+    // вступление: заголовок и три карточки
+    var io = env(t, 0, 2.75, .01, .35);
+    $('intro').style.opacity = io;
+    $('intro').style.transform = 'translateY(' + (40 * (1 - easeOut(p(t, 0, .6)))) + 'px)';
+    [['k1', 70, -6, .15], ['k2', 395, 3, .35], ['k3', 720, -2, .55]].forEach(function (c) {
+      var k = easeOut(p(t, c[3], c[3] + .7));
+      var el = $(c[0]); el.style.left = c[1] + 'px';
+      el.style.opacity = Math.min(k, io);
+      el.style.transform = 'translateY(' + (260 * (1 - k)) + 'px) rotate(' + c[2] + 'deg)';
+    });
+    // три страны
+    S.forEach(function (sc) {
+      var el = $(sc[0]), o = env(t, sc[1], sc[2], .4, .4);
+      el.style.opacity = o;
+      if (o <= 0) return;
+      kb(el.querySelector('img'), p(t, sc[1], sc[2]), sc[3]);
+      var pc = el.querySelector('.pc img');
+      if (pc) pc.style.transform = 'scale(' + (1 + .07 * p(t, sc[1], sc[2])) + ')';
+      var pcb = el.querySelector('.pc');
+      if (pcb) { var kk = easeOut(p(t, sc[1], sc[1] + .7)); pcb.style.transform = 'translateY(' + (60 * (1 - kk)) + 'px) rotate(' + (-1.5 * kk) + 'deg)'; }
+      var tx = el.querySelector('.txt'), k = easeOut(p(t, sc[1] + .2, sc[1] + .8));
+      tx.style.opacity = k; tx.style.transform = 'translateY(' + (50 * (1 - k)) + 'px)';
+    });
+    // финал
+    var eo = easeOut(p(t, 12.25, 12.85));
+    $('end').style.opacity = eo;
+    $('end').style.transform = 'translateY(' + (50 * (1 - eo)) + 'px)';
+    [].forEach.call(document.querySelectorAll('#end li'), function (li, i) {
+      var k = easeOut(p(t, 12.6 + i * .22, 13.0 + i * .22)); li.style.opacity = k; li.style.transform = 'translateX(' + (-30 * (1 - k)) + 'px)';
+    });
+    var u = document.querySelector('#end .u'), ku = easeOut(p(t, 13.4, 13.9));
+    u.style.opacity = ku; u.style.transform = 'scale(' + (.92 + .08 * ku) + ')';
+  };
+  window.seek(0);
+</script>
+</body></html>

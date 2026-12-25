@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0B1230 }
+  * { box-sizing: border-box }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: "Golos Text", system-ui, sans-serif; color: #fff;
+    background: radial-gradient(900px 700px at 90% 8%, rgb(255 210 63 / .16), transparent 70%),
+                radial-gradient(900px 800px at 0% 100%, rgb(47 107 255 / .32), transparent 70%),
+                linear-gradient(165deg, #10225C 0%, #0B1230 100%) }
+  .abs { position: absolute; will-change: transform, opacity }
+  .y { color: #FFD23F }
+  /* 1. крючок */
+  #hook { left: 84px; right: 84px; top: 170px }
+  .eb { font: 600 34px/1 "Golos Text", sans-serif; letter-spacing: .22em; text-transform: uppercase; color: rgb(255 255 255 / .72) }
+  #hook h1 { margin: 34px 0 0; font: 700 104px/1.04 Unbounded, sans-serif; letter-spacing: -0.045em }
+  #hook h1 .big { display: block; font-size: 250px; line-height: .95; letter-spacing: -0.05em; white-space: nowrap }
+  #hook h1 .money { display: block; font-size: 128px; line-height: 1.05; white-space: nowrap }
+  #hook p { margin: 34px 0 0; max-width: 860px; font: 500 46px/1.3 "Golos Text", sans-serif; color: #D5DDF7 }
+  #hook p b { color: #fff; font-weight: 700 }
+  /* календарь января */
+  #cal { left: 100px; top: 1040px; width: 840px }
+  #cal .dow, #cal .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px }
+  #cal .dow span { text-align: center; font: 600 26px/1 "Golos Text", sans-serif; color: rgb(255 255 255 / .5); padding-bottom: 14px }
+  #cal .grid span { position: relative; height: 78px; display: grid; place-items: center; border-radius: 20px; font: 600 34px/1 "Golos Text", sans-serif; color: rgb(255 255 255 / .45); background: rgb(255 255 255 / .05) }
+  #cal .grid span.e { background: transparent }
+  #cal .grid span.d { color: #0B1230; background: #FFD23F; font-weight: 700; box-shadow: 0 10px 30px -8px rgb(255 210 63 / .7) }
+  #cal .grid span.d i { position: absolute; top: -12px; right: -10px; padding: 5px 9px; border-radius: 999px; background: #fff; color: #0B1230; font: 700 22px/1 "Golos Text", sans-serif; font-style: normal }
+  /* 2. лента дедлайнов */
+  #list { left: 80px; top: 170px; width: 880px }
+  #list h2 { margin: 0 0 40px; font: 700 76px/1.05 Unbounded, sans-serif; letter-spacing: -0.04em }
+  .row { display: flex; align-items: stretch; gap: 26px; height: 170px; margin-bottom: 20px; padding: 0 26px 0 0; border-radius: 30px; background: rgb(255 255 255 / .08); border: 2px solid rgb(255 255 255 / .14); overflow: hidden; will-change: transform, opacity }
+  .row .dt { flex: none; width: 150px; display: grid; place-content: center; text-align: center; background: #FFD23F; color: #0B1230 }
+  .row .dt b { display: block; font: 700 70px/1 Unbounded, sans-serif; letter-spacing: -0.04em }
+  .row .dt small { display: block; margin-top: 6px; font: 600 30px/1 "Golos Text", sans-serif }
+  .row .tx { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px }
+  .row .tx b { font: 700 42px/1.1 "Golos Text", sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  .row .tx span { font: 500 32px/1.2 "Golos Text", sans-serif; color: #C9D3F5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+  /* 3. финал */
+  #end { left: 84px; right: 84px; top: 170px }
+  #end h2 { margin: 0; font: 700 92px/1.04 Unbounded, sans-serif; letter-spacing: -0.045em }
+  #end p { margin: 26px 0 0; font: 500 42px/1.3 "Golos Text", sans-serif; color: #D5DDF7 }
+  #shot { left: 100px; top: 600px; width: 890px; height: 510px; border-radius: 40px; overflow: hidden; border: 5px solid #fff; box-shadow: 0 50px 100px -30px rgb(0 0 0 / .75); background: #fff }
+  #shot img { position: absolute; left: 0; top: -820px; width: 880px }
+  #ring { left: 0; top: 0; width: 120px; height: 120px; border-radius: 50%; border: 8px solid #FFD23F; box-shadow: 0 0 0 10px rgb(255 210 63 / .25) }
+  #url { left: 50%; top: 1250px; display: inline-flex; align-items: center; gap: 22px; padding: 26px 40px; border-radius: 30px; background: #fff; color: #0B1230;
+    font: 700 60px/1 Unbounded, sans-serif; letter-spacing: -0.035em; white-space: nowrap }
+  #url span { font: 700 42px/1 "Golos Text", sans-serif; color: #1B52DA; letter-spacing: 0 }
+</style></head>
+<body><div id="stage">
+  <div id="hook" class="abs"></div>
+  <div id="cal" class="abs"><div class="dow"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div><div class="grid" id="days"></div></div>
+
+  <div id="list" class="abs"><h2>Ближайшие<br>дедлайны</h2>
+    <div class="row"><div class="dt"><b>5</b><small>янв</small></div><div class="tx"><b>Harvard Economics Essay</b><span>Эссе по экономике · взнос 35 $</span></div></div>
+    <div class="row"><div class="dt"><b>6</b><small>янв</small></div><div class="tx"><b>Yale Young Global Scholars</b><span>Лето в Йеле · есть финпомощь</span></div></div>
+    <div class="row"><div class="dt"><b>8</b><small>янв</small></div><div class="tx"><b>The Diana Award</b><span>Награда за соцпроекты · бесплатно</span></div></div>
+    <div class="row"><div class="dt"><b>10</b><small>янв</small></div><div class="tx"><b>The Earth Prize</b><span>Экопроект · фонд больше 100 000 $</span></div></div>
+    <div class="row"><div class="dt"><b>10</b><small>янв</small></div><div class="tx"><b>Learning to Be Heard</b><span>Видео до минуты · стипендия TED</span></div></div>
+    <div class="row"><div class="dt"><b>14</b><small>янв</small></div><div class="tx"><b>Diamond Challenge</b><span>Стартап-идея · до 12 000 $ командам</span></div></div>
+  </div>
+
+  <div id="end" class="abs"><h2>Не пропусти<br><span class="y">дедлайн</span></h2><p>Нажми колокольчик — и дата будет в твоём календаре</p></div>
+  <div id="shot" class="abs"><img src="ui-contest-card.png"></div>
+  <div id="ring" class="abs"></div>
+  <div id="url" class="abs">qosyl.club <span>→ Конкурсы</span></div>
+</div>
+<script>
+  // Два варианта крючка для A/B-теста: dedlainy.html#a и dedlainy.html#b. Остальное одинаковое.
+  var HOOK = location.hash === '#b'
+    ? '<div class="eb">Январь 2027</div><h1><span class="money y">$100&nbsp;000+</span>призовой фонд</h1>' +
+      '<p>Экоконкурс для 13–19 лет, регистрация — <b>до 10 января</b>. И ещё 7 конкурсов закрываются в январе</p>'
+    : '<div class="eb">Январь 2027</div><h1><span class="big y">8</span>конкурсов<br>закрываются<br>в январе</h1>' +
+      '<p>Призы, стипендии и летние программы для школьников. <b>Успеваешь?</b></p>';
+  document.getElementById('hook').innerHTML = HOOK;
+  // Январь 2027 начинается в пятницу. Дедлайны: 5, 6, 8, 10 (два), 14, 27, 31.
+  var DL = { 5: 1, 6: 1, 8: 1, 10: 2, 14: 1, 27: 1, 31: 1 }, ORDER = [5, 6, 8, 10, 14, 27, 31];
+  var html = '';
+  for (var i = 0; i < 4; i++) html += '<span class="e"></span>';
+  for (var d = 1; d <= 31; d++) html += '<span' + (DL[d] ? ' class="d" data-d="' + d + '"' : '') + '>' + d + (DL[d] === 2 ? '<i>×2</i>' : '') + '</span>';
+  document.getElementById('days').innerHTML = html;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var easeOut = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var p = function (t, a, b) { return clamp((t - a) / (b - a)); };
+  var T1 = 2.7, T2 = 9.0;
+  window.seek = function (t) {
+    // 1. Крючок виден целиком уже на первом кадре; движение — даты вспыхивают по очереди.
+    var ho = 1 - p(t, T1 - .25, T1);
+    $('hook').style.opacity = ho;
+    $('hook').style.transform = 'translateY(' + (-40 * p(t, T1 - .25, T1)) + 'px)';
+    $('cal').style.opacity = ho;
+    $('cal').style.transform = 'translateY(' + (12 * Math.sin(t * 2.2)) + 'px)';
+    ORDER.forEach(function (d, i) {
+      var el = document.querySelector('[data-d="' + d + '"]');
+      var k = p(t, .15 + i * .26, .45 + i * .26), pulse = Math.sin(Math.PI * k);
+      el.style.transform = 'scale(' + (1 + .22 * pulse) + ') rotate(' + (-6 * pulse) + 'deg)';
+    });
+    // 2. Лента: карточки въезжают по одной.
+    var lo = p(t, T1 - .1, T1 + .3) * (1 - p(t, T2 - .25, T2));
+    $('list').style.opacity = lo;
+    $('list').querySelector('h2').style.transform = 'translateY(' + (30 * (1 - easeOut(p(t, T1, T1 + .5)))) + 'px)';
+    [].forEach.call(document.querySelectorAll('.row'), function (r, i) {
+      var k = easeOut(p(t, T1 + .35 + i * .82, T1 + .95 + i * .82));
+      r.style.opacity = k;
+      r.style.transform = 'translateX(' + (120 * (1 - k)) + 'px)';
+    });
+    // 3. Финал: настоящая карточка с сайта и колокольчик.
+    var eo = easeOut(p(t, T2, T2 + .5));
+    $('end').style.opacity = eo;
+    $('end').style.transform = 'translateY(' + (40 * (1 - eo)) + 'px)';
+    var so = easeOut(p(t, T2 + .2, T2 + .8));
+    $('shot').style.opacity = so;
+    $('shot').style.transform = 'translateY(' + (140 * (1 - so)) + 'px) rotate(' + (-2 * so) + 'deg)';
+    // колокольчик на снимке: центр (951, 1126) в пикселях снимка, масштаб 880/1062, снимок сдвинут на 820 вверх
+    var s = 880 / 1062, bx = 100 + 5 + 951 * s, by = 600 + 5 - 820 + 1126 * s;
+    var ro = p(t, T2 + 1.0, T2 + 1.3), pulse = (Math.sin((t - T2) * 7) + 1) / 2;
+    $('ring').style.opacity = ro * (1 - p(t, 12.9, 13.2) * 0);
+    $('ring').style.transform = 'translate(' + (bx - 60) + 'px,' + (by - 60 + 140 * (1 - so)) + 'px) rotate(' + (-2 * so) + 'deg) scale(' + (0.9 + .18 * pulse) + ')';
+    var uo = easeOut(p(t, T2 + 1.4, T2 + 1.9));
+    $('url').style.opacity = uo;
+    $('url').style.transform = 'translateX(-50%) scale(' + (.92 + .08 * uo) + ')';
+  };
+  window.seek(0);
+</script>
+</body></html>

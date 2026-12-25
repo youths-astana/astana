@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0B1840 }
+  * { box-sizing: border-box }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: radial-gradient(900px 700px at 80% 8%, rgb(47 107 255 / .38), transparent 70%),
+                radial-gradient(800px 600px at 10% 95%, rgb(47 107 255 / .22), transparent 70%),
+                linear-gradient(165deg, #10225C 0%, #0B1840 100%);
+    font-family: "Golos Text", system-ui, sans-serif; color: #fff }
+  .abs { position: absolute; will-change: transform, opacity }
+  /* вступление */
+  #intro { left: 90px; right: 90px; top: 560px; text-align: left }
+  #intro h1 { margin: 0; font: 700 104px/1.04 Unbounded, sans-serif; letter-spacing: -0.035em }
+  #intro h1 em { font-style: normal; color: #FFD23F }
+  #intro .pill { display: inline-flex; align-items: center; gap: 14px; margin-top: 44px; padding: 16px 28px; border-radius: 999px;
+    background: rgb(255 255 255 / .12); border: 1.5px solid rgb(255 255 255 / .22); font: 600 38px/1 "Golos Text", sans-serif; color: #E3E9FF }
+  /* полоса подписей сверху */
+  #band { left: 0; top: 0; width: 1080px; height: 500px; z-index: 5;
+    background: linear-gradient(180deg, #0D1C4E 0%, #0D1C4E 78%, rgb(13 28 78 / 0) 100%) }
+  .cap { left: 90px; right: 90px; top: 205px; z-index: 6; display: flex; gap: 26px; align-items: flex-start }
+  .cap .n { flex: none; width: 76px; height: 76px; border-radius: 50%; background: #FFD23F; color: #0B1840;
+    display: grid; place-items: center; font: 700 40px/1 Unbounded, sans-serif; margin-top: 2px }
+  .cap .t { font: 600 60px/1.12 Unbounded, sans-serif; letter-spacing: -0.03em }
+  .cap .s { margin-top: 14px; font: 500 36px/1.3 "Golos Text", sans-serif; color: #BFCBEE }
+  /* телефон */
+  #phone { left: 180px; top: 520px; width: 720px; height: 1526px; z-index: 2; border-radius: 82px; background: #05070F; padding: 14px;
+    box-shadow: 0 60px 120px -30px rgb(0 0 0 / .65), 0 0 0 2px rgb(255 255 255 / .08) inset; transform-origin: 50% 0 }
+  #screen { position: relative; width: 692px; height: 1498px; border-radius: 68px; overflow: hidden; background: #F5F7FC }
+  #screen img { position: absolute; left: 0; top: 0; width: 692px; height: auto; will-change: opacity, transform }
+  #type { position: absolute; display: flex; align-items: center; background: #fff; color: rgb(14 21 48);
+    font: 400 29.3px/1 "Golos Text", sans-serif; white-space: pre }
+  #type i { display: inline-block; width: 3px; height: 38px; margin-left: 2px; background: #2F6BFF }
+  .ring { position: absolute; border: 6px solid #FFD23F; box-shadow: 0 0 0 10px rgb(255 210 63 / .28), 0 0 40px rgb(255 210 63 / .55); pointer-events: none }
+  .tap { position: absolute; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%; background: rgb(255 255 255 / .55);
+    border: 4px solid #fff; box-shadow: 0 6px 20px rgb(0 0 0 / .3) }
+  /* финал */
+  #end { left: 90px; right: 90px; top: 500px; text-align: center; z-index: 7 }
+  #end svg { display: block; margin: 0 auto 46px; width: 190px; height: 190px }
+  #end .u { font: 700 116px/1 Unbounded, sans-serif; letter-spacing: -0.04em }
+  #end .d { margin-top: 40px; font: 500 44px/1.35 "Golos Text", sans-serif; color: #D5DDF7 }
+  #end .f { display: inline-block; margin-top: 52px; padding: 20px 34px; border-radius: 999px; background: #FFD23F; color: #0B1840; font: 700 40px/1 "Golos Text", sans-serif }
+</style></head>
+<body><div id="stage">
+  <div id="intro" class="abs">
+    <h1>Кружок<br>в Астане<br><em>за 10 секунд</em></h1>
+    <div class="pill">qosyl.club · бесплатно</div>
+  </div>
+
+  <div id="band" class="abs"></div>
+  <div class="cap abs" id="c1"><div class="n">1</div><div><div class="t">Напиши, что ищешь</div><div class="s">Секция, язык, волонтёрство — что угодно</div></div></div>
+  <div class="cap abs" id="c2"><div class="n">2</div><div><div class="t">Все места сразу</div><div class="s">С адресом, ценой и возрастом</div></div></div>
+  <div class="cap abs" id="c3"><div class="n">3</div><div><div class="t">Укажи возраст</div><div class="s">Останется только то, что подходит</div></div></div>
+  <div class="cap abs" id="c4"><div class="n">4</div><div><div class="t">Открой карточку</div><div class="s">Чем занимаются, сколько стоит и где записаться</div></div></div>
+
+  <div id="phone" class="abs"><div id="screen">
+    <img id="i1" src="s1-home.png">
+    <div id="type"><span id="typed"></span><i id="caret"></i></div>
+    <img id="i2" src="s2-typed.png">
+    <img id="i3" src="s3-results.png">
+    <img id="i4" src="s4-age.png">
+    <img id="i5" src="s5-club.png">
+    <div class="ring" id="ring"></div>
+    <div class="tap" id="tap"></div>
+  </div></div>
+
+  <div id="end" class="abs">
+    <svg viewBox="0 0 64 64"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2D55CC"/><stop offset=".55" stop-color="#132A70"/><stop offset="1" stop-color="#0B1840"/></linearGradient></defs>
+      <rect width="64" height="64" rx="14" fill="url(#bg)" stroke="rgb(255 255 255 / .25)" stroke-width="1"/>
+      <g transform="translate(4 4) scale(1.75)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M16 4 L28 16 L16 28 L4 16 Z" stroke="#A9C1FF" stroke-opacity=".6" stroke-width="1.15"/>
+        <path d="M10 16 C10 12 13 10.5 16 13 C19 10.5 22 12 22 16 C22 19.5 19 21.5 16 24 C13 21.5 10 19.5 10 16 Z" stroke="#FFFFFF" stroke-width="2.15"/>
+        <circle cx="16" cy="8.5" r="1.95" fill="#FFFFFF"/><circle cx="23.5" cy="16" r="1.95" fill="#FFFFFF"/><circle cx="8.5" cy="16" r="1.95" fill="#FFFFFF"/></g></svg>
+    <div class="u">qosyl.club</div>
+    <div class="d">Кружки, секции и волонтёрство<br>для подростков Астаны</div>
+    <div class="f">Бесплатно и без регистрации</div>
+  </div>
+</div>
+<script>
+  // Экран телефона: 612 px на 390 css px сайта.
+  var K = 692 / 390, PH_TOP = 520, B = BOXES;
+  var $ = function (id) { return document.getElementById(id); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var easeOut = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+  var easeIO = function (x) { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var p = function (t, a, b) { return clamp((t - a) / (b - a)); };
+  function env(t, a, b, fi, fo) { if (t < a || t > b) return 0; return Math.min(clamp((t - a) / fi), clamp((b - t) / fo)); }
+  function place(el, box, pad) {
+    el.style.left = (box.x - pad) * K + 'px'; el.style.top = (box.y - pad) * K + 'px';
+    el.style.width = (box.w + pad * 2) * K + 'px'; el.style.height = (box.h + pad * 2) * K + 'px';
+    el.style.borderRadius = box.r === 999 ? '999px' : (box.r + pad) * K + 'px';
+  }
+  var typeBox = $('type');
+  typeBox.style.left = (B.input.x) * K + 'px'; typeBox.style.top = (B.input.y + 4) * K + 'px';
+  typeBox.style.width = (B.input.w + 4) * K + 'px'; typeBox.style.height = (B.input.h - 8) * K + 'px';
+  typeBox.style.paddingLeft = 2 * K + 'px';
+  var WORD = 'робототехника';
+  var RINGS = [
+    { a: 2.55, b: 4.5, box: { x: B.form.x, y: B.form.y, w: B.form.w, h: B.form.h, r: 18 }, pad: 5 },
+    { a: 5.0, b: 7.3, box: { x: 10, y: 197, w: 370, h: 37, r: 999 }, pad: 2 },
+    { a: 7.95, b: 9.9, box: { x: B.age.x, y: B.age.y, w: B.age.w, h: B.age.h, r: 999 }, pad: 5 },
+    { a: 11.15, b: 12.75, box: { x: B.join.x, y: B.join.y, w: B.join.w, h: B.join.h, r: 16 }, pad: 5 }
+  ];
+  window.seek = function (t) {
+    // вступление
+    var io = env(t, 0, 2.15, .01, .35);
+    $('intro').style.opacity = io;
+    $('intro').style.transform = 'translateY(' + (-70 * p(t, 1.8, 2.15) + 40 * (1 - easeOut(p(t, 0, .6)))) + 'px)';
+    // телефон: въезжает снизу, в шаге 4 уезжает вверх, в финале — вниз
+    var up = 1 - easeOut(p(t, 1.95, 2.75));
+    var lift = -560 * easeIO(p(t, 10.15, 10.9));
+    var out = 2200 * easeIO(p(t, 12.8, 13.5));
+    var zoom = 1 + .025 * Math.sin(Math.min(t, 12.8) * .35);
+    $('phone').style.transform = 'translateY(' + (1600 * up + lift + out) + 'px) scale(' + zoom + ')';
+    $('phone').style.opacity = t < 1.9 ? 0 : 1 - p(t, 12.85, 13.3);
+    $('band').style.opacity = t < 2.2 ? 0 : (t > 12.9 ? 1 - p(t, 12.9, 13.3) : clamp((t - 2.2) / .3));
+    // подписи
+    [['c1', 2.4, 4.75], ['c2', 4.75, 7.55], ['c3', 7.55, 10.05], ['c4', 10.05, 12.95]].forEach(function (c) {
+      var o = env(t, c[1], c[2], .3, .25);
+      var el = $(c[0]); el.style.opacity = o;
+      el.style.transform = 'translateY(' + (28 * (1 - easeOut(p(t, c[1], c[1] + .45)))) + 'px)';
+    });
+    // экраны
+    var n = Math.max(0, Math.min(WORD.length, Math.floor((t - 2.75) / .085)));
+    $('typed').textContent = t < 2.75 ? '' : WORD.slice(0, n);
+    $('caret').style.opacity = (t > 2.6 && t < 4.25 && (Math.floor(t * 3) % 2 === 0 || n < WORD.length)) ? 1 : 0;
+    $('type').style.opacity = t < 2.6 ? 0 : 1;
+    var x2 = p(t, 4.05, 4.3);
+    $('i2').style.opacity = x2;
+    $('i3').style.opacity = p(t, 4.75, 5.0);
+    $('i4').style.opacity = p(t, 7.55, 7.8);
+    $('i5').style.opacity = p(t, 10.05, 10.3);
+    // подсветка
+    var ring = $('ring'), shown = false;
+    RINGS.forEach(function (r) {
+      if (t >= r.a && t <= r.b) {
+        shown = true; place(ring, r.box, r.pad);
+        var k = easeOut(p(t, r.a, r.a + .35));
+        ring.style.opacity = Math.min(k, clamp((r.b - t) / .2));
+        ring.style.transform = 'scale(' + (1.12 - .12 * k + .015 * Math.sin((t - r.a) * 6)) + ')';
+      }
+    });
+    if (!shown) ring.style.opacity = 0;
+    // касание: возраст и кнопка записи
+    var tap = $('tap'), tp = null;
+    if (t >= 7.65 && t <= 8.25) tp = { x: B.age.x + 40, y: B.age.y + B.age.h / 2, s: p(t, 7.65, 8.25) };
+    if (t >= 11.5 && t <= 12.1) tp = { x: B.join.x + B.join.w / 2 + 60, y: B.join.y + B.join.h / 2, s: p(t, 11.5, 12.1) };
+    if (tp) { tap.style.left = tp.x * K + 'px'; tap.style.top = tp.y * K + 'px'; tap.style.opacity = env(tp.s, 0, 1, .2, .35); tap.style.transform = 'scale(' + (1.25 - .35 * easeOut(tp.s)) + ')'; }
+    else tap.style.opacity = 0;
+    // финал
+    var eo = clamp((t - 13.15) / .45);
+    $('end').style.opacity = eo;
+    $('end').style.transform = 'translateY(' + (50 * (1 - easeOut(eo))) + 'px)';
+  };
+  window.seek(0);
+</script>
+</body></html>

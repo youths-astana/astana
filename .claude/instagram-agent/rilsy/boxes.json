@@ -1,0 +1,84 @@
+{
+ "input": {
+  "x": 64,
+  "y": 255.53125,
+  "w": 219.796875,
+  "h": 50,
+  "rad": "0px",
+  "fs": "16.5px",
+  "ff": "\"Golos Text\", system-ui, -apple-system, sans-serif",
+  "pl": "2px",
+  "color": "rgb(14, 21, 48)",
+  "bg": "rgba(0, 0, 0, 0)"
+ },
+ "form": {
+  "x": 18,
+  "y": 249.53125,
+  "w": 354,
+  "h": 62,
+  "rad": "18px",
+  "fs": "16px",
+  "ff": "\"Golos Text\", system-ui, -apple-system, sans-serif",
+  "pl": "16px",
+  "color": "rgb(255, 255, 255)",
+  "bg": "rgb(255, 255, 255)"
+ },
+ "formParent": {
+  "cls": "hero-search",
+  "x": 18,
+  "y": 249.53125,
+  "w": 354,
+  "h": 62,
+  "rad": "18px"
+ },
+ "firstCard": {
+  "x": 18,
+  "y": 277.53125,
+  "w": 354,
+  "h": 106,
+  "rad": "16px",
+  "fs": "16px",
+  "ff": "\"Golos Text\", system-ui, -apple-system, sans-serif",
+  "pl": "10px",
+  "color": "rgb(14, 21, 48)",
+  "bg": "rgb(255, 255, 255)"
+ },
+ "count": {
+  "x": 18,
+  "y": 205.03125,
+  "w": 152.265625,
+  "h": 21,
+  "t": "6 сообществ найдено"
+ },
+ "age": {
+  "x": 18,
+  "y": 129.53125,
+  "w": 177,
+  "h": 44,
+  "rad": "999px",
+  "fs": "14.5px",
+  "ff": "\"Golos Text\", system-ui, -apple-system, sans-serif",
+  "pl": "13px",
+  "color": "rgb(255, 255, 255)",
+  "bg": "rgb(27, 82, 218)"
+ },
+ "join": {
+  "x": 16,
+  "y": 716,
+  "w": 358,
+  "h": 52,
+  "rad": "16px"
+ },
+ "title": {
+  "x": 18,
+  "y": 393.625,
+  "w": 354,
+  "h": 59.34375,
+  "rad": "0px",
+  "fs": "28px",
+  "ff": "Unbounded, \"Golos Text\", system-ui, sans-serif",
+  "pl": "0px",
+  "color": "oklch(0.24 0.06 250)",
+  "bg": "rgba(0, 0, 0, 0)"
+ }
+}
