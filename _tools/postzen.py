@@ -50,7 +50,7 @@ TYPES = {
 }
 # Instagram Qosyl. Если в PostZen подключены и другие аккаунты, скрипт берёт этот,
 # а другой — только когда его назвали явно (--account, --any-account).
-QOSYL_IG = os.environ.get('POSTZEN_IG_USERNAME', 'qosyl.club').lstrip('@').lower()
+QOSYL_IG = os.environ.get('POSTZEN_IG_USERNAME', 'qosyl.astana').lstrip('@').lower()
 CAP_MAX = 2200   # подпись и первый комментарий в Instagram
 MEDIA_MAX = 10
 
