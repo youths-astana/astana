@@ -168,6 +168,11 @@ def upload(path):
     return j['publicUrl']
 
 
+def handle(acc):
+    """PostZen отдаёт username то с «@», то без."""
+    return '@' + (acc.get('username') or '?').lstrip('@')
+
+
 def instagram_account(given):
     if given:
         return given
@@ -176,7 +181,7 @@ def instagram_account(given):
         raise Fail('В PostZen нет подключённого Instagram. Ссылка для подключения: python3 _tools/postzen.py connect')
     if len(accs) > 1:
         raise Fail('Подключено несколько Instagram: %s. Укажи нужный через --account.'
-                   % ', '.join('@%s (%s)' % (a.get('username'), a.get('_id')) for a in accs))
+                   % ', '.join('%s (%s)' % (handle(a), a.get('_id')) for a in accs))
     return accs[0]['_id']
 
 
@@ -207,7 +212,7 @@ def cmd_accounts(a):
         print('Подключённых аккаунтов%s нет. Ссылка для подключения: python3 _tools/postzen.py connect'
               % ('' if a.all else ' Instagram'))
     for x in accs:
-        print('%s  %s  @%s  %s' % (x.get('_id'), x.get('platform'), x.get('username'), x.get('status')))
+        print('%s  %s  %s  %s' % (x.get('_id'), x.get('platform'), handle(x), x.get('status')))
 
 
 def cmd_profiles(a):
