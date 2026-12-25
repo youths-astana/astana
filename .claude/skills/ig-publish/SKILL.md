@@ -35,6 +35,15 @@ not, the user has three ways in:
 3. **An API key instead of OAuth.** If the user already has a PostZen key:
    `claude mcp add --transport http postzen "https://mcp.postzen.dev/mcp?skill=instagram" --header "Authorization: Bearer pzn_live_..."`.
    Never ask for the key in chat and never paste it into a file you write.
+4. **In the Qosyl repo, no MCP server is needed.** The key is saved on the
+   «astana» cloud environment as a network secret for `api.postzen.dev`, and
+   `python3 _tools/postzen.py` stands in for the tools (see
+   `.claude/CLAUDE.md`): `listProfiles` → `profiles`, `listAccounts` →
+   `accounts`, `createConnectUrl` → `connect`, `createMediaPresign` and the
+   PUT → `upload` (or `draft --media <file>`), `createPost` with `isDraft` →
+   `draft`, and after the yes in Step 5, `schedule <id> --at "…" --yes` or
+   `publish <id> --yes`. `getBestTimeToPost` → `best-time` (already in
+   Astana time), Step 6 → `post <id>`. Queue mode is not in the script.
 
 Authenticate opens the browser at `app.postzen.dev/connect/mcp`. The user signs
 in to PostZen there, nothing is typed into Claude. Two choices on that screen:
