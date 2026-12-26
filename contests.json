@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-26",
   "items": [
     {
       "id": "smart-nomad",
@@ -952,6 +952,123 @@
       },
       "url": "https://nss.org/nss-space-settlement-contest/about-the-contest/",
       "added": "2026-12-23"
+    },
+    {
+      "id": "first-qualifier-astana-2027",
+      "type": "sci",
+      "name": "Astana FIRST Qualifier 2027",
+      "desc": {
+        "ru": "Отборочный турнир FIRST по робототехнике: команды из Астаны и северных и восточных областей разыгрывают квоты на национальный финал. Командам FTC и FLL Future Edition можно из любого региона.",
+        "kz": "FIRST робототехника бойынша іріктеу турнирі: Астана мен солтүстік және шығыс облыстардың командалары ұлттық финалға квота үшін жарысады. FTC және FLL Future Edition командалары кез келген өңірден қатыса алады.",
+        "en": "FIRST robotics qualifier: teams from Astana and northern and eastern regions compete for quotas to the national final. FTC and FLL Future Edition teams can come from any region."
+      },
+      "who": {
+        "ru": "Команды FIRST: FTC 12–18 лет, FLL 10–16 лет · нужен ментор от 18",
+        "kz": "FIRST командалары: FTC 12–18 жас, FLL 10–16 жас · 18 жастан асқан ментор керек",
+        "en": "FIRST teams: FTC ages 12–18, FLL ages 10–16 · an adult mentor is required"
+      },
+      "where": {
+        "ru": "Астана · офлайн",
+        "kz": "Астана · офлайн",
+        "en": "Astana · in person"
+      },
+      "cost": {
+        "ru": "Без оргвзноса",
+        "kz": "Ұйымдастыру жарнасы жоқ",
+        "en": "No entry fee"
+      },
+      "free": true,
+      "prize": {
+        "ru": "Квоты на Central Asia FIRST Championship",
+        "kz": "Central Asia FIRST Championship-ке квота",
+        "en": "Quotas to the Central Asia FIRST Championship"
+      },
+      "dates": [
+        {
+          "k": "event",
+          "d": "2027-01-23",
+          "to": "2027-01-24"
+        }
+      ],
+      "url": "https://connect.ustem.kz/events/astana-first-qualifier-2027",
+      "src": "ustem",
+      "added": "2026-12-26"
+    },
+    {
+      "id": "first-social-media-challenge-2027",
+      "type": "sci",
+      "name": "FIRST Social Media Challenge",
+      "desc": {
+        "ru": "Онлайн-конкурс для команд FIRST: рассказать о своей команде в соцсетях. Для FIRST LEGO League — ещё один путь к квоте на национальный чемпионат, для остальных — призы.",
+        "kz": "FIRST командаларына арналған онлайн-байқау: командаң туралы әлеуметтік желіде айту. FIRST LEGO League үшін — ұлттық чемпионатқа квота алудың тағы бір жолы, басқаларына — жүлделер.",
+        "en": "An online contest for FIRST teams: tell your team's story on social media. For FIRST LEGO League it's another route to a national championship quota; for other categories, prizes."
+      },
+      "who": {
+        "ru": "Команды FIRST любого уровня",
+        "kz": "Кез келген деңгейдегі FIRST командалары",
+        "en": "FIRST teams of any level"
+      },
+      "where": {
+        "ru": "Онлайн",
+        "kz": "Онлайн",
+        "en": "Online"
+      },
+      "cost": {
+        "ru": "Бесплатно",
+        "kz": "Тегін",
+        "en": "Free"
+      },
+      "free": true,
+      "dates": [
+        {
+          "k": "sub",
+          "d": "2027-01-25"
+        }
+      ],
+      "url": "https://firstrobotics.kz/",
+      "src": "ustem",
+      "added": "2026-12-26"
+    },
+    {
+      "id": "central-asia-first-championship-2027",
+      "type": "sci",
+      "name": "Kazakhstan Central Asia FIRST Championship 2027",
+      "desc": {
+        "ru": "Национальный и центральноазиатский финал сезона FIRST на Alem Tech Fest. Победители едут на чемпионат мира FIRST в Хьюстон (США). Участвуют только команды с квотой, а посмотреть может каждый.",
+        "kz": "Alem Tech Fest-тегі FIRST маусымының ұлттық және орталықазиялық финалы. Жеңімпаздар Хьюстондағы (АҚШ) FIRST әлем чемпионатына барады. Тек квотасы бар командалар қатысады, ал көруге кез келген адам келе алады.",
+        "en": "The national and Central Asian FIRST season final at Alem Tech Fest. Winners go to the FIRST World Championship in Houston (USA). Only teams with a quota compete, but anyone can come and watch."
+      },
+      "who": {
+        "ru": "Команды с квотой: FTC, FLL Challenge, FLL Future Edition",
+        "kz": "Квотасы бар командалар: FTC, FLL Challenge, FLL Future Edition",
+        "en": "Teams with a quota: FTC, FLL Challenge, FLL Future Edition"
+      },
+      "where": {
+        "ru": "Астана, КНУС · Alem Tech Fest",
+        "kz": "Астана, ҚҰСУ · Alem Tech Fest",
+        "en": "Astana, KNUS · Alem Tech Fest"
+      },
+      "cost": {
+        "ru": "Без оргвзноса",
+        "kz": "Ұйымдастыру жарнасы жоқ",
+        "en": "No entry fee"
+      },
+      "free": true,
+      "prize": {
+        "ru": "Квоты на чемпионат мира FIRST",
+        "kz": "FIRST әлем чемпионатына квота",
+        "en": "Quotas to the FIRST World Championship"
+      },
+      "dates": [
+        {
+          "k": "event",
+          "d": "2027-02-18",
+          "to": "2027-02-21"
+        }
+      ],
+      "url": "https://alemtechfest.kz/",
+      "src": "ustem",
+      "added": "2026-12-26"
     }
   ]
 }

@@ -1520,5 +1520,75 @@
   "kw": "ООП особые дети инклюзия наставничество наставник волонтёр преподаватель репетитор английский математика детский дом центр поддержки детей FreeFlow Free Flow онлайн для новичков без опыта",
   "added": "2026-11-24",
   "format": "mixed"
+ },
+ {
+  "id": "ustem2612",
+  "cat": "eng",
+  "also": [
+   "it",
+   "stem"
+  ],
+  "slug": "ustem-foundation",
+  "verified": true,
+  "beginner": true,
+  "featured": false,
+  "free": false,
+  "marks": [
+   "intl"
+  ],
+  "checked": "2026-12-19",
+  "name": {
+   "ru": "USTEM Foundation",
+   "kz": "USTEM Foundation",
+   "en": "USTEM Foundation"
+  },
+  "tag": {
+   "ru": "Официальный оператор FIRST в Казахстане: команды по робототехнике для школьников и финал сезона в Астане",
+   "kz": "FIRST-тің Қазақстандағы ресми операторы: оқушыларға арналған робототехника командалары және маусым финалы Астанада",
+   "en": "Official FIRST operator in Kazakhstan: robotics teams for school students and the season final in Astana"
+  },
+  "about": {
+   "ru": "USTEM Foundation — фонд инженерного образования, официальный оператор программ FIRST в Казахстане, Кыргызстане и Узбекистане. Объединяет детей, педагогов и партнёров вокруг науки и технологий и проводит соревнования по робототехнике FIRST, RoboCup, дронам и Physical AI.\n\nFIRST — международная программа в 114 странах; опыт участия усиливает портфолио для поступления в университеты, включая зарубежные.\n\nПрограммы FIRST для школьников:\n— FIRST Tech Challenge (FTC): 12–18 лет, команда от 2 до 15 человек; робота проектируете, собираете и программируете сами;\n— FIRST LEGO League Challenge: 10–16 лет, команда от 2 до 8 человек;\n— FIRST LEGO League Future Edition: 8–16 лет, команда от 4 до 8 человек;\n— FIRST Robotics Competition (FRC): 14–18 лет.\n\nВозраст считается на 1 мая 2027 года. Для младших есть программы с 4 лет.\n\nКак попасть: в соревнованиях FIRST участвуют только команды. Присоединись к команде своей школы или другой организации — команду и ментора ищут в Telegram-сообществе FIRST Kazakhstan. Или собери свою команду при поддержке школы: нужен один или два взрослых ментора от 18 лет. На соревнование команду регистрирует ментор на платформе USTEM Connect, командам FTC нужна ещё регистрация в международной системе FIRST. Участникам до 18 лет нужно письменное согласие родителей.\n\nПуть команды: Regional или Qualifier → квота → Central Asia FIRST Championship в Астане → квота → чемпионат мира FIRST в Хьюстоне (США).\n\nВ Астане:\n— Astana FIRST Qualifier 2027: 23–24 января 2027;\n— Alem Tech Fest 2027: 18–21 февраля 2027, Казахский национальный университет спорта (КНУС). В рамках фестиваля — Kazakhstan Central Asia FIRST Championship 2027, национальный и центральноазиатский финал сезона.\n\nСколько стоит: в соревнованиях FIRST организационного взноса нет. Оборудование, проезд, проживание и питание команды оплачивают сами; можно привлекать спонсоров.\n\nДругие направления фонда: Alem Drone League, RoboCup, Battle of Bots, World Space Olympiad, CyberLabs, Physical AI. Положения — на connect.ustem.kz/rules.\n\nКонтакты:\n— FIRST Kazakhstan (для школьников и команд): firstrobotics.kz, Instagram @firstroboticskz, Telegram-канал @firstroboticskz, сообщество t.me/firstkazakhstan;\n— USTEM Foundation: ustem.kz, Instagram @ustem_foundation, hello@ustemfoundation.org, +7 708 021 01 01;\n— Alem Tech Fest: alemtechfest.kz, Instagram @alemtechfest.",
+   "kz": "USTEM Foundation — инженерлік білім беру қоры, Қазақстан, Қырғызстан және Өзбекстандағы FIRST бағдарламаларының ресми операторы. Балаларды, педагогтарды және серіктестерді ғылым мен технология төңірегінде біріктіреді, FIRST, RoboCup робототехникасы, дрондар және Physical AI бойынша жарыстар өткізеді.\n\nFIRST — 114 елдегі халықаралық бағдарлама; қатысу тәжірибесі университетке, оның ішінде шетелдік университетке түсуге арналған портфолионы күшейтеді.\n\nОқушыларға арналған FIRST бағдарламалары:\n— FIRST Tech Challenge (FTC): 12–18 жас, командада 2-ден 15 адамға дейін; роботты өздерің жобалап, құрастырып, бағдарламалайсыңдар;\n— FIRST LEGO League Challenge: 10–16 жас, командада 2-ден 8 адамға дейін;\n— FIRST LEGO League Future Edition: 8–16 жас, командада 4-тен 8 адамға дейін;\n— FIRST Robotics Competition (FRC): 14–18 жас.\n\nЖас 2027 жылғы 1 мамырдағы жағдай бойынша есептеледі. Кішілерге 4 жастан бастап бағдарламалар бар.\n\nҚалай қатысуға болады: FIRST жарыстарына тек командалар қатысады. Өз мектебіңнің немесе басқа ұйымның командасына қосыл — команда мен менторды FIRST Kazakhstan Telegram-қауымдастығынан іздейді. Немесе мектептің қолдауымен өз командаңды жина: 18 жастан асқан бір не екі ересек ментор керек. Жарысқа команданы ментор USTEM Connect платформасында тіркейді, FTC командаларына FIRST халықаралық жүйесінде де тіркелу керек. 18 жасқа толмаған қатысушыларға ата-ананың жазбаша келісімі қажет.\n\nКоманданың жолы: Regional немесе Qualifier → квота → Астанадағы Central Asia FIRST Championship → квота → Хьюстондағы (АҚШ) FIRST әлем чемпионаты.\n\nАстанада:\n— Astana FIRST Qualifier 2027: 2027 жылғы 23–24 қаңтар;\n— Alem Tech Fest 2027: 2027 жылғы 18–21 ақпан, Қазақ ұлттық спорт университеті (ҚҰСУ). Фестиваль аясында — Kazakhstan Central Asia FIRST Championship 2027, маусымның ұлттық және орталықазиялық финалы.\n\nҚұны: FIRST жарыстарында ұйымдастыру жарнасы жоқ. Жабдықты, жол жүруді, тұру мен тамақты командалар өздері төлейді; демеушілер тартуға болады.\n\nҚордың басқа бағыттары: Alem Drone League, RoboCup, Battle of Bots, World Space Olympiad, CyberLabs, Physical AI. Ережелер — connect.ustem.kz/rules сайтында.\n\nБайланыс:\n— FIRST Kazakhstan (оқушылар мен командаларға): firstrobotics.kz, Instagram @firstroboticskz, Telegram-арна @firstroboticskz, қауымдастық t.me/firstkazakhstan;\n— USTEM Foundation: ustem.kz, Instagram @ustem_foundation, hello@ustemfoundation.org, +7 708 021 01 01;\n— Alem Tech Fest: alemtechfest.kz, Instagram @alemtechfest.",
+   "en": "USTEM Foundation is an engineering education foundation and the official operator of FIRST programmes in Kazakhstan, Kyrgyzstan and Uzbekistan. It brings children, teachers and partners together around science and technology and runs FIRST and RoboCup robotics, drone and Physical AI competitions.\n\nFIRST is an international programme in 114 countries; taking part strengthens a portfolio for university applications, including abroad.\n\nFIRST programmes for school students:\n— FIRST Tech Challenge (FTC): ages 12–18, teams of 2 to 15; you design, build and program the robot yourselves;\n— FIRST LEGO League Challenge: ages 10–16, teams of 2 to 8;\n— FIRST LEGO League Future Edition: ages 8–16, teams of 4 to 8;\n— FIRST Robotics Competition (FRC): ages 14–18.\n\nAge is counted as of 1 May 2027. There are programmes for younger children from age 4.\n\nHow to join: only teams take part in FIRST competitions. Join your school's team or another organisation's team — teams and mentors look for each other in the FIRST Kazakhstan Telegram community. Or build your own team with your school's support: you need one or two adult mentors aged 18+. The mentor registers the team for competitions on the USTEM Connect platform; FTC teams also register in the international FIRST system. Participants under 18 need written parental consent.\n\nA team's path: Regional or Qualifier → quota → Central Asia FIRST Championship in Astana → quota → FIRST World Championship in Houston (USA).\n\nIn Astana:\n— Astana FIRST Qualifier 2027: 23–24 January 2027;\n— Alem Tech Fest 2027: 18–21 February 2027, Kazakh National University of Sports (KNUS). The festival hosts the Kazakhstan Central Asia FIRST Championship 2027, the national and Central Asian season final.\n\nCost: there is no organisational fee for FIRST competitions. Teams pay for equipment, travel, accommodation and meals themselves; they can look for sponsors.\n\nOther programmes of the foundation: Alem Drone League, RoboCup, Battle of Bots, World Space Olympiad, CyberLabs, Physical AI. Rules are at connect.ustem.kz/rules.\n\nContacts:\n— FIRST Kazakhstan (for students and teams): firstrobotics.kz, Instagram @firstroboticskz, Telegram channel @firstroboticskz, community t.me/firstkazakhstan;\n— USTEM Foundation: ustem.kz, Instagram @ustem_foundation, hello@ustemfoundation.org, +7 708 021 01 01;\n— Alem Tech Fest: alemtechfest.kz, Instagram @alemtechfest."
+  },
+  "age": "4–18",
+  "cost": {
+   "ru": "Без оргвзноса; набор и поездки — за счёт команды",
+   "kz": "Ұйымдастыру жарнасы жоқ; жабдық пен сапар — команда есебінен",
+   "en": "No organisational fee; kit and travel are paid by the team"
+  },
+  "sched": {
+   "ru": "Сезон 2026–2027: отборы в ноябре и январе, финал в Астане 18–21 февраля 2027",
+   "kz": "2026–2027 маусымы: іріктеу қараша мен қаңтарда, финал Астанада 2027 жылғы 18–21 ақпанда",
+   "en": "2026–2027 season: qualifiers in November and January, final in Astana on 18–21 February 2027"
+  },
+  "addr": {
+   "ru": "Астана",
+   "kz": "Астана",
+   "en": "Astana"
+  },
+  "langs": {
+   "ru": "Казахский, русский, английский",
+   "kz": "Қазақ, орыс, ағылшын тілдері",
+   "en": "Kazakh, Russian, English"
+  },
+  "tel": "",
+  "ig": "ustem_foundation",
+  "tg": "firstroboticskz",
+  "web": "https://firstrobotics.kz/",
+  "cta": {
+   "url": "https://t.me/firstkazakhstan",
+   "label": {
+    "ru": "Найти команду в Telegram",
+    "kz": "Telegram-да команда табу",
+    "en": "Find a team on Telegram"
+   }
+  },
+  "photo": "photos/ustem-foundation.jpg",
+  "fit": "cover",
+  "kw": "USTEM ЮСТЕМ FIRST ферст робототехника robotics FTC FLL FRC LEGO лего RoboCup робокап дроны drone Alem Tech Fest Physical AI команда ментор соревнования олимпиада инженерия USTEM Connect",
+  "added": "2026-12-26",
+  "format": "offline"
  }
 ]

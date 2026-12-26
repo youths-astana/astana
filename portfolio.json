@@ -1,0 +1,123 @@
+{
+  "updated": "2026-12-26",
+  "exams": [
+    {
+      "id": "ent",
+      "goal": ["kz", "both"],
+      "grades": [11],
+      "name": "ЕНТ",
+      "what": {
+        "ru": "Единое национальное тестирование: по его баллам поступают в вузы Казахстана. Основное ЕНТ для грантов проходит летом, январское — для поступления на платное.",
+        "kz": "Ұлттық бірыңғай тестілеу: Қазақстан ЖОО-ларына оның балы бойынша түседі. Грантқа арналған негізгі ҰБТ жазда өтеді, қаңтардағысы — ақылы бөлімге түсу үшін.",
+        "en": "The Unified National Test: Kazakhstan's universities admit students by its score. The main UNT for state grants is in summer; the January UNT is for paid places."
+      },
+      "sessions": [
+        {
+          "reg": "2026-12-30",
+          "d": "2027-01-10",
+          "to": "2027-02-10",
+          "n": {"ru": "Январское ЕНТ", "kz": "Қаңтардағы ҰБТ", "en": "January UNT"},
+          "note": {
+            "ru": "Заявка до 18:00 на app.testcenter.kz или в приложении UTO",
+            "kz": "Өтінім 18:00-ге дейін app.testcenter.kz сайтында немесе UTO қосымшасында",
+            "en": "Apply by 18:00 at app.testcenter.kz or in the UTO app"
+          }
+        }
+      ],
+      "later": {
+        "ru": "Основное ЕНТ — летом 2027. Даты объявит Национальный центр тестирования.",
+        "kz": "Негізгі ҰБТ — 2027 жылдың жазында. Күндерін Ұлттық тестілеу орталығы жариялайды.",
+        "en": "The main UNT is in summer 2027. The National Testing Centre will announce the dates."
+      },
+      "tip": {
+        "11": {"ru": "Твой год. Проверь, на какие специальности нужны твои два профильных предмета.", "kz": "Сенің жылың. Екі бейіндік пәнің қай мамандықтарға керек екенін тексер.", "en": "This is your year. Check which majors accept your two profile subjects."},
+        "10": {"ru": "Сдаёшь в 11 классе. Сейчас выбери специальность и два профильных предмета под неё.", "kz": "11-сыныпта тапсырасың. Қазір мамандықты және оған керек екі бейіндік пәнді таңда.", "en": "You sit it in grade 11. Now pick a major and the two profile subjects it needs."},
+        "low": {"ru": "Пока рано. Подтягивай математику, грамотность чтения и предметы, которые нравятся.", "kz": "Әзірге ерте. Математиканы, оқу сауаттылығын және ұнайтын пәндерді күшейт.", "en": "Too early for now. Work on maths, reading literacy and the subjects you like."}
+      },
+      "links": [
+        {"n": {"ru": "Национальный центр тестирования", "kz": "Ұлттық тестілеу орталығы", "en": "National Testing Centre"}, "u": "https://testcenter.kz/"}
+      ]
+    },
+    {
+      "id": "ielts",
+      "goal": ["abroad", "both"],
+      "grades": [10, 11],
+      "name": "IELTS",
+      "what": {
+        "ru": "Экзамен по английскому для поступления за рубеж. Его принимают и часть вузов Казахстана.",
+        "kz": "Шетелге түсуге арналған ағылшын тілі емтиханы. Оны Қазақстанның кейбір ЖОО-лары да қабылдайды.",
+        "en": "An English exam for studying abroad. Some universities in Kazakhstan accept it too."
+      },
+      "sessions": [],
+      "later": {
+        "ru": "Твёрдого расписания нет: тест в Астане проводят много раз в месяц. Дату выбираешь сам при записи.",
+        "kz": "Тұрақты кесте жоқ: Астанада тест айына бірнеше рет өтеді. Күнді жазылғанда өзің таңдайсың.",
+        "en": "There's no single schedule: the test runs many times a month in Astana. You pick a date when you book."
+      },
+      "tip": {
+        "11": {"ru": "Сдавай за 2–3 месяца до первых дедлайнов вузов: так останется время пересдать.", "kz": "ЖОО-лардың алғашқы мерзімінен 2–3 ай бұрын тапсыр: қайта тапсыруға уақыт қалады.", "en": "Take it 2–3 months before your first university deadlines, so there's time for a retake."},
+        "10": {"ru": "Обычно сдают в 10–11 классе. Результат принимают 2 года — можно сдать уже сейчас.", "kz": "Әдетте 10–11-сыныпта тапсырады. Нәтиже 2 жыл жарамды — қазірдің өзінде тапсыруға болады.", "en": "Students usually take it in grades 10–11. Results are accepted for 2 years, so you could take it now."},
+        "low": {"ru": "Пока рано сдавать. Лучшая подготовка сейчас — говорить: разговорные клубы ниже.", "kz": "Тапсыруға әзірге ерте. Қазір ең жақсы дайындық — сөйлеу: төмендегі сөйлесу клубтары.", "en": "Too early to sit it. The best prep now is speaking: see the speaking clubs below."}
+      },
+      "links": [
+        {"n": {"ru": "Официальный сайт IELTS: запись и бесплатная подготовка", "kz": "IELTS ресми сайты: жазылу және тегін дайындық", "en": "Official IELTS site: booking and free prep"}, "u": "https://ielts.org/"}
+      ]
+    },
+    {
+      "id": "sat",
+      "goal": ["abroad", "both"],
+      "grades": [10, 11],
+      "name": "SAT",
+      "what": {
+        "ru": "Экзамен по математике и английскому для поступления в вузы США и многие университеты мира. Сдаётся на компьютере в приложении Bluebook, 2 часа 14 минут.",
+        "kz": "АҚШ пен әлемнің көп университеттеріне түсуге арналған математика және ағылшын тілі емтиханы. Bluebook қосымшасында компьютерде тапсырылады, 2 сағат 14 минут.",
+        "en": "A maths and English exam for US universities and many others worldwide. Taken on a computer in the Bluebook app, 2 hours 14 minutes."
+      },
+      "sessions": [
+        {"reg": "2027-02-19", "d": "2027-03-06"},
+        {"reg": "2027-04-16", "d": "2027-05-01"},
+        {"reg": "2027-05-21", "d": "2027-06-05"}
+      ],
+      "later": {
+        "ru": "Поздняя запись — ещё 4 дня после основного срока, за доплату.",
+        "kz": "Кешіккен жазылу — негізгі мерзімнен кейін тағы 4 күн, қосымша ақыға.",
+        "en": "Late registration stays open 4 more days after the deadline, for an extra fee."
+      },
+      "tip": {
+        "11": {"ru": "Возьми ближайшую дату: если балл не устроит, успеешь пересдать до дедлайнов.", "kz": "Ең жақын күнді ал: балл ұнамаса, мерзімге дейін қайта тапсырып үлгересің.", "en": "Take the nearest date: if the score isn't enough, there's time to retake before deadlines."},
+        "10": {"ru": "Обычно сдают в 10–11 классе. Начни с бесплатного пробного теста в Bluebook.", "kz": "Әдетте 10–11-сыныпта тапсырады. Bluebook-тағы тегін сынақ тестінен баста.", "en": "Students usually take it in grades 10–11. Start with a free practice test in Bluebook."},
+        "low": {"ru": "Пока рано сдавать, но можно начать бесплатный курс на Khan Academy.", "kz": "Тапсыруға әзірге ерте, бірақ Khan Academy-дегі тегін курсты бастауға болады.", "en": "Too early to sit it, but you can start the free Khan Academy course."}
+      },
+      "links": [
+        {"n": {"ru": "Запись на SAT (College Board)", "kz": "SAT-қа жазылу (College Board)", "en": "Register for the SAT (College Board)"}, "u": "https://satsuite.collegeboard.org/sat/registration"},
+        {"n": {"ru": "Бесплатная подготовка: Khan Academy", "kz": "Тегін дайындық: Khan Academy", "en": "Free prep: Khan Academy"}, "u": "https://www.khanacademy.org/digital-sat"},
+        {"n": {"ru": "Пробные тесты: Bluebook", "kz": "Сынақ тесттері: Bluebook", "en": "Practice tests: Bluebook"}, "u": "https://bluebook.collegeboard.org/"}
+      ]
+    }
+  ],
+  "programs": [
+    {
+      "id": "flex",
+      "grades": [8, 9, 10],
+      "name": "FLEX",
+      "what": {
+        "ru": "Бесплатная программа обмена от Госдепартамента США: учебный год в американской школе и жизнь в принимающей семье. Перелёт, проживание, школа и страховка — за счёт программы.",
+        "kz": "АҚШ Мемлекеттік департаментінің тегін алмасу бағдарламасы: американ мектебінде бір оқу жылы және қабылдаушы отбасында тұру. Ұшу, тұру, мектеп және сақтандыру — бағдарлама есебінен.",
+        "en": "A free US State Department exchange: a school year at an American high school, living with a host family. Flights, housing, school and insurance are covered."
+      },
+      "status": {
+        "ru": "На 2027–2028 год подавали ученики 9 и 10 класса (2010–2011 года рождения). Приём шёл осенью 2026 и, скорее всего, уже закрыт — проверь на сайте. Следующий набор обычно открывается осенью.",
+        "kz": "2027–2028 жылға 9 және 10-сынып оқушылары (2010–2011 жылы туғандар) өтінім берді. Қабылдау 2026 жылдың күзінде өтті және, бәлкім, жабылып қойған — сайттан тексер. Келесі қабылдау әдетте күзде ашылады.",
+        "en": "For 2027–2028, students in grades 9 and 10 (born 2010–2011) could apply. Applications ran in autumn 2026 and have most likely closed — check the site. The next round usually opens in autumn."
+      },
+      "need": {
+        "ru": "Нужно: английский, хорошие оценки и гражданство Казахстана. Ученикам НИШ — только в 10 классе.",
+        "kz": "Керегі: ағылшын тілі, жақсы бағалар және Қазақстан азаматтығы. НЗМ оқушыларына — тек 10-сыныпта.",
+        "en": "You need English, good grades and Kazakhstan citizenship. NIS students can apply only in grade 10."
+      },
+      "links": [
+        {"n": {"ru": "Официальный сайт FLEX", "kz": "FLEX ресми сайты", "en": "Official FLEX site"}, "u": "https://discoverflexglobal.org/"}
+      ]
+    }
+  ]
+}
