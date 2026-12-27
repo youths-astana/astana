@@ -2710,6 +2710,22 @@
   }
 
   // ---------- chrome (header/footer) ----------
+  // Шапка не должна вылезать за край экрана ни на одном языке: казахские подписи
+  // длиннее, а на «Лагерях» к логотипу добавляется «× Лагеря». Если строка не
+  // помещается, по шагам прячем лишнее: 1 — «× Лагеря» и город, 2 — подпись
+  // «Портфолио» (остаётся значок), 3 — значки в меню разделов.
+  var fitRaf = 0;
+  function fitHeader() {
+    var top = document.querySelector('header.top'), row = top && top.querySelector('.top-in');
+    if (!row) return;
+    top.removeAttribute('data-tight');
+    for (var k = 1; k <= 3 && row.scrollWidth > row.clientWidth; k++) top.setAttribute('data-tight', String(k));
+  }
+  window.addEventListener('resize', function () {
+    if (fitRaf) return;
+    fitRaf = requestAnimationFrame(function () { fitRaf = 0; fitHeader(); });
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeader);
   function renderChrome(r) {
     var T = STR[state.lang];
     document.documentElement.lang = LANGS.filter(function (l) { return l.id === state.lang; })[0].html;
@@ -3583,6 +3599,7 @@
     if (changedPage) fpOpen = false;
     renderChrome(r);
     syncNav(r);
+    fitHeader();
     document.documentElement.setAttribute('data-screen', r.screen);
     var pc = r.screen === 'club' && findClub(r.id);
     if (pc) document.documentElement.style.setProperty('--page-h', hueOf(pc.cat));

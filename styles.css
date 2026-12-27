@@ -2332,6 +2332,15 @@ a.more { display: flex; align-items: center; justify-content: center; text-align
 .nav-pf:hover, .nav-pf[aria-current="page"] { background: var(--navy); border-color: var(--navy); color: #fff }
 .nav-pf:hover .ic-svg, .nav-pf[aria-current="page"] .ic-svg { color: #fff }
 @media (max-width: 1099px) { .nav-pf { width: 40px; padding: 0; justify-content: center } .nav-pf span { display: none } }
+/* Значок «Портфолио» не сжимается; если шапка не помещается (app.js → fitHeader),
+   прячем лишнее по шагам. */
+.nav-pf { flex: none }
+header.top[data-tight] .qx, header.top[data-tight] .brand .city { display: none }
+header.top[data-tight="2"] .nav-pf, header.top[data-tight="3"] .nav-pf { width: 40px; padding: 0; justify-content: center }
+header.top[data-tight="2"] .nav-pf span, header.top[data-tight="3"] .nav-pf span { display: none }
+header.top[data-tight="3"] .pnav-h .pn-ic { display: none }
+/* 320 px: значок «Портфолио» и языки на пару пикселей ближе — иначе шапка шире экрана на 1 px */
+@media (max-width: 359px) { .nav-pf { margin-left: 0 } .langs { margin-left: 2px } }
 html[data-screen="club"][data-card-theme="navy"] .nav-pf, html[data-screen="club"][data-card-theme="midnight"] .nav-pf { background: rgb(255 255 255 / .1); border-color: rgb(255 255 255 / .14); color: #fff }
 html[data-screen="club"][data-card-theme="navy"] .nav-pf .ic-svg, html[data-screen="club"][data-card-theme="midnight"] .nav-pf .ic-svg { color: #fff }
 
