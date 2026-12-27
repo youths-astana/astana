@@ -497,6 +497,8 @@
     return !r || (state.age >= r.min && state.age <= r.max);
   }
 
+  // Волонтёрство: этих советуем первыми — в каталоге («Волонтёрство») и в «Портфолио». Решение Дамира 27.12.2026.
+  var VOL_FIRST = ['jas-volunteers', 'tumar-global', 'jenis-jastary'];
   function filtered() {
     var list = allClubs();
     if (state.cat !== 'all') list = list.filter(function (c) { return inCat(c, state.cat); });
@@ -545,6 +547,11 @@
     if (state.sort !== 'az' && !state.near) {
       var pinned = rest.filter(function (c) { return c.pin > 0; }).sort(function (a, b) { return a.pin - b.pin; });
       rest = pinned.concat(rest.filter(function (c) { return !(c.pin > 0); }));
+      if (state.cat === 'vol') {
+        var vf = rest.filter(function (c) { return VOL_FIRST.indexOf(c.slug) !== -1; })
+          .sort(function (a, b) { return VOL_FIRST.indexOf(a.slug) - VOL_FIRST.indexOf(b.slug); });
+        rest = vf.concat(rest.filter(function (c) { return VOL_FIRST.indexOf(c.slug) === -1; }));
+      }
     }
     return top.concat(rest);
   }
@@ -1274,11 +1281,14 @@
     return list.map(function (c, i) {
       var k = !dc ? 0 : hasCoords(c) ? distKm(dc.lat, dc.lng, c.lat, c.lng) : c.dist === p.d ? 0 : c.format === 'online' ? 12 : 99;
       return { c: c, i: i, t: tier(c), k: k };
-    }).filter(function (x) { return x.t >= 0; })
+    }).filter(function (x) { return x.t !== -1; })
       .sort(function (a, b) { return a.t - b.t || a.k - b.k || a.i - b.i; }).map(function (x) { return x.c; });
   }
   function pfVol(p) {
-    return pfNear(allClubs().filter(function (c) { return pfFits(c, p); }), p, function (c) { return c.cat === 'vol' ? 0 : inCat(c, 'vol') ? 1 : -1; });
+    return pfNear(allClubs().filter(function (c) { return pfFits(c, p); }), p, function (c) {
+      var k = VOL_FIRST.indexOf(c.slug);
+      return k !== -1 ? k : c.cat === 'vol' ? 3 : inCat(c, 'vol') ? 4 : -1;
+    });
   }
   // Разговорные клубы: сначала прямо так названные (American Corner), потом языковые
   // и дебатные клубы, потом дворцы школьников, где языки — одно из многих направлений.
@@ -1293,10 +1303,6 @@
     p.i.forEach(function (k) { (PF_CT[k] || []).forEach(function (t) { types[t] = 1; }); });
     var open = liveContests().filter(function (x) { return !x.m.closed; });
     return p.i.length ? open.filter(function (x) { return types[x.c.type]; }) : open;
-  }
-  function pfShortDate(iso, L) {
-    var d = dayStart(iso);
-    return d ? '<span class="pf-date"><b>' + d.getDate() + '</b><i>' + esc(monthName(d, L).slice(0, 3)) + '</i></span>' : '';
   }
   function pfRange(s, L) { return longDate(s.d, L) + (s.to ? ' – ' + longDate(s.to, L) : ''); }
 
@@ -1319,8 +1325,11 @@
       '<div class="wrap ct-body pf-body">' +
       '<div class="pf-form" id="pf-form" data-reveal>' + pfFormHTML() + '</div>' +
       '<div id="pf-plan">' + pfPlanHTML() + '</div>' +
-      '<section class="pf-sec pf-ach" id="pf-ach" data-reveal>' + pfAchHTML() + '</section>' +
-      '<section class="pf-ai" id="pf-ai" data-reveal>' + pfAiHTML() + '</section>' +
+      '<section class="pf-duo" data-reveal>' +
+      '<div class="pf-ach" id="pf-ach">' + pfAchHTML() + '</div>' +
+      '<p class="pf-to-ai"><span>' + icon('down', 16) + esc(T.pf_to_ai) + '</span></p>' +
+      '<div class="pf-ai" id="pf-ai">' + pfAiHTML() + '</div>' +
+      '</section>' +
       '</div></div>';
   }
   // Цифры под заголовком считаются по анкете: что подходит именно тебе.
@@ -1359,7 +1368,8 @@
       '<div class="pf-q"><label class="pf-ql" for="pf-dist">' + esc(T.pf_q_dist) + '</label>' +
       '<select id="pf-dist" class="pf-sel" data-pf-dist><option value="">' + esc(T.pf_dist_any) + '</option>' +
       DISTRICTS.map(function (d) { return '<option value="' + esc(d.id) + '"' + (p.d === d.id ? ' selected' : '') + '>' + esc(d[L]) + '</option>'; }).join('') +
-      '</select></div>';
+      '</select></div>' +
+      '<p class="pf-priv">' + icon('shield', 15) + esc(T.pf_priv) + '</p>';
   }
   function pfSyncForm() {
     var p = pfGet();
@@ -1378,38 +1388,7 @@
     return pfClubsHTML('vol', T.pf_vol_h, T.pf_vol_p, pfVol(p), 'vol', p, L, T) +
       pfContestsHTML(p, L, T) + pfCampsHTML(p, L, T) + pfProgramsHTML(p, L, T) +
       pfClubsHTML('talk', T.pf_speak_h, T.pf_speak_p, pfSpeak(p), 'lang', p, L, T) +
-      pfExamsHTML(p, L, T) + pfStepsHTML(p, L, T);
-  }
-  // «Ближайшие шаги»: запись на экзамены своего класса и дедлайны конкурсов — по порядку.
-  function pfStepsHTML(p, L, T) {
-    var steps = [];
-    pfExams(p).forEach(function (x) {
-      if ((x.grades || []).indexOf(p.g) === -1) return;
-      var m = pfSession(x);
-      if (!m) return;
-      var nm = tr(m.s.n, L) || x.name;
-      var link = (x.links || [])[0];
-      steps.push({
-        d: m.d, n: daysTo(m.d), h: 250,
-        t: m.k === 'reg' ? T.pf_reg.replace('{x}', nm) : nm,
-        s: (m.k === 'reg' ? T.pf_test_on.replace('{d}', pfRange(m.s, L)) : T.pf_test + ' ' + pfRange(m.s, L)) + (m.s.note ? ' · ' + tr(m.s.note, L) : ''),
-        u: link ? safeUrl(link.u) : '', ext: true
-      });
-    });
-    // Конкурсов здесь — два ближайших: полный список ниже, в «Конкурсах по интересам».
-    pfContests(p).slice(0, 2).forEach(function (x) {
-      steps.push({ d: x.m.d, n: x.m.n, h: (CT_TYPES[x.c.type] || CT_TYPES.biz)[0], t: tr(x.c.name, L), s: (T['ct_t_' + x.c.type] || '') + ' · ' + T['ct_k_' + x.m.k] + ' ' + longDate(x.m.d, L), u: '#/contests/' + encodeURIComponent(x.c.id) });
-    });
-    steps.sort(function (a, b) { return a.d.localeCompare(b.d); });
-    steps = steps.slice(0, 6);
-    return '<section class="pf-sec" data-reveal>' + pfHead('flame', T.pf_steps_h, T.pf_steps_p) +
-      (steps.length ? '<ol class="pf-steps">' + steps.map(function (s) {
-        var left = s.n != null && s.n >= 0 ? '<span class="pf-left' + (s.n <= 7 ? ' hot' : '') + '">' + esc(leftText(s.n, L)) + '</span>' : '';
-        var inner = pfShortDate(s.d, L) + '<span class="pf-st"><b>' + esc(s.t) + '</b><span>' + esc(s.s) + '</span></span>' + left;
-        return '<li class="pf-step" style="--h:' + s.h + '">' + (s.u
-          ? '<a href="' + esc(s.u) + '"' + (s.ext ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a>'
-          : '<div>' + inner + '</div>') + '</li>';
-      }).join('') + '</ol>' : '<p class="pf-wait">' + esc(T.pf_steps_none) + '</p>') + '</section>';
+      pfExamsHTML(p, L, T);
   }
   function pfLinks(list, L) {
     var ls = (list || []).filter(function (x) { return safeUrl(x.u); });
@@ -1435,7 +1414,7 @@
     }).join('') + '</div></section>';
   }
   function pfClubsHTML(ic, h, sub, list, cat, p, L, T) {
-    var near = p.d && list.length ? ' ' + T.pf_near : '';
+    var near = cat === 'vol' && list.length ? ' ' + (p.d ? T.pf_vol_near : T.pf_vol_first) : p.d && list.length ? ' ' + T.pf_near : '';
     return '<section class="pf-sec" data-reveal>' + pfHead(ic, h, sub + near) +
       (list.length ? '<div class="grid pf-grid">' + list.slice(0, 3).map(function (c) { return cardHTML(c, L, T); }).join('') + '</div>' +
         (list.length > 3 ? '<button class="pf-more" type="button" data-action="go-cat" data-id="' + cat + '">' + esc(T.pf_all) + icon('arrow', 16) + '</button>' : '')
@@ -1472,7 +1451,7 @@
   function pfAchHTML() {
     var L = state.lang, T = STR[L], p = pfGet(), y = new Date().getFullYear(), years = [];
     for (var k = 0; k < 6; k++) years.push(y - k);
-    return pfHead('check', T.pf_ach_h, T.pf_ach_p) +
+    return '<div class="pf-sec-head pf-nhead"><span class="pf-n" aria-hidden="true">1</span><div><h2 class="pf-sec-h">' + esc(T.pf_ach_h) + '</h2><p class="pf-sec-p">' + esc(T.pf_ach_p) + '</p></div></div>' +
       '<form class="pf-add" data-pf-ach autocomplete="off">' +
       '<label class="sr-only" for="pf-ach-t">' + esc(T.pf_ach_lbl) + '</label>' +
       '<input id="pf-ach-t" name="t" maxlength="140" required placeholder="' + esc(T.pf_ach_ph) + '">' +
@@ -1499,9 +1478,20 @@
       .replace('{ints}', ints || T.pf_ai_none)
       .replace('{ach}', p.a.length ? '\n' + pfAchText(p, L) : T.pf_ai_none);
   }
+  function pfInHTML() {
+    var L = state.lang, T = STR[L], p = pfGet();
+    var it = [
+      '<li>' + esc(p.g ? T.pf_grade_n.replace('{n}', p.g) : T.pf_in_nog) + '</li>',
+      p.goal ? '<li>' + esc(T['pf_goal_' + p.goal]) + '</li>' : '',
+      '<li>' + esc(T.pf_in_int.replace('{n}', p.i.length)) + '</li>',
+      '<li class="pf-in-ach' + (p.a.length ? '' : ' none') + '" data-pf-ach-count>' + icon('check', 15) + esc(p.a.length ? T.pf_in_ach.replace('{n}', p.a.length) : T.pf_in_ach0) + '</li>'
+    ];
+    return '<div class="pf-in"><b>' + esc(T.pf_in_h) + '</b><ul>' + it.join('') + '</ul></div>';
+  }
   function pfAiHTML() {
     var T = STR[state.lang];
-    return '<div class="pf-ai-txt"><h2>' + icon('spark', 24) + '<span>' + esc(T.pf_ai_h) + '</span></h2><p>' + esc(T.pf_ai_p) + '</p>' +
+    return '<div class="pf-ai-txt"><div class="pf-nhead"><span class="pf-n" aria-hidden="true">2</span><h2>' + esc(T.pf_ai_h) + '</h2></div><p>' + esc(T.pf_ai_p) + '</p>' +
+      pfInHTML() +
       '<p class="pf-ai-warn">' + icon('shield', 17) + '<span>' + esc(T.pf_ai_warn) + '</span></p></div>' +
       '<div class="pf-ai-act"><button type="button" class="own-btn" data-action="pf-ai">' + icon('copy', 20) + esc(T.pf_ai_b) + '</button>' +
       '<details class="pf-ai-see"><summary>' + esc(T.pf_ai_show) + '</summary><pre>' + esc(pfPrompt(state.lang)) + '</pre></details></div>';
@@ -1521,6 +1511,13 @@
     if (ai) {
       var pre = ai.querySelector('.pf-ai-see pre');
       if (pre) pre.textContent = pfPrompt(state.lang);
+      var inl = ai.querySelector('.pf-in');
+      if (inl) {
+        inl.outerHTML = pfInHTML();
+        // Достижение добавили или удалили — счётчик в запросе для ИИ коротко подсвечивается.
+        var cnt = what === 'ach' && ai.querySelector('[data-pf-ach-count]');
+        if (cnt) cnt.classList.add('bump');
+      }
     }
   }
   // Ссылка на раздел с главной: одна строка, не спорит с каталогом.
