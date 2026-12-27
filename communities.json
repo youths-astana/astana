@@ -271,7 +271,7 @@
   ],
   "web": "https://dvorets.edu.kz/ru/",
   "fit": "cover",
-  "pin": 4,
+  "pin": 5,
   "added": "2026-11-04",
   "format": "offline"
  },
@@ -1531,7 +1531,8 @@
   "slug": "ustem-foundation",
   "verified": true,
   "beginner": true,
-  "featured": true,
+  "featured": false,
+  "pin": 4,
   "free": false,
   "marks": [
    "intl"
