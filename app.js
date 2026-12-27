@@ -1262,6 +1262,7 @@
   function pfTip(x, p) { var t = x.tip || {}; return t[p.g >= 11 ? '11' : p.g === 10 ? '10' : 'low']; }
   // Возраст по классу: в 7 классе обычно 13 лет, в 11 — 17. Берём и год постарше: день рождения мог пройти.
   function pfFits(c, p) {
+    if (!p.g) return true;
     var r = ageRange(c.age), a = p.g + 6;
     return !r || (a >= r.min && a <= r.max) || (a + 1 >= r.min && a + 1 <= r.max);
   }
@@ -1299,22 +1300,50 @@
   }
   function pfRange(s, L) { return longDate(s.d, L) + (s.to ? ' – ' + longDate(s.to, L) : ''); }
 
+  // Страница в стиле «Конкурсов»: тёмно-синий фон с живыми точками, крупное слово
+  // и цифры. Анкета — белая карточка; выбранные кнопки заливаются тёмно-синим.
   function pfView() {
     var T = STR[state.lang];
-    if (!PF) loadPF().then(function () { if (route().screen === 'portfolio') pfRepaint(); });
-    if (!CONTESTS) loadContests().then(function () { if (route().screen === 'portfolio') pfRepaint(); });
-    return '<section class="screen wrap pf">' +
-      '<a class="back" href="#/">' + esc(T.back) + '</a>' +
-      '<div class="pf-head" data-kids>' +
-      '<p class="pf-kick">' + icon('pf', 16) + esc(T.pf_kick) + '</p>' +
-      '<h1 class="pf-h">' + esc(T.pf_h) + '</h1>' +
-      '<p class="pf-p">' + esc(T.pf_p) + '</p></div>' +
+    var again = function () { if (route().screen === 'portfolio') pfRepaint(); };
+    if (!PF) loadPF().then(again);
+    if (!CONTESTS) loadContests().then(again);
+    if (!CAMPS) loadCamps().then(again);
+    return '<div class="ct pf">' +
+      '<div class="ct-bg" aria-hidden="true"><div class="ct-bg-in" data-dots></div></div>' +
+      '<section class="ct-top wrap" data-kids>' +
+      '<p class="hero-kicker"><span class="pulse"></span>' + esc(T.pf_kick) + '</p>' +
+      '<h1 class="ct-h' + (T.pf_h.length > 8 ? ' long' : '') + '"><span class="ct-word">' + esc(T.pf_h) + '</span></h1>' +
+      '<p class="ct-lead">' + esc(T.pf_p) + '</p>' +
+      '<ul class="cs-stats ct-stats" id="pf-stats">' + pfStatsHTML() + '</ul>' +
+      '</section>' +
+      '<div class="wrap ct-body pf-body">' +
       '<div class="pf-form" id="pf-form" data-reveal>' + pfFormHTML() + '</div>' +
       '<div id="pf-plan">' + pfPlanHTML() + '</div>' +
-      '<section class="pf-sec" id="pf-ach">' + pfAchHTML() + '</section>' +
+      '<section class="pf-sec pf-ach" id="pf-ach" data-reveal>' + pfAchHTML() + '</section>' +
       '<section class="pf-ai" id="pf-ai" data-reveal>' + pfAiHTML() + '</section>' +
-      '</section>';
+      '</div></div>';
   }
+  // Цифры под заголовком считаются по анкете: что подходит именно тебе.
+  function pfStatsHTML() {
+    var T = STR[state.lang], p = pfGet();
+    var st = [
+      [CONTESTS ? pfContests(p).length : '—', p.i.length ? T.pf_st_ct_i : T.pf_st_ct],
+      [pfVol(p).length, T.pf_st_vol],
+      [CAMPS && PF ? pfCamps(p).length + pfProgs(p).length : '—', T.pf_st_abroad]
+    ];
+    return st.map(function (x) { return '<li><b>' + x[0] + '</b><span>' + esc(x[1]) + '</span></li>'; }).join('');
+  }
+  // Наши летние программы (camps.json): по возрасту, если он указан.
+  function pfCamps(p) {
+    return campList().filter(function (c) {
+      var r = ageRange(c.age), a = p.g + 6;
+      return !p.g || !r || (a >= r.min && a <= r.max) || (a + 1 >= r.min && a + 1 <= r.max);
+    });
+  }
+  function pfProgs(p) {
+    return PF && PF.programs ? PF.programs.filter(function (x) { return !p.g || (x.grades || []).indexOf(p.g) !== -1; }) : [];
+  }
+
   function pfFormHTML() {
     var L = state.lang, T = STR[L], p = pfGet();
     function chip(act, id, label, on, h) {
@@ -1346,10 +1375,10 @@
     var L = state.lang, T = STR[L], p = pfGet();
     if (!p.g || !p.goal) return '<p class="pf-wait">' + icon('spark', 20) + '<span>' + esc(T.pf_start) + '</span></p>';
     if (!PF) return '<p class="pf-wait" role="status">' + esc(T.pf_loading) + '</p>';
-    return pfStepsHTML(p, L, T) + pfExamsHTML(p, L, T) +
-      pfClubsHTML('vol', T.pf_vol_h, T.pf_vol_p, pfVol(p), 'vol', p, L, T) +
+    return pfClubsHTML('vol', T.pf_vol_h, T.pf_vol_p, pfVol(p), 'vol', p, L, T) +
+      pfContestsHTML(p, L, T) + pfCampsHTML(p, L, T) + pfProgramsHTML(p, L, T) +
       pfClubsHTML('talk', T.pf_speak_h, T.pf_speak_p, pfSpeak(p), 'lang', p, L, T) +
-      pfContestsHTML(p, L, T) + pfProgramsHTML(p, L, T);
+      pfExamsHTML(p, L, T) + pfStepsHTML(p, L, T);
   }
   // «Ближайшие шаги»: запись на экзамены своего класса и дедлайны конкурсов — по порядку.
   function pfStepsHTML(p, L, T) {
@@ -1414,25 +1443,32 @@
   }
   function pfContestsHTML(p, L, T) {
     if (!CONTESTS) return '';
-    var list = pfContests(p).slice(0, 5);
+    var list = pfContests(p).slice(0, 3);
     return '<section class="pf-sec" data-reveal>' + pfHead('trophy', T.pf_ct_h, p.i.length ? T.pf_ct_p : T.pf_ct_pick) +
-      (list.length ? '<ol class="pf-steps">' + list.map(function (x) {
-        var t = CT_TYPES[x.c.type] || CT_TYPES.biz;
-        return '<li class="pf-step" style="--h:' + t[0] + '"><a href="#/contests/' + esc(encodeURIComponent(x.c.id)) + '">' + pfShortDate(x.m.d, L) +
-          '<span class="pf-st"><b>' + esc(tr(x.c.name, L)) + '</b><span>' + esc((T['ct_t_' + x.c.type] || '') + ' · ' + T['ct_k_' + x.m.k] + ' ' + longDate(x.m.d, L)) + '</span></span>' +
-          '<span class="pf-left' + (x.m.n <= 7 ? ' hot' : '') + '">' + esc(leftText(Math.max(0, x.m.n), L)) + '</span></a></li>';
-      }).join('') + '</ol>' : '<p class="pf-wait">' + esc(T.pf_ct_none) + '</p>') +
+      (list.length ? '<div class="ct-grid">' + list.map(function (x) { return ctCardHTML(x, L, T); }).join('') + '</div>'
+        : '<p class="pf-wait">' + esc(T.pf_ct_none) + '</p>') +
       '<a class="pf-more" href="#/contests">' + esc(T.pf_ct_all) + icon('arrow', 16) + '</a></section>';
   }
-  function pfProgramsHTML(p, L, T) {
-    var xs = PF && PF.programs ? PF.programs.filter(function (x) { return (x.grades || []).indexOf(p.g) !== -1; }) : [];
+  // Наши летние языковые программы — первыми среди поездок. Карточки те же, что
+  // в «Лагерях 2027», с пометкой «Реклама».
+  function pfCampsHTML(p, L, T) {
+    var xs = pfCamps(p);
     if (!xs.length) return '';
-    return '<section class="pf-sec" data-reveal>' + pfHead('globe', T.pf_prog_h, '') + '<div class="pf-cards">' + xs.map(function (x) {
-      return '<article class="pf-card"><h3>' + esc(x.name) + '</h3><p>' + esc(tr(x.what, L)) + '</p>' +
+    return '<section class="pf-sec pf-camps" data-reveal>' + pfHead('plane', T.pf_camps_h, T.pf_camps_p) +
+      '<div class="pf-cx">' + xs.map(function (c) { return campCardHTML(c, L, T); }).join('') + '</div>' +
+      '<a class="pf-more" href="#/camps">' + esc(T.pf_camps_all) + icon('arrow', 16) + '</a></section>';
+  }
+
+  function pfProgramsHTML(p, L, T) {
+    var xs = pfProgs(p);
+    if (!xs.length) return '';
+    return '<section class="pf-sec" data-reveal>' + pfHead('globe', T.pf_prog_h, T.pf_prog_p) + '<div class="pf-cards">' + xs.map(function (x) {
+      return '<article class="pf-card"><h3>' + esc(tr(x.name, L)) + '</h3><p>' + esc(tr(x.what, L)) + '</p>' +
         (x.status ? '<p class="pf-status">' + icon('cal', 17) + '<span>' + esc(tr(x.status, L)) + '</span></p>' : '') +
         (x.need ? '<p>' + esc(tr(x.need, L)) + '</p>' : '') + pfLinks(x.links, L) + '</article>';
     }).join('') + '</div></section>';
   }
+
   function pfAchHTML() {
     var L = state.lang, T = STR[L], p = pfGet(), y = new Date().getFullYear(), years = [];
     for (var k = 0; k < 6; k++) years.push(y - k);
@@ -1473,7 +1509,14 @@
   function pfRepaint(what) {
     if (route().screen !== 'portfolio') return;
     var pl = document.getElementById('pf-plan'), ach = document.getElementById('pf-ach'), ai = document.getElementById('pf-ai');
-    if (what !== 'ach' && pl) { pl.innerHTML = pfPlanHTML(); reveal(pl, true); fitLogos(pl); }
+    var st = document.getElementById('pf-stats');
+    if (st) st.innerHTML = pfStatsHTML();
+    if (what !== 'ach' && pl) {
+      pl.innerHTML = pfPlanHTML(); reveal(pl, true); fitLogos(pl);
+      // План собирается заново: разделы мягко проявляются по очереди, а не вспыхивают.
+      pl.classList.remove('swap'); void pl.offsetWidth; pl.classList.add('swap');
+      mountCamps(document.getElementById('app'));
+    }
     if (what === 'ach' && ach) ach.innerHTML = pfAchHTML();
     if (ai) {
       var pre = ai.querySelector('.pf-ai-see pre');
@@ -3574,7 +3617,7 @@
     reveal(app, !changedPage);
     mountChips(app);
     fitLogos(app);
-    if (r.screen === 'camps') mountCamps(app);
+    if (r.screen === 'camps' || r.screen === 'portfolio') mountCamps(app);
         mountFX(app, changedPage);
     watchBar(app);
 
