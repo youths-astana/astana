@@ -694,12 +694,14 @@
       (photo ? '<img src="' + esc(photo) + '" alt="" loading="lazy" decoding="async">' : coverArt(c)) +
       '<span class="club-cat">' + icon(c.cat, 16) + esc(catLabel(c.cat, L)) + '</span>' + alsoHTML +
       (isSaved(c) ? '<span class="club-fav" role="img" aria-label="' + esc(T.fav_on) + '" title="' + esc(T.fav_on) + '">' + icon('bookmarkf', 17) + '</span>' : '') +
-      // На телефоне в строке меток нет места — платную пометку пишем лентой по низу картинки.
-      (c.featured ? '<span class="club-pt">' + STAR + esc(T.featured) + '</span>' : '') +
+      // На телефоне на картинке только звёздочка в углу: лента со словом закрывала логотип (27.12).
+      // Слово «Партнёр» на телефоне стоит в начале строки описания (.club-tag-pt): платное место подписано.
+      (c.featured ? '<span class="club-pt" aria-hidden="true">' + STAR + '</span>' : '') +
       '</span>' +
       '<span class="club-body">' +
       '<span class="club-name">' + esc(c.name[L]) + '</span>' +
-      (c.tag[L] ? '<span class="club-tag">' + esc(tagFirst(c.tag[L])) + '</span>' : '') +
+      (c.tag[L] || c.featured ? '<span class="club-tag">' + (c.featured ? '<b class="club-tag-pt">' + esc(T.featured) + '</b>' : '') +
+        (c.tag[L] ? esc(tagFirst(c.tag[L])) : '') + '</span>' : '') +
       (addr ? '<span class="club-addr">' + icon('pin', 14) + esc(addr) + '</span>' : '') +
       '<span class="club-meta">' +
       (isNew(c) ? '<span class="m new">' + icon('spark', 13) + esc(T.new_badge) + '</span>' : '') + recBadge(c, T) +
@@ -3197,7 +3199,7 @@
   // вроде mymun, JAS и OnSite обрезались по бокам (23.12). Находим на картинке сам логотип —
   // по резким краям: мягкие градиенты фона и сетка mymun резких краёв не дают — и ставим его
   // целиком по центру квадрата. Поля сверху и снизу заливаем цветом верхнего и нижнего края
-  // картинки. На карточке партнёра логотип стоит над лентой «Партнёр». Работает только
+  // картинки. Работает только
   // в телефонной раскладке (styles.css → .club-cover.logo-fit); фото оставляем как есть.
   var logoFits = {};
   function measureLogo(img) {
@@ -3240,15 +3242,14 @@
     if (!f) return;
     // Квадрат со стороной 1: картинка вписана целиком (contain), ищем масштаб k, при котором
     // логотип занимает до 88% ширины и до 74% высоты квадрата, и сдвиг, ставящий его в центр
-    // (над лентой «Партнёр»). Широкие надписи так крупнее, а высокие эмблемы не упираются в края.
+    // квадрата. Широкие надписи так крупнее, а высокие эмблемы не упираются в края.
     var cw = Math.min(1, f.a), ch = Math.min(1, 1 / f.a);
     var bw = (f.x1 - f.x0) * cw, bh = (f.y1 - f.y0) * ch;
     var bcx = (1 - cw) / 2 + (f.x0 + f.x1) / 2 * cw, bcy = (1 - ch) / 2 + (f.y0 + f.y1) / 2 * ch;
-    var t = cover.querySelector('.club-pt') ? 0.77 : 1;
-    var k = Math.max(1, Math.min(0.88 / bw, 0.74 * t / bh, 3.2));
+    var k = Math.max(1, Math.min(0.88 / bw, 0.74 / bh, 3.2));
     img.style.setProperty('--lk', k.toFixed(3));
     img.style.setProperty('--lx', (-k * (bcx - 0.5) * 100).toFixed(2) + '%');
-    img.style.setProperty('--ly', ((t / 2 - 0.5 - k * (bcy - 0.5)) * 100).toFixed(2) + '%');
+    img.style.setProperty('--ly', (-k * (bcy - 0.5) * 100).toFixed(2) + '%');
     img.classList.add('logo-fit');
     if (f.c1 && f.c2) {
       cover.style.setProperty('--lbg', 'linear-gradient(' + (f.a >= 1 ? 180 : 90) + 'deg, ' + f.c1 + ' 50%, ' + f.c2 + ' 50%)');
