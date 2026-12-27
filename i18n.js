@@ -935,7 +935,13 @@ Object.assign(STR.ru, {
   pf_ai_g0: '8–11', pf_ai_none: 'пока нет',
   pf_ai_goal_kz: 'в вуз в Казахстане', pf_ai_goal_abroad: 'за рубеж', pf_ai_goal_both: 'пока не решил — в Казахстане или за рубежом',
   pf_ai_tpl: 'Привет! Я учусь в {g} классе в Астане (Казахстан).\nХочу поступать: {goal}.\nМне интересно: {ints}.\nМои достижения: {ach}\n\nПомоги мне:\n1. Предложи 5 профессий, которые мне подходят, и объясни почему.\n2. Для каждой: какие предметы ЕНТ или экзамены (IELTS, SAT) нужны и какие баллы обычно требуются.\n3. Составь большой список вузов в Казахстане и за рубежом с такими специальностями — со ссылками на их официальные сайты.\n4. Какие конкурсы, олимпиады, волонтёрство и проекты усилят моё портфолио.\n5. План по месяцам до поступления.\n\nЕсли не уверен в цифрах или сроках — так и напиши и подскажи, где их проверить.',
-  pf_promo_p: 'Выбери класс и цель — подскажем экзамены с датами, волонтёрство, разговорные клубы и конкурсы.', pf_promo_b: 'Собрать план'
+  pf_promo_b: 'Собрать план',
+  pf_hero_new: 'Новое', pf_hero_h: 'Портфолио: план за минуту', pf_hero_p: 'Отметь класс и интересы — покажем волонтёрство, конкурсы и экзамены для тебя.',
+  pf_how_h: 'Не знаешь, с чего начать? Собери план за минуту',
+  pf_how_1h: 'Отметь класс, цель и интересы', pf_how_1p: '7–11 класс, учёба в Казахстане или за рубежом',
+  pf_how_2h: 'Получи подборку', pf_how_2p: 'волонтёрство, конкурсы, поездки и экзамены с датами',
+  pf_how_3h: 'Запиши достижения', pf_how_3p: 'они попадут в готовый запрос для ИИ: профессии и вузы',
+  pf_how_priv: 'Без регистрации. Ответы остаются в твоём браузере.'
 });
 Object.assign(STR.kz, {
   nav_pf: 'Портфолио', pf_title: 'Портфолио: оқушыға жоспар',
@@ -970,7 +976,13 @@ Object.assign(STR.kz, {
   pf_ai_g0: '8–11', pf_ai_none: 'әзірге жоқ',
   pf_ai_goal_kz: 'Қазақстандағы ЖОО-ға', pf_ai_goal_abroad: 'шетелге', pf_ai_goal_both: 'әлі шешпедім — Қазақстанда ма, шетелде ме',
   pf_ai_tpl: 'Сәлем! Мен Астанада (Қазақстан) {g}-сыныпта оқимын.\nТүскім келеді: {goal}.\nМаған қызық: {ints}.\nМенің жетістіктерім: {ach}\n\nМаған көмектес:\n1. Маған лайық 5 мамандық ұсынып, неге екенін түсіндір.\n2. Әрқайсысына: ҰБТ-ның қай пәндері немесе қандай емтихандар (IELTS, SAT) керек және әдетте қандай балл талап етіледі.\n3. Қазақстандағы және шетелдегі осындай мамандықтары бар ЖОО-лардың үлкен тізімін ресми сайттарының сілтемелерімен жаса.\n4. Қандай байқаулар, олимпиадалар, еріктілік пен жобалар портфолиомды күшейтеді.\n5. Түскенге дейінгі айлар бойынша жоспар.\n\nСандар мен мерзімдерге сенімді болмасаң — солай жаз да, қайдан тексеруге болатынын айт.',
-  pf_promo_p: 'Сыныбың мен мақсатыңды таңда — күндері бар емтихандарды, еріктілікті, сөйлесу клубтары мен байқауларды ұсынамыз.', pf_promo_b: 'Жоспар құру'
+  pf_promo_b: 'Жоспар құру',
+  pf_hero_new: 'Жаңа', pf_hero_h: 'Портфолио: бір минутта жоспар', pf_hero_p: 'Сыныбың мен қызығушылығыңды белгіле — саған сай еріктілікті, байқаулар мен емтихандарды көрсетеміз.',
+  pf_how_h: 'Неден бастарыңды білмейсің бе? Бір минутта жоспар құр',
+  pf_how_1h: 'Сыныбыңды, мақсатыңды және қызығушылығыңды белгіле', pf_how_1p: '7–11 сынып, Қазақстанда немесе шетелде оқу',
+  pf_how_2h: 'Іріктеме ал', pf_how_2p: 'еріктілік, байқаулар, сапарлар және күндері бар емтихандар',
+  pf_how_3h: 'Жетістіктеріңді жаз', pf_how_3p: 'олар ЖИ-ге арналған дайын сұрауға кіреді: мамандықтар мен ЖОО',
+  pf_how_priv: 'Тіркелусіз. Жауаптар тек сенің браузеріңде қалады.'
 });
 Object.assign(STR.en, {
   nav_pf: 'Portfolio', pf_title: 'Portfolio: a plan for students',
@@ -1005,7 +1017,13 @@ Object.assign(STR.en, {
   pf_ai_g0: '8–11', pf_ai_none: 'none yet',
   pf_ai_goal_kz: 'a university in Kazakhstan', pf_ai_goal_abroad: 'abroad', pf_ai_goal_both: 'not sure yet — Kazakhstan or abroad',
   pf_ai_tpl: 'Hi! I’m in grade {g} at school in Astana, Kazakhstan.\nI want to study: {goal}.\nI’m interested in: {ints}.\nMy achievements: {ach}\n\nPlease help me:\n1. Suggest 5 careers that suit me and explain why.\n2. For each: which UNT subjects or exams (IELTS, SAT) are needed and what scores are usually required.\n3. Make a long list of universities in Kazakhstan and abroad with these majors, with links to their official websites.\n4. Which contests, olympiads, volunteering and projects would strengthen my portfolio.\n5. A month-by-month plan until admission.\n\nIf you’re not sure about numbers or deadlines, say so and tell me where to check them.',
-  pf_promo_p: 'Pick your grade and goal — we’ll suggest exams with dates, volunteering, speaking clubs and contests.', pf_promo_b: 'Build my plan'
+  pf_promo_b: 'Build my plan',
+  pf_hero_new: 'New', pf_hero_h: 'Portfolio: a plan in a minute', pf_hero_p: 'Pick your grade and interests — we’ll show volunteering, contests and exams for you.',
+  pf_how_h: 'Not sure where to start? Build a plan in a minute',
+  pf_how_1h: 'Pick your grade, goal and interests', pf_how_1p: 'Grades 7–11, studying in Kazakhstan or abroad',
+  pf_how_2h: 'Get your picks', pf_how_2p: 'volunteering, contests, trips and exams with dates',
+  pf_how_3h: 'Write down achievements', pf_how_3p: 'they go into a ready AI request: careers and universities',
+  pf_how_priv: 'No sign-up. Your answers stay in your browser.'
 });
 
   return STR;

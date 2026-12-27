@@ -1111,7 +1111,7 @@
       '<label class="sr-only" for="q">' + esc(T.search_label) + '</label>' +
       '<input id="q" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(state.q) + '" placeholder="' + esc(T.search_ph) + '">' +
       '<button class="hero-go" type="submit">' + esc(T.search_go) + '</button></form>' +
-      '<div id="hero-found">' + heroFoundHTML() + '</div></div>' +
+      '<div id="hero-found">' + heroFoundHTML() + '</div>' + pfHeroHTML() + '</div>' +
       '<aside class="hero-side" id="hero-side" aria-label="' + esc(T.dl_h) + '">' + heroSideHTML() + '</aside>' +
       '</div></section>';
 
@@ -1119,9 +1119,9 @@
 
     // Сначала клубы, потом подбор, дедлайны конкурсов и лагеря: за списком приходят.
     return '<div class="home">' + hero + recentHTML() + homeCatalogHTML() +
+      '<div class="sec wrap">' + pfPromoHTML() + '</div>' +
       (helper ? '<div class="wrap hp-helper">' + helper + '</div>' : '') +
       '<div id="home-pulse">' + homePulseHTML() + '</div>' +
-      '<div class="sec wrap">' + pfPromoHTML() + '</div>' +
       (followLinks().length ? '<div class="sec wrap">' + followHTML('home') + '</div>' : '') +
       '<div class="sec wrap">' + ownBlock() + '</div></div>';
   }
@@ -1520,12 +1520,27 @@
       }
     }
   }
-  // Ссылка на раздел с главной: одна строка, не спорит с каталогом.
+  // «Портфолио» на главной. Дамир 27.12: «порфолио не понятно и не видно на главном сайте».
+  // Поэтому вход стоит на первом экране, под поиском, а сразу после каталога —
+  // три шага, что там происходит.
+  function pfHeroHTML() {
+    var T = STR[state.lang];
+    return '<a class="pf-hero" href="#/portfolio" data-ev="home/pf-hero">' +
+      '<span class="pf-hero-ic">' + icon('pf', 22) + '</span>' +
+      '<span class="pf-hero-t"><b><i>' + esc(T.pf_hero_new) + '</i>' + esc(T.pf_hero_h) + '</b><span>' + esc(T.pf_hero_p) + '</span></span>' +
+      '<span class="pf-hero-go"><span>' + esc(T.pf_promo_b) + '</span>' + icon('arrow', 16) + '</span></a>';
+  }
   function pfPromoHTML() {
     var T = STR[state.lang];
-    return '<a class="pf-promo" href="#/portfolio" data-reveal><span class="pf-promo-ic">' + icon('pf', 24) + '</span>' +
-      '<span class="pf-promo-t"><b>' + esc(T.pf_h) + '</b><span>' + esc(T.pf_promo_p) + '</span></span>' +
-      '<span class="pf-promo-go">' + esc(T.pf_promo_b) + icon('arrow', 16) + '</span></a>';
+    var step = function (n) {
+      return '<li><span class="pf-how-n" aria-hidden="true">' + n + '</span><b>' + esc(T['pf_how_' + n + 'h']) + '</b><span>' + esc(T['pf_how_' + n + 'p']) + '</span></li>';
+    };
+    return '<section class="pf-how" data-reveal>' +
+      '<p class="hero-kicker"><span class="pulse"></span>' + esc(T.pf_kick) + '</p>' +
+      '<h2 class="pf-how-h">' + esc(T.pf_how_h) + '</h2>' +
+      '<ol class="pf-how-steps">' + step(1) + step(2) + step(3) + '</ol>' +
+      '<div class="pf-how-foot"><a class="pf-how-go" href="#/portfolio" data-ev="home/pf-how">' + esc(T.pf_promo_b) + icon('arrow', 16) + '</a>' +
+      '<span class="pf-how-priv">' + icon('shield', 15) + esc(T.pf_how_priv) + '</span></div></section>';
   }
 
   // Каталог отдельной страницей (#/catalog): та же выдача, что на главной,
