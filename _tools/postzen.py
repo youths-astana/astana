@@ -146,6 +146,29 @@ def kind_of(ref):
     return 'image' if t.startswith('image') else 'video' if t.startswith('video') else None
 
 
+def to_jpeg(path):
+    """PNG/WebP → JPEG во временной папке. Instagram публикует картинки только в JPEG, а PostZen
+    сам не конвертирует: 27.12.2026 три карусели ушли в расписание в PNG, и их пришлось менять."""
+    try:
+        from PIL import Image
+    except ImportError:
+        warn('%s: Instagram ждёт JPEG, а PostZen не конвертирует, Pillow нет. Сохрани как .jpg.' % path)
+        return path
+    import tempfile
+    out = os.path.join(tempfile.mkdtemp(prefix='pz-'), os.path.splitext(os.path.basename(path))[0] + '.jpg')
+    im = Image.open(path)
+    if im.mode in ('RGBA', 'LA', 'P'):
+        im = im.convert('RGBA')
+        bg = Image.new('RGB', im.size, (255, 255, 255))
+        bg.paste(im, mask=im.split()[-1])
+        im = bg
+    else:
+        im = im.convert('RGB')
+    im.save(out, 'JPEG', quality=92, optimize=True)
+    warn('%s → JPEG: Instagram не берёт PNG и WebP.' % os.path.basename(path))
+    return out
+
+
 def upload(path):
     """Локальный файл → presign → PUT → publicUrl (его и кладём в пост)."""
     ext = os.path.splitext(path)[1].lower()
@@ -153,7 +176,8 @@ def upload(path):
     if not ctype:
         raise Fail('%s: тип %s не подходит. Нужен jpg, png, webp, gif, mp4, mov, m4v или webm.' % (path, ext or '?'))
     if ctype in ('image/png', 'image/webp'):
-        warn('%s: Instagram ждёт JPEG, а PostZen не конвертирует. Лучше сохранить как .jpg.' % path)
+        path = to_jpeg(path)
+        ctype = TYPES.get(os.path.splitext(path)[1].lower())
     size = os.path.getsize(path)
     j = call('POST', '/v1/media/presign', {'filename': os.path.basename(path), 'contentType': ctype, 'size': size})
     with open(path, 'rb') as f:

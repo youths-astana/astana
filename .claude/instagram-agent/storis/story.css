@@ -1,0 +1,20 @@
+/* Сторис Qosyl: 1080×1920, стиль каруселей (../karuseli/base.css). Сверху 250 px и снизу 330 px
+   закрывает интерфейс Instagram (полоски, имя, поле «Отправить сообщение») — там только фон. */
+@import url("../karuseli/base.css");
+.s { width: 1080px; height: 1920px; padding: 260px 88px 330px; display: flex; flex-direction: column }
+.s > .body { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start }
+.s .foot { position: relative; left: auto; right: auto; bottom: auto; margin-top: 40px }
+.s h1 { font-size: 96px }
+.s h2 { margin-top: 44px; font-size: 88px }
+.s .big { font-size: 250px; margin-top: 50px }
+.s .big small { font-size: 72px }
+.s p.lead { font-size: 48px; max-width: 900px }
+.note { margin-top: 64px; display: inline-flex; align-items: center; padding: 26px 36px; border-radius: 999px; background: #FFD23F; color: #10225C; font: 700 40px/1.15 "Golos Text", sans-serif }
+ul.dl { margin: 44px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; width: 100% }
+ul.dl li { display: grid; grid-template-columns: 96px 1fr; align-items: baseline; gap: 22px; padding: 12px 28px; border-radius: 22px; background: rgb(255 255 255 / .08); font: 600 37px/1.2 "Golos Text", sans-serif; white-space: nowrap }
+ul.dl li b { font: 700 42px/1 Unbounded, sans-serif; color: #FFD23F; font-variant-numeric: tabular-nums }
+.shot { align-self: center; width: 470px; margin-top: 56px; border-radius: 64px; overflow: hidden; border: 12px solid #fff; box-shadow: 0 40px 90px rgb(0 0 0 / .45) }
+.shot img { display: block; width: 100% }
+.ny { font: 700 260px/0.9 Unbounded, sans-serif; letter-spacing: -0.06em; color: #FFD23F }
+.s.list h2 { font-size: 78px; margin-top: 36px }
+.s.list .note { margin-top: 48px }
