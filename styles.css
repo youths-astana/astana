@@ -140,6 +140,39 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
 .langs button { border: 0; min-height: 44px; min-width: 44px; padding: 0 10px; border-radius: 8px; background: transparent; font-size: 12px; font-weight: 700; letter-spacing: .03em; color: #5A6380 }
 .langs button { transition: color .45s var(--ease) }
 .langs button[aria-pressed="true"] { color: var(--ink) }
+/* Телефон: вместо трёх кнопок одна «🌐 РУ ▾». По нажатию языки плавно выезжают вниз
+   (каждый чуть позже предыдущего), серая подложка переезжает на выбранный язык (--li ставит app.js). */
+.lang-dd { display: none; position: relative; flex: none; margin-left: 6px }
+.lang-tg { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 11px 0 10px; border: 0; border-radius: 12px; background: var(--chip); color: var(--ink);
+  font-size: 12.5px; font-weight: 700; letter-spacing: .03em; transition: background .3s var(--ease), box-shadow .3s var(--ease), color .3s var(--ease) }
+.lang-tg .ic-svg { width: 18px; height: 18px; color: #5A6380 }
+.lang-chev { flex: none; color: #5A6380; transition: transform .5s cubic-bezier(.34, 1.4, .64, 1) }
+.lang-dd.open .lang-tg { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 6px 16px -8px rgb(16 34 92 / .35) }
+.lang-dd.open .lang-tg .ic-svg, .lang-dd.open .lang-tg .lang-chev { color: #5A6380 }
+.lang-dd.open .lang-chev { transform: rotate(180deg) }
+.lang-pop { position: absolute; top: calc(100% + 8px); right: 0; z-index: 1001; isolation: isolate; display: grid; gap: 2px; min-width: 176px; padding: 6px; border-radius: 18px; background: #fff;
+  box-shadow: 0 0 0 1px rgb(16 34 92 / .06), 0 22px 44px -16px rgb(16 34 92 / .38);
+  transform-origin: top right; opacity: 0; visibility: hidden; transform: translateY(-8px) scale(.96);
+  transition: opacity .2s ease, transform .3s cubic-bezier(.4, 0, .2, 1), visibility 0s linear .3s }
+.lang-dd.open .lang-pop { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .55s cubic-bezier(.22, 1.25, .36, 1), visibility 0s }
+.lang-pop::before { content: ""; position: absolute; z-index: -1; top: 6px; left: 6px; right: 6px; height: 46px; border-radius: 12px; background: var(--chip);
+  transform: translateY(calc(var(--li, 0) * (100% + 2px))); transition: transform .5s cubic-bezier(.34, 1.25, .64, 1) }
+.lang-pop button { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: transparent;
+  color: #5A6380; font-size: 15px; font-weight: 600; text-align: left; opacity: 0; transform: translateY(-14px); transition: opacity .15s, transform .2s, color .35s var(--ease) }
+.lang-dd.open .lang-pop button { opacity: 1; transform: none; transition: opacity .35s ease, transform .6s cubic-bezier(.22, 1.3, .36, 1), color .35s var(--ease) }
+.lang-dd.open .lang-pop button:nth-child(2) { transition-delay: .05s, .05s, 0s }
+.lang-dd.open .lang-pop button:nth-child(3) { transition-delay: .1s, .1s, 0s }
+.lang-pop button[aria-pressed="true"] { color: var(--ink) }
+.lang-pop button small { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--faint) }
+html[data-screen^="camp"] .lang-tg, html[data-screen="club"][data-card-theme="navy"] .lang-tg,
+html[data-screen="club"][data-card-theme="burgundy"] .lang-tg, html[data-screen="club"][data-card-theme="midnight"] .lang-tg { background: rgb(255 255 255 / .1); color: #fff }
+html[data-screen^="camp"] .lang-tg :is(.ic-svg, .lang-chev), html[data-screen="club"]:is([data-card-theme="navy"], [data-card-theme="burgundy"], [data-card-theme="midnight"]) .lang-tg :is(.ic-svg, .lang-chev) { color: rgb(255 255 255 / .75) }
+/* Открытая кнопка на тёмной шапке — белая, текст тёмный (правила выше сильнее обычного .open). */
+html[data-screen] .lang-dd.open .lang-tg { background: #fff; color: var(--ink) }
+html[data-screen] .lang-dd.open .lang-tg :is(.ic-svg, .lang-chev) { color: #5A6380 }
+@media (max-width: 759px) { .langs { display: none } .lang-dd { display: block } }
+@media (max-width: 359px) { .lang-dd { margin-left: 2px } }
+@media (prefers-reduced-motion: reduce) { .lang-pop, .lang-pop::before, .lang-pop button, .lang-chev, .lang-tg { transition: none !important } }
 @media (max-width: 460px) {
   .brand .city { display: none }
   .nav-link { padding: 0 7px; font-size: 13.5px }

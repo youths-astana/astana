@@ -24,7 +24,7 @@
   var SEEN_KEY = 'qosyl.seen';     // день прошлого визита — для метки «Новое»
   var RECENT_KEY = 'qosyl.recent'; // недавно открытые карточки — только в этом браузере
   var AGE_KEY = 'qosyl.age';       // возраст из фильтра: открыл сайт снова — выдача уже под тебя
-  var LANGS = [{ id: 'ru', label: 'РУ', html: 'ru' }, { id: 'kz', label: 'ҚАЗ', html: 'kk' }, { id: 'en', label: 'EN', html: 'en' }];
+  var LANGS = [{ id: 'ru', label: 'РУ', html: 'ru', name: 'Русский' }, { id: 'kz', label: 'ҚАЗ', html: 'kk', name: 'Қазақша' }, { id: 'en', label: 'EN', html: 'en', name: 'English' }];
   var CENTER = [51.128, 71.43];
 
   // ---------- storage ----------
@@ -2763,6 +2763,19 @@
       if (state.lang === l.id) langs.style.setProperty('--li', i);
       return '<button data-action="lang" data-id="' + l.id + '" aria-pressed="' + (state.lang === l.id) + '" lang="' + l.html + '">' + l.label + '</button>';
     }).join('');
+    // Телефон: вместо трёх кнопок одна «🌐 РУ ▾», по нажатию языки плавно выезжают списком,
+    // серая подложка переезжает на выбранный (styles.css → .lang-dd). Блок создаём сами,
+    // если его нет в разметке.
+    var dd = document.getElementById('lang-dd'), li = 0;
+    if (!dd) { dd = document.createElement('div'); dd.className = 'lang-dd'; dd.id = 'lang-dd'; langs.parentNode.insertBefore(dd, langs.nextSibling); }
+    LANGS.forEach(function (l, i) { if (state.lang === l.id) li = i; });
+    dd.classList.remove('open');
+    dd.innerHTML = '<button class="lang-tg" type="button" data-action="lang-menu" aria-haspopup="true" aria-expanded="false" aria-controls="lang-pop" aria-label="' + esc(T.lang_label + ': ' + LANGS[li].name) + '">' +
+      icon('globe', 18) + '<span>' + LANGS[li].label + '</span>' +
+      '<svg class="lang-chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<div class="lang-pop" id="lang-pop" role="group" aria-label="' + esc(T.lang_label) + '" style="--li:' + li + '">' + LANGS.map(function (l) {
+        return '<button type="button" data-action="lang" data-id="' + l.id + '" aria-pressed="' + (state.lang === l.id) + '" lang="' + l.html + '">' + l.name + '<small>' + l.label + '</small></button>';
+      }).join('') + '</div>';
     document.getElementById('foot-note').textContent = T.foot_note;
     document.getElementById('foot-about').textContent = T.nav_about;
     var fp = document.getElementById('foot-privacy'); if (fp) fp.textContent = T.priv_link;
@@ -3284,7 +3297,11 @@
   // Одна и та же фраза во всех кнопках WhatsApp и в тексте для Instagram и Telegram — так считаем, сколько людей нашли сообщество.
   function clubGreet(c, L) {
     var T = STR[L], n = c && c.name ? (c.name[L] || c.name.ru || '') : '';
-    return n ? T.greet.replace('{n}', n) : T.greet.replace(/ «\{n\}» қауымдастығына| «\{n\}»| “\{n\}”/, '');
+    if (!n) return T.greet.replace(/ «\{n\}» қауымдастығына| «\{n\}»| “\{n\}”/, '');
+    // Шаблон сам берёт название в кавычки. Кавычки внутри названия («Tanym», «Арландар»)
+    // меняем на „…“ (в английском на ‘…’), иначе выходит ««Арландар» футбол клубы».
+    var q = L === 'en' ? ['‘', '’'] : ['„', '“'];
+    return T.greet.replace('{n}', n.replace(/«/g, q[0]).replace(/»/g, q[1]));
   }
   // Первое сообщение организатору всегда начинается с «я от Qosyl» — чтобы было видно, откуда пришёл человек.
   function campGreet(p, L) {
@@ -3658,6 +3675,17 @@
     if (r.screen === 'contests' && state.ctFocus) focusContest();
   }
 
+  // Список языков на телефоне: открыть, закрыть или переключить (без аргумента).
+  var langBusy = false;
+  function langMenu(open) {
+    var dd = document.getElementById('lang-dd');
+    if (!dd) return;
+    var on = open === undefined ? !dd.classList.contains('open') : !!open;
+    dd.classList.toggle('open', on);
+    var tg = dd.querySelector('.lang-tg');
+    if (tg) tg.setAttribute('aria-expanded', String(on));
+  }
+
   // Смена языка — плавно: старый текст растворяется, новый проявляется (View Transitions;
   // где их нет — то же самое классами). Переключатель языка при этом сам переезжает
   // белой «таблеткой» (styles.css → .langs::before).
@@ -3738,6 +3766,9 @@
     // Переходы, которые хотим считать: например, с плашки лагерей в разделе «Языки».
     var ev = e.target.closest('[data-ev]');
     if (ev) statsSend({ path: ev.getAttribute('data-ev'), title: 'Переход: ' + ev.getAttribute('data-ev'), event: true });
+    // Открыт список языков, а нажали мимо него — закрываем.
+    var ddOpen = document.querySelector('.lang-dd.open');
+    if (ddOpen && !ddOpen.contains(e.target)) langMenu(false);
     var el = e.target.closest('[data-action]');
     if (!el) return;
     var action = el.getAttribute('data-action'), id = el.getAttribute('data-id');
@@ -3792,10 +3823,24 @@
         // Ссылка открывается сама (target=_blank), здесь только считаем нажатие.
         statsSend({ path: 'contests/gcal/' + id, title: 'Конкурсы — Google Календарь: ' + id, event: true });
         break;
-      case 'lang':
-        if (id === state.lang) break;
-        langSwap(function () { state.lang = id; save(LANG_KEY, id); render({ keepScroll: true }); });
+      case 'lang-menu':
+        langMenu();
         break;
+      case 'lang': {
+        var inDD = el.closest('.lang-dd');
+        if (id === state.lang) { if (inDD) langMenu(false); break; }
+        if (langBusy) break;
+        var swapLang = function () { langBusy = false; langSwap(function () { state.lang = id; save(LANG_KEY, id); render({ keepScroll: true }); }); };
+        if (!inDD || (FX && FX.reduced)) { if (inDD) langMenu(false); swapLang(); break; }
+        // Список на телефоне: сначала серая подложка переезжает на выбранный язык,
+        // потом список уезжает вверх, и только тогда меняется текст страницы.
+        langBusy = true;
+        LANGS.forEach(function (l, i) { if (l.id === id) inDD.querySelector('.lang-pop').style.setProperty('--li', i); });
+        [].forEach.call(inDD.querySelectorAll('.lang-pop button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-id') === id)); });
+        setTimeout(function () { langMenu(false); }, 340);
+        setTimeout(swapLang, 520);
+        break;
+      }
       case 'cat':
         state.cat = id;
         state.shown = PAGE;
@@ -4170,6 +4215,8 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       closeLightbox();
+      var ddEsc = document.querySelector('.lang-dd.open');
+      if (ddEsc) { langMenu(false); ddEsc.querySelector('.lang-tg').focus(); }
       // Esc в открытой панели фильтров или на самой кнопке «Фильтры» закрывает панель
       // и возвращает фокус на кнопку.
       if (fpOpen && document.activeElement && document.activeElement.closest('#fpanel, .fbtn[aria-controls="fpanel"]')) togglePanel(false, true);
