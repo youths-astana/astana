@@ -1663,5 +1663,80 @@
   "media": [
    "photos/arlandar-fc-team.jpg"
   ]
+ },
+ {
+  "id": "alevel2912",
+  "cat": "lang",
+  "also": [],
+  "slug": "alevel",
+  "verified": true,
+  "beginner": true,
+  "featured": false,
+  "free": false,
+  "pf": false,
+  "marks": [],
+  "checked": "2026-12-29",
+  "name": {
+   "ru": "A Level",
+   "kz": "A Level",
+   "en": "A Level"
+  },
+  "tag": {
+   "ru": "Подготовка к IELTS, SAT и NUET для поступления в Назарбаев Университет и вузы за рубежом",
+   "kz": "Назарбаев Университетке және шетелдік ЖОО-ларға түсуге IELTS, SAT және NUET дайындығы",
+   "en": "IELTS, SAT and NUET prep for Nazarbayev University and universities abroad"
+  },
+  "about": {
+   "ru": "A Level — подготовительная школа в Астане. С 2011 года готовит школьников к поступлению в Назарбаев Университет и вузы за рубежом.\n\nЧему учат: подготовка к IELTS, SAT и NUET для учеников 9–11 классов, помощь с регистрацией на эти экзамены и курсы английского. Английский для школьников идёт по уровням — от Beginner (1–4 классы) до Upper-Intermediate.\n\nКак проходят занятия: в группе из 4–6 человек, в паре или индивидуально, онлайн и офлайн. Группы занимаются на английском, индивидуальные занятия можно вести на казахском, русском или английском. Набор идёт круглый год. Курс IELTS standard — 4 месяца, 48 уроков по 60 минут; IELTS intensive — 2 месяца, 40 уроков. SAT — от 3 месяцев: математика и вербальная часть. Подготовка в НУ — сопровождение от IELTS и NUET до регистрации на экзамены.\n\nЦены на сайте школы (Астана): IELTS — от 65 000 ₸ в месяц, подготовка в НУ — от 75 000 ₸, SAT — от 80 000 ₸, английский индивидуально — от 100 000 ₸.\n\nПервый урок — бесплатный пробный. На сайте школы есть пробный онлайн-тест IELTS и SAT и тренажёр устной части IELTS.\n\nA Level — участник партнёрской программы British Council по IELTS.",
+   "kz": "A Level — Астанадағы дайындық мектебі. 2011 жылдан бері оқушыларды Назарбаев Университетке және шетелдік ЖОО-ларға түсуге дайындайды.\n\nНе үйретеді: 9–11 сынып оқушыларына арналған IELTS, SAT және NUET емтихандарына дайындық, осы емтихандарға тіркелуге көмек және ағылшын тілі курстары. Оқушыларға арналған ағылшын тілі деңгейлер бойынша өтеді — Beginner (1–4 сыныптар) деңгейінен Upper-Intermediate деңгейіне дейін.\n\nСабақтар қалай өтеді: 4–6 адамнан тұратын топта, жұппен немесе жеке, онлайн және офлайн. Топтық сабақтар ағылшын тілінде өтеді, жеке сабақтарды қазақ, орыс немесе ағылшын тілінде өткізуге болады. Қабылдау жыл бойы жүреді. IELTS standard курсы — 4 ай, әрқайсысы 60 минуттық 48 сабақ; IELTS intensive — 2 ай, 40 сабақ. SAT — 3 айдан бастап: математика және вербалды бөлім. НУ-ға дайындық — IELTS пен NUET-тен бастап емтихандарға тіркелуге дейін сүйемелдеу.\n\nМектеп сайтындағы бағалар (Астана): IELTS — айына 65 000 теңгеден, НУ-ға дайындық — 75 000 теңгеден, SAT — 80 000 теңгеден, жеке ағылшын тілі — 100 000 теңгеден.\n\nАлғашқы сабақ — тегін сынақ сабағы. Мектеп сайтында IELTS пен SAT онлайн сынақ тесті және IELTS ауызша бөлімінің тренажері бар.\n\nA Level — British Council-дың IELTS бойынша серіктестік бағдарламасына қатысушы.",
+   "en": "A Level is an exam-prep school in Astana. Since 2011 it has prepared school students for Nazarbayev University and universities abroad.\n\nWhat they teach: IELTS, SAT and NUET prep for students in grades 9–11, help with registering for these exams, and English courses. English for school students goes by level, from Beginner (grades 1–4) to Upper-Intermediate.\n\nHow classes work: in a group of 4–6, in pairs or one-to-one, online and in person. Group classes are in English; one-to-one lessons can be in Kazakh, Russian or English. Enrolment is open all year round. IELTS standard takes 4 months, 48 lessons of 60 minutes; IELTS intensive takes 2 months, 40 lessons. SAT takes from 3 months: maths and the verbal section. NU prep covers everything from IELTS and NUET to exam registration.\n\nPrices on the school's website (Astana): IELTS from 65,000 ₸ a month, NU prep from 75,000 ₸, SAT from 80,000 ₸, one-to-one English from 100,000 ₸.\n\nThe first lesson is a free trial. The school's website has an online IELTS and SAT practice test and a trainer for the IELTS speaking part.\n\nA Level takes part in the British Council partner programme for IELTS."
+  },
+  "age": "14–17",
+  "cost": {
+   "ru": "от 65 000 ₸ в месяц; зависит от курса и формата",
+   "kz": "айына 65 000 теңгеден; курс пен форматқа байланысты",
+   "en": "from 65,000 ₸ a month; depends on course and format"
+  },
+  "sched": {
+   "ru": "Набор круглый год, офлайн и онлайн. Центр открыт пн–пт 14:00–20:00, сб 10:00–18:00. Формат и срок подготовки подбирают на пробном уроке",
+   "kz": "Қабылдау жыл бойы, офлайн және онлайн. Орталық дс–жм 14:00–20:00, сб 10:00–18:00 жұмыс істейді. Формат пен дайындық мерзімін сынақ сабағында таңдайды",
+   "en": "Enrolment all year round, online and in person. Open Mon–Fri 14:00–20:00, Sat 10:00–18:00. Format and prep length are chosen at the trial lesson"
+  },
+  "addr": {
+   "ru": "Астана, ул. Умай ана, 14/4, НП 3 (1 этаж)",
+   "kz": "Астана, Умай ана көшесі, 14/4, НП 3 (1-қабат)",
+   "en": "14/4 Umai Ana St, unit 3 (ground floor), Astana"
+  },
+  "langs": {
+   "ru": "Английский; индивидуально — также казахский и русский",
+   "kz": "Ағылшын; жеке сабақтар — қазақ және орыс тілдерінде де",
+   "en": "English; one-to-one also in Kazakh and Russian"
+  },
+  "tel": "+7 747 600 78 13",
+  "ig": "alevel.kz",
+  "tg": "",
+  "web": "https://alevel.kz/",
+  "cta": {
+   "url": "https://alevel.kz/test",
+   "label": {
+    "ru": "Пробный тест IELTS и SAT",
+    "kz": "IELTS және SAT сынақ тесті",
+    "en": "IELTS and SAT practice test"
+   }
+  },
+  "photo": "photos/alevel.jpg",
+  "fit": "cover",
+  "kw": "A Level A-Level Alevel ALEVEL IELTS айелтс SAT NUET НУ NU Назарбаев Университет Nazarbayev University поступление подготовка к экзаменам ағылшын английский English курсы английского пробный тест grant грант",
+  "dist": "nura",
+  "lat": 51.146885,
+  "lng": 71.385958,
+  "src": [
+   {
+    "n": "alevel.kz",
+    "u": "https://alevel.kz/"
+   }
+  ],
+  "added": "2026-12-29",
+  "format": "mixed"
  }
 ]
