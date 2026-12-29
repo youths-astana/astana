@@ -1,5 +1,5 @@
 {
- "_draft": "ЧЕРНОВИК, не опубликован. 29.12.2026 A Level ответили «Интересно» на приглашение; проект со скриншотами ушёл им 29.12 в тот же тред. После их «да»: verified true, checked и added — дата ответа, внести ответы (классы, языки, набор в январе, WhatsApp, Instagram), обложку alevel-cover.jpg перенести в photos/alevel.jpg, убрать это поле, добавить объект в communities.json и запустить python3 _tools/build.py.",
+ "_draft": "ЧЕРНОВИК, не опубликован. 29.12.2026 A Level ответили «Интересно» на приглашение; проект со скриншотами ушёл им 29.12 в тот же тред. После их «да»: verified true, checked и added — дата ответа, внести ответы (классы, языки, набор в январе, WhatsApp, Instagram), обложку alevel-cover.jpg перенести в photos/alevel.jpg, убрать это поле, pf: false оставить (платные курсы — только в каталоге, не в «Портфолио», Дамир 29.12), добавить объект в communities.json и запустить python3 _tools/build.py.",
  "id": "alevel2912",
  "cat": "lang",
  "also": [],
@@ -8,6 +8,7 @@
  "beginner": true,
  "featured": false,
  "free": false,
+ "pf": false,
  "marks": [],
  "checked": "2026-12-29",
  "name": {

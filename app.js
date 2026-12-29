@@ -1286,8 +1286,11 @@
     }).filter(function (x) { return x.t !== -1; })
       .sort(function (a, b) { return a.t - b.t || a.k - b.k || a.i - b.i; }).map(function (x) { return x.c; });
   }
+  // Платные курсы (подготовка к экзаменам и т. п.) — только в каталоге, в «Портфолио»
+  // их нет (Дамир 29.12.2026). Такой карточке ставим pf: false.
+  function pfPool(p) { return allClubs().filter(function (c) { return c.pf !== false && pfFits(c, p); }); }
   function pfVol(p) {
-    return pfNear(allClubs().filter(function (c) { return pfFits(c, p); }), p, function (c) {
+    return pfNear(pfPool(p), p, function (c) {
       var k = VOL_FIRST.indexOf(c.slug);
       return k !== -1 ? k : c.cat === 'vol' ? 3 : inCat(c, 'vol') ? 4 : -1;
     });
@@ -1296,7 +1299,7 @@
   // и дебатные клубы, потом дворцы школьников, где языки — одно из многих направлений.
   var PF_SPEAK = /speaking|discussion club|разговорн|сөйлесу клуб/i;
   function pfSpeak(p) {
-    return pfNear(allClubs().filter(function (c) { return pfFits(c, p); }), p, function (c) {
+    return pfNear(pfPool(p), p, function (c) {
       return PF_SPEAK.test((c.kw || '') + ' ' + c.name.ru + ' ' + ((c.about && c.about.ru) || '')) ? 0 : c.cat === 'lang' || c.cat === 'debate' ? 1 : inCat(c, 'lang') || inCat(c, 'debate') ? 2 : -1;
     });
   }
