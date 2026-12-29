@@ -1,0 +1,80 @@
+{
+ "_draft": "ЧЕРНОВИК, не опубликован. 29.12.2026 WRO Kazakhstan (АОО «НИШ») ответили, что не против карточки, и попросили прислать проект на согласование; проект со скриншотами ушёл им 29.12 в тот же тред. После их «да»: verified true, checked и added — дата ответа, внести ответы (возраст по категориям, взнос, WhatsApp), обложку wro-kazakhstan-cover.jpg перенести в photos/wro-kazakhstan.jpg, убрать это поле, добавить объект в communities.json и запустить python3 _tools/build.py. После 15.01.2027 обновить сезон 2027 (правила и график) и добавить дедлайн в contests.json.",
+ "id": "wro2612",
+ "cat": "eng",
+ "also": [
+  "it",
+  "stem"
+ ],
+ "slug": "wro-kazakhstan",
+ "verified": false,
+ "beginner": false,
+ "featured": false,
+ "free": false,
+ "marks": [
+  "intl"
+ ],
+ "checked": "2026-12-29",
+ "name": {
+  "ru": "WRO Kazakhstan",
+  "kz": "WRO Kazakhstan",
+  "en": "WRO Kazakhstan"
+ },
+ "tag": {
+  "ru": "Всемирная олимпиада по робототехнике в Казахстане: командные соревнования для школьников и путь на международный финал",
+  "kz": "Қазақстандағы Дүниежүзілік робототехника олимпиадасы: оқушыларға арналған командалық жарыстар және халықаралық финалға жол",
+  "en": "World Robot Olympiad in Kazakhstan: team robotics competitions for school students and a path to the international final"
+ },
+ "about": {
+  "ru": "WRO (World Robot Olympiad) — Всемирная олимпиада по робототехнике для школьников. Её национальный организатор в Казахстане — АОО «Назарбаев Интеллектуальные школы»: с 2014 года проводит региональные и республиканские этапы и имеет официальную аккредитацию WRO.\n\nКаждый сезон — новая тема и задания по возрасту. Команды собирают и программируют роботов и решают реальные задачи робототехники. Это развивает инженерное, логическое и алгоритмическое мышление и работу в команде, а участие — признанное достижение для портфолио.\n\nКатегории:\n— RoboMission: Elementary, Junior, Senior;\n— RoboSports;\n— Future Innovators;\n— Future Engineers.\n\nКак проходит сезон (на примере 2026 года, тема «Robots Meet Culture»): региональный этап в Интеллектуальных школах регионов → республиканский этап (в 2026 году — Алматы, 18–19 июня) → международный финал (в 2026 году — Пуэрто-Рико, США, 8–10 декабря). Победители регионального этапа проходят на республиканский, а лучшие команды страны едут на международный финал.\n\nСезон WRO 2027 стартует 15 января 2027 года. После этого на сайте robotics.nis.edu.kz обновятся правила и график, там же — кнопка «Зарегистрировать команду».\n\nВ 2026 году команды из Казахстана получили награды на WRO Korea Friendship и 3-е место на WRO APAC в категории Future Innovators Elementary.\n\nОрганизатор в цифрах: более 12 лет опыта, 4 499 обученных педагогов, 11 211 участников олимпиады.\n\nКонтакты: robotics.nis.edu.kz, wro@nis.edu.kz, +7 7172 23 58 19, Instagram @niswro.kz, Telegram @nisWRO_kz. Адрес: Астана, ул. Хусейн бен Талал, 21/1.",
+  "kz": "WRO (World Robot Olympiad) — оқушыларға арналған Дүниежүзілік робототехника олимпиадасы. Оның Қазақстандағы ұлттық ұйымдастырушысы — «Назарбаев Зияткерлік мектептері» ДББҰ: 2014 жылдан бері аймақтық және республикалық кезеңдерді өткізеді, WRO-ның ресми аккредитациясы бар.\n\nӘр маусымның жаңа тақырыбы және жасқа сай тапсырмалары болады. Командалар робот құрастырып, бағдарламалайды және робототехниканың нақты міндеттерін шешеді. Бұл инженерлік, логикалық және алгоритмдік ойлауды, командада жұмыс істеуді дамытады, ал қатысу — портфолиодағы мойындалған жетістік.\n\nСанаттар:\n— RoboMission: Elementary, Junior, Senior;\n— RoboSports;\n— Future Innovators;\n— Future Engineers.\n\nМаусым қалай өтеді (2026 жыл мысалында, тақырыбы «Robots Meet Culture»): аймақтағы Зияткерлік мектептерде аймақтық кезең → республикалық кезең (2026 жылы — Алматы, 18–19 маусым) → халықаралық финал (2026 жылы — АҚШ, Пуэрто-Рико, 8–10 желтоқсан). Аймақтық кезеңнің жеңімпаздары республикалық кезеңге жолдама алады, ал елдің үздік командалары халықаралық финалға барады.\n\nWRO 2027 маусымы 2027 жылғы 15 қаңтарда басталады. Содан кейін robotics.nis.edu.kz сайтында ережелер мен кесте жаңарады, команданы тіркеу батырмасы да сонда.\n\n2026 жылы Қазақстан командалары WRO Korea Friendship жарысында марапаттар алды, ал WRO APAC жарысында Future Innovators Elementary санатында 3-орынға ие болды.\n\nҰйымдастырушы сандармен: 12 жылдан астам тәжірибе, 4 499 оқытылған мұғалім, олимпиаданың 11 211 қатысушысы.\n\nБайланыс: robotics.nis.edu.kz, wro@nis.edu.kz, +7 7172 23 58 19, Instagram @niswro.kz, Telegram @nisWRO_kz. Мекенжай: Астана, Хусейн бен Талал көшесі, 21/1.",
+  "en": "WRO (World Robot Olympiad) is an international robotics olympiad for school students. Its national organiser in Kazakhstan is the autonomous educational organisation Nazarbayev Intellectual Schools: since 2014 it has run the regional and national stages, and it holds official WRO accreditation.\n\nEvery season brings a new theme and age-appropriate tasks. Teams build and program robots and solve real robotics problems. This develops engineering, logical and algorithmic thinking and teamwork, and taking part is a recognised achievement for a portfolio.\n\nCategories:\n— RoboMission: Elementary, Junior, Senior;\n— RoboSports;\n— Future Innovators;\n— Future Engineers.\n\nHow a season works (2026 as an example, theme “Robots Meet Culture”): regional stage at the Intellectual Schools in the regions → national stage (in 2026: Almaty, 18–19 June) → international final (in 2026: Puerto Rico, USA, 8–10 December). Regional winners go through to the national stage, and the country's best teams go to the international final.\n\nThe WRO 2027 season starts on 15 January 2027. After that the rules and schedule will be updated at robotics.nis.edu.kz, where the “Register a team” button is too.\n\nIn 2026, teams from Kazakhstan won awards at WRO Korea Friendship and 3rd place at WRO APAC in Future Innovators Elementary.\n\nThe organiser in numbers: 12+ years of experience, 4,499 trained teachers, 11,211 olympiad participants.\n\nContacts: robotics.nis.edu.kz, wro@nis.edu.kz, +7 7172 23 58 19, Instagram @niswro.kz, Telegram @nisWRO_kz. Address: 21/1 Hussein bin Talal Street, Astana."
+ },
+ "age": "—",
+ "cost": {
+  "ru": "Уточняется",
+  "kz": "Нақтылануда",
+  "en": "To be confirmed"
+ },
+ "sched": {
+  "ru": "Сезон 2027 стартует 15 января 2027. В 2026 году: регистрация до 3 апреля, республиканский этап 18–19 июня, международный финал 8–10 декабря",
+  "kz": "2027 маусымы 2027 жылғы 15 қаңтарда басталады. 2026 жылы: өтінім 3 сәуірге дейін, республикалық кезең 18–19 маусымда, халықаралық финал 8–10 желтоқсанда",
+  "en": "The 2027 season starts on 15 January 2027. In 2026: registration until 3 April, national stage on 18–19 June, international final on 8–10 December"
+ },
+ "addr": {
+  "ru": "Астана, ул. Хусейн бен Талал, 21/1 (офис организатора)",
+  "kz": "Астана, Хусейн бен Талал көшесі, 21/1 (ұйымдастырушы кеңсесі)",
+  "en": "21/1 Hussein bin Talal Street, Astana (organiser's office)"
+ },
+ "langs": {
+  "ru": "Казахский, русский, английский",
+  "kz": "Қазақ, орыс, ағылшын тілдері",
+  "en": "Kazakh, Russian, English"
+ },
+ "tel": "",
+ "ig": "niswro.kz",
+ "tg": "nisWRO_kz",
+ "web": "https://robotics.nis.edu.kz/",
+ "cta": {
+  "url": "https://robotics.nis.edu.kz/ru",
+  "label": {
+   "ru": "Правила и регистрация",
+   "kz": "Ережелер және тіркеу",
+   "en": "Rules and registration"
+  }
+ },
+ "photo": "photos/wro-kazakhstan.jpg",
+ "fit": "cover",
+ "kw": "WRO ВРО World Robot Olympiad Всемирная олимпиада роботов олимпиада по робототехнике Дүниежүзілік робототехника олимпиадасы робототехника robotics робот RoboMission RoboSports Future Innovators Future Engineers НИШ NIS NIS Robotics Назарбаев Интеллектуальные школы Зияткерлік мектептер соревнования команда инженерия программирование",
+ "dist": "nura",
+ "lat": 51.085533,
+ "lng": 71.397487,
+ "src": [
+  {
+   "n": "robotics.nis.edu.kz",
+   "u": "https://robotics.nis.edu.kz/ru"
+  }
+ ],
+ "added": "2026-12-29",
+ "format": "offline"
+}
