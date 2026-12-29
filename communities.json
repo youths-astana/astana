@@ -6,6 +6,7 @@
   "verified": true,
   "beginner": true,
   "featured": false,
+  "pin": 4,
   "checked": "2026-09-28",
   "name": {
    "ru": "Tumar.global",
@@ -271,7 +272,7 @@
   ],
   "web": "https://dvorets.edu.kz/ru/",
   "fit": "cover",
-  "pin": 5,
+  "pin": 6,
   "added": "2026-11-04",
   "format": "offline"
  },
@@ -1043,7 +1044,7 @@
   "fit": "cover",
   "kw": "JAS Volunteers Jas Жас волонтёры волонтерство соцпомощь социальная помощь образование ивенты мероприятия экология Earth Ambassadors",
   "theme": "burgundy",
-  "pin": 3,
+  "pin": 2,
   "added": "2026-11-25",
   "format": "offline"
  },
@@ -1166,7 +1167,7 @@
   "photo": "photos/jenis-jastary.jpg",
   "fit": "cover",
   "kw": "Жеңіс жастары Jenis Jastary Zhenis Жениc ФК Жеңіс футбольный клуб футбол волонтерство волонтеры матчи стадион STAFF ивенты болельщики",
-  "pin": 2,
+  "pin": 1,
   "added": "2026-11-29",
   "format": "offline"
  },
@@ -1353,7 +1354,7 @@
   "fit": "cover",
   "kw": "mymun MyMUN Model UN MUN модель ООН конференции дебаты дипломатия делегат chair председатель английский международные конференции Астана",
   "theme": "ocean",
-  "pin": 1,
+  "pin": 5,
   "added": "2026-11-30",
   "format": "mixed"
  },
@@ -1532,7 +1533,7 @@
   "verified": true,
   "beginner": true,
   "featured": false,
-  "pin": 4,
+  "pin": 3,
   "free": false,
   "marks": [
    "intl"

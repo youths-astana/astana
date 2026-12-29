@@ -672,10 +672,10 @@
     var out = hit.concat(rest).map(function (x, i) { return i ? (x === parts[0] ? low(x) : x) : up(x); });
     return out.join(', ') + tail;
   }
-  // Цена на карточке: в телефоне — только сумма, пояснение после запятой
+  // Цена на карточке: в телефоне — только сумма, пояснение после запятой или «;»
   // («зависит от направления») видно на компьютере и на странице клуба.
   function costChip(t) {
-    var i = t.indexOf(', ');
+    var m = /[,;] /.exec(t), i = m ? m.index : -1;
     return i > 0 ? esc(t.slice(0, i)) + '<span class="cost-more">' + esc(t.slice(i)) + '</span>' : esc(t);
   }
   function cardHTML(c, L, T, extra) {
