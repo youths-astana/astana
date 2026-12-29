@@ -1591,5 +1591,75 @@
   "kw": "USTEM ЮСТЕМ FIRST ферст робототехника robotics FTC FLL FRC LEGO лего RoboCup робокап дроны drone Alem Tech Fest Physical AI команда ментор соревнования олимпиада инженерия USTEM Connect",
   "added": "2026-12-26",
   "format": "offline"
+ },
+ {
+  "id": "arlandar2612",
+  "cat": "sport",
+  "slug": "arlandar-fc",
+  "verified": true,
+  "beginner": false,
+  "featured": false,
+  "free": false,
+  "checked": "2026-12-29",
+  "name": {
+   "ru": "Футбольный клуб «Арландар»",
+   "kz": "«Арландар» футбол клубы",
+   "en": "Arlandar Football Club"
+  },
+  "tag": {
+   "ru": "Футбол с 7 лет: команды до 17 лет, 18+ и для девочек; пять площадок в Астане",
+   "kz": "7 жастан футбол: 17 жасқа дейінгі, 18+ және қыздар командалары; Астанада бес алаң",
+   "en": "Football from age 7: youth teams up to 17, 18+ and a girls' team; five venues in Astana"
+  },
+  "about": {
+   "ru": "Футбольный клуб «Арландар» работает в Астане с 2014 года. Команды есть для всех возрастов: от 7 до 17 лет и 18+, есть команда для девочек.\n\nКлуб прошёл сертификацию и категоризацию клубов Федерации футбола Казахстана и играет во всех соревнованиях казахстанского футбола. Команда клуба выступает на международном детском турнире IberCup в Португалии, а сам клуб — амбассадор турнира. Шестеро казахстанских ребят из клуба готовятся в футбольной системе Португалии. Футболисты клуба помогают в волонтёрских делах Астаны.\n\nЗаниматься можно бесплатно по ваучеру городского проекта «Қосымша» (qosymsha.kz). Без ваучера цена и расписание зависят от площадки.\n\nПлощадки и часы работы (по 2ГИС):\n— проспект Кабанбай батыра, 43 — ежедневно 09:00–19:00;\n— проспект Кабанбай батыра, 45а, велотрек «Сарыарка» — сб, вс 09:00–18:00;\n— улица Толе би, 31 — ежедневно 08:00–19:00;\n— улица Толе би, 57а — пн, ср, пт 09:00–19:00;\n— улица Туркестан, 32/4а — пн, ср, пт 09:00–18:00.\n\nЦену и расписание на нужной площадке уточняйте у клуба.",
+   "kz": "«Арландар» футбол клубы Астанада 2014 жылдан бері жұмыс істейді. Барлық жасқа арналған командалар бар: 7 мен 17 жас аралығы және 18+, қыздар командасы да бар.\n\nКлуб Қазақстан футбол федерациясының клубтарды сертификаттау және санаттау рәсімінен өткен, Қазақстан футболындағы барлық жарыстарға қатысады. Клуб командасы Португалиядағы IberCup халықаралық балалар турниріне қатысады, ал клуб — турнирдің амбассадоры. Клубтың алты қазақ баласы Португалия футбол жүйесінде дайындалып жүр. Клуб футболшылары Астанадағы волонтерлік істерге араласады.\n\n«Қосымша» қалалық жобасының ваучерімен (qosymsha.kz) тегін жаттығуға болады. Ваучерсіз баға мен кесте алаңға байланысты.\n\nАлаңдар және жұмыс уақыты (2ГИС бойынша):\n— Қабанбай батыр даңғылы, 43 — күн сайын 09:00–19:00;\n— Қабанбай батыр даңғылы, 45а, «Сарыарқа» велотрегі — сб, жс 09:00–18:00;\n— Төле би көшесі, 31 — күн сайын 08:00–19:00;\n— Төле би көшесі, 57а — дс, ср, жм 09:00–19:00;\n— Түркістан көшесі, 32/4а — дс, ср, жм 09:00–18:00.\n\nҚажетті алаңдағы баға мен кестені клубтан нақтылаңыз.",
+   "en": "Arlandar Football Club has been running in Astana since 2014. It has teams for every age: 7 to 17 and 18+, plus a girls' team.\n\nThe club has passed the club certification and categorisation of the Football Federation of Kazakhstan and plays in all Kazakh football competitions. Its team plays at IberCup, an international youth tournament in Portugal, and the club is an IberCup ambassador. Six Kazakh players from the club are training in Portuguese football. The club's players also help with volunteer projects in Astana.\n\nTraining is free with a voucher from the city's Qosymsha programme (qosymsha.kz). Without a voucher, price and schedule depend on the venue.\n\nVenues and opening hours (from 2GIS):\n— 43 Kabanbay Batyr Ave — daily 09:00–19:00;\n— 45a Kabanbay Batyr Ave, Saryarka velodrome — Sat, Sun 09:00–18:00;\n— 31 Tole Bi St — daily 08:00–19:00;\n— 57a Tole Bi St — Mon, Wed, Fri 09:00–19:00;\n— 32/4a Turkestan St — Mon, Wed, Fri 09:00–18:00.\n\nAsk the club about price and schedule at the venue you need."
+  },
+  "age": "7+",
+  "cost": {
+   "ru": "Бесплатно по ваучеру, без ваучера — зависит от площадки",
+   "kz": "Ваучермен тегін, ваучерсіз — алаңға байланысты",
+   "en": "Free with a voucher, otherwise depends on the venue"
+  },
+  "sched": {
+   "ru": "Зависит от площадки — уточняйте у клуба",
+   "kz": "Алаңға байланысты — клубтан нақтылаңыз",
+   "en": "Depends on the venue — ask the club"
+  },
+  "addr": {
+   "ru": "Пять площадок: пр. Кабанбай батыра, 43 и 45а; ул. Толе би, 31 и 57а; ул. Туркестан, 32/4а",
+   "kz": "Бес алаң: Қабанбай батыр даңғылы, 43 және 45а; Төле би көшесі, 31 және 57а; Түркістан көшесі, 32/4а",
+   "en": "Five venues: 43 and 45a Kabanbay Batyr Ave; 31 and 57a Tole Bi St; 32/4a Turkestan St"
+  },
+  "langs": {
+   "ru": "",
+   "kz": "",
+   "en": ""
+  },
+  "tel": "+7 777 306 31 50",
+  "ig": "",
+  "tg": "",
+  "web": "",
+  "photo": "photos/arlandar-fc.jpg",
+  "kw": "футбол футбольная секция футбольный клуб Арландар Arlandar футбол команда тренировки турниры Португалия Кабанбай батыр Толе би Туркестан велотрек Сарыарка футбол для девочек женский футбол IberCup ваучер Қосымша бесплатно 7 лет",
+  "dist": "nura",
+  "lat": 51.114869,
+  "lng": 71.409876,
+  "src": [
+   {
+    "n": "2ГИС: Арландар, футбольный клуб — 5 площадок",
+    "u": "https://2gis.kz/astana/firm/70000001115551507"
+   },
+   {
+    "n": "qazvolunteer.kz: «Арландар» футбол клубы",
+    "u": "https://qazvolunteer.kz"
+   }
+  ],
+  "added": "2026-12-28",
+  "format": "offline",
+  "media": [
+   "photos/arlandar-fc-team.jpg"
+  ]
  }
 ]
