@@ -365,14 +365,14 @@ header.top .top-in { max-width: 1320px }
 .cs-body { position: relative; padding-top: 18px }
 
 /* ---------- каталог: плитки направлений ----------
-   Плитка — мягкий фон цвета направления, подпись сверху и рисунок, который стоит на нижнем
-   крае (app.js → ART). У всех одна светлота и насыщенность, меняется только --h; жёлтое
-   пятно на каждом рисунке — общее для всей сетки, оно и собирает её вместе. */
-.art { display: block; overflow: visible; --a: oklch(0.7 0.115 var(--h)); --b: oklch(0.4 0.1 var(--h)); --c: #fff; --s: var(--sun, #FFD23F) }
+   Плитка — мягкий фон, подпись сверху и рисунок, который стоит на нижнем крае
+   (app.js → ART, тона — ART_HUE). Тёмно-синий, белый и жёлтый у всех рисунков общие:
+   они собирают сетку вместе, а тон направления меняется. */
+.art { display: block; overflow: visible; --a: oklch(0.71 0.105 var(--h)); --b: var(--navy); --c: #fff; --s: var(--sun, #FFD23F) }
 .art .a { fill: var(--a) } .art .b { fill: var(--b) } .art .c { fill: var(--c) } .art .s { fill: var(--s) }
 .art .l { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round }
 .art .lb { stroke: var(--b) } .art .lc { stroke: var(--c) } .art .la { stroke: var(--a); stroke-width: 5 }
-.art .l.w { stroke-width: 6 } .art .l.n { stroke-width: 2.6 }
+.art .l.w { stroke-width: 6 } .art .l.n { stroke-width: 2.6 } .art .l.t { stroke-width: 1.4 } .art .l.code { stroke-width: 3.4 }
 .cats-h { margin: 26px 0 12px; font-family: var(--display); font-weight: 600; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.2; letter-spacing: -0.03em; color: #fff }
 /* Телефон: два ряда, листаются вбок, — сразу видно пять направлений вместо двух. */
 .cats { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: 148px; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; margin: 0 -18px; padding: 6px 18px; scrollbar-width: none; scroll-padding-left: 18px }
@@ -380,14 +380,14 @@ header.top .top-in { max-width: 1320px }
 @media (min-width: 760px) { .cats { margin: 0 -28px; padding-left: 28px; padding-right: 28px; scroll-padding-left: 28px; grid-auto-columns: 164px } }
 @media (max-width: 999px) { .cats > :first-child { order: -2 } .cats > .camp { order: -1 } }
 @media (min-width: 1000px) { .cats { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; overflow: visible; margin: 0; padding: 0 } }
-.cat { position: relative; overflow: hidden; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0; min-height: 144px; padding: 12px 12px 0 14px; border: 0; border-radius: 18px; background: oklch(0.925 0.042 var(--h)); color: oklch(0.27 0.07 var(--h)); text-align: left; transition: background-color .2s, box-shadow .2s, opacity .2s }
+.cat { position: relative; overflow: hidden; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0; min-height: 144px; padding: 12px 12px 0 14px; border: 0; border-radius: 18px; background: oklch(0.925 0.036 var(--h)); color: var(--navy-ink); text-align: left; transition: background-color .2s, box-shadow .2s, opacity .2s }
 @media (min-width: 1000px) { .cat { min-height: 164px; padding: 14px 14px 0 16px } }
-.cat:hover { background: oklch(0.955 0.03 var(--h)); color: oklch(0.27 0.07 var(--h)) }
+.cat:hover { background: oklch(0.955 0.026 var(--h)); color: var(--navy-ink) }
 .cat-txt { display: grid; gap: 2px }
 /* Переносы только там, где их разрешили мягким дефисом (Safari иначе режет «олим-пиады»). */
 .cat b { font-size: 15.5px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; -webkit-hyphens: manual; hyphens: manual; overflow-wrap: break-word }
 @media (min-width: 1000px) { .cat b { font-size: 17px } }
-.cat small { font-size: 14px; font-weight: 500; color: oklch(0.41 0.075 var(--h)) }
+.cat small { font-size: 14px; font-weight: 500; color: #3F4A70 }
 .cat .art { flex: none; align-self: flex-end; order: 1; width: 114px; height: 76px; transition: transform .35s var(--ease); transform-origin: 50% 100% }
 @media (min-width: 1000px) { .cat .art { width: 126px; height: 84px } }
 @media (hover: hover) { .cat:hover .art { transform: scale(1.06) } }
@@ -636,7 +636,7 @@ header.top .top-in { max-width: 1320px }
 .club-cover { position: relative; display: block; aspect-ratio: 2 / 1; overflow: hidden; background: oklch(0.94 0.034 var(--h)) }
 .club-cover img { display: block; width: 100%; height: 100%; object-fit: cover }
 /* Нет фото — рисунок направления, тот же, что на плитке каталога. */
-.cover-art { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; overflow: hidden }
+.cover-art { position: absolute; inset: 0; background: oklch(0.94 0.03 var(--h)); display: flex; align-items: flex-end; justify-content: center; overflow: hidden }
 .cover-art .art { width: auto; height: 78%; max-width: 78% }
 .club-body { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 18px 20px 16px }
 .club-top { display: flex; align-items: center; gap: 6px; min-height: 24px; margin-bottom: 6px; font-size: 14px; line-height: 1.3 }
