@@ -579,7 +579,7 @@ Object.assign(STR.ru, {
   title_home: 'Кружки и сообщества для подростков в Астане — Qosyl',
   title_catalog: 'Каталог кружков, секций и клубов Астаны — Qosyl',
   catalog_h: 'Все сообщества Астаны',
-  catalog_lead: 'Кружки, секции, клубы и волонтёрство для подростков — с адресом, ценой и тем, как записаться.',
+  catalog_lead: 'У каждого — адрес, цена, возраст и как записаться.',
   cs_free: 'бесплатно', cs_ok: 'подтвердили организаторы',
   cats_h: 'Выбери направление', cat_none: 'пока пусто', also_lbl: 'Ещё направления', also_h: 'Направления',
   open_badge: 'Открытые данные',
@@ -604,7 +604,7 @@ Object.assign(STR.kz, {
   title_home: 'Астанадағы жасөспірімдерге арналған үйірмелер мен қоғамдастықтар — Qosyl',
   title_catalog: 'Астананың үйірмелері, секциялары мен клубтарының каталогы — Qosyl',
   catalog_h: 'Астананың барлық қоғамдастықтары',
-  catalog_lead: 'Жасөспірімдерге арналған үйірмелер, секциялар, клубтар және еріктілер — мекенжайы, бағасы және қалай жазылу керегі көрсетілген.',
+  catalog_lead: 'Әрқайсысында мекенжай, баға, жас және қалай жазылу керегі бар.',
   cs_free: 'тегін', cs_ok: 'ұйымдастырушы растаған',
   cats_h: 'Бағытты таңда', cat_none: 'әзірге бос', also_lbl: 'Басқа бағыттар', also_h: 'Бағыттар',
   open_badge: 'Ашық деректер',
@@ -629,7 +629,7 @@ Object.assign(STR.en, {
   title_home: 'Clubs and communities for teens in Astana — Qosyl',
   title_catalog: 'Catalogue of clubs, sports and activities in Astana — Qosyl',
   catalog_h: 'All Astana communities',
-  catalog_lead: 'Clubs, sports, activities and volunteering for teens, with the address, the price and how to join.',
+  catalog_lead: 'Each one with the address, price, age and how to join.',
   cs_free: 'free', cs_ok: 'confirmed by organisers',
   cats_h: 'Pick a direction', cat_none: 'empty for now', also_lbl: 'Also', also_h: 'Directions',
   open_badge: 'Open data',
@@ -1030,9 +1030,9 @@ Object.assign(STR.ru, { badge_h: 'Значок для вашего сайта', 
 Object.assign(STR.kz, { badge_h: 'Сайтыңызға арналған белгі', badge_p: 'Бұл сіздің ұйымыңыз ба? Белгіні сайтыңызға қойыңыз: ол осы карточкаға апарады.', badge_dark: 'Қараңғы', badge_light: 'Ашық', badge_copy: 'Кодты көшіру', badge_copied: 'Белгі коды көшірілді', badge_hint: 'Кодты сайттың HTML-іне белгі тұруы керек жерге қойыңыз.' });
 Object.assign(STR.en, { badge_h: 'Badge for your website', badge_p: 'Is this your organisation? Put the badge on your website: it links to this page.', badge_dark: 'Dark', badge_light: 'Light', badge_copy: 'Copy code', badge_copied: 'Badge code copied', badge_hint: 'Paste the code into your site’s HTML where the badge should appear.' });
 
-Object.assign(STR.ru, { age_from: 'от {n} лет', age_range: '{n} лет', add_short: 'Добавить своё' });
-Object.assign(STR.kz, { age_from: '{n} жастан', age_range: '{n} жас', add_short: 'Өзіңіздікін қосу' });
-Object.assign(STR.en, { age_from: 'ages {n}+', age_range: 'ages {n}', add_short: 'Add yours' });
+Object.assign(STR.ru, { age_from: 'от {n} лет', age_range: '{n} лет', add_short: 'Добавить своё', cat_clear: 'Снять направление' });
+Object.assign(STR.kz, { age_from: '{n} жастан', age_range: '{n} жас', add_short: 'Өзіңіздікін қосу', cat_clear: 'Бағытты алып тастау' });
+Object.assign(STR.en, { age_from: 'ages {n}+', age_range: 'ages {n}', add_short: 'Add yours', cat_clear: 'Clear direction' });
 
   return STR;
 })();

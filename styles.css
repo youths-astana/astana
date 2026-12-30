@@ -55,6 +55,9 @@ input, button, textarea, select { font-family: inherit; font-size: inherit }
 button { cursor: pointer; color: inherit }
 input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px }
 button:focus-visible, a:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; border-radius: 10px }
+/* На тёмно-синем синяя рамка фокуса терялась. */
+:is(.hero, .cs-top, .ct, .foot, .follow, .pf-how) :is(a, button):focus-visible { outline-color: var(--sun, #FFD23F) }
+.cat:focus-visible { outline-offset: 3px; border-radius: 18px }
 ::placeholder { color: var(--faint) }
 img { max-width: 100% }
 .mono { font-family: var(--mono) }
@@ -136,8 +139,8 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
 /* Переключатель языка: белая «таблетка» переезжает к выбранному языку (--li ставит app.js). */
 .langs { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 3px; margin-left: 6px; background: var(--chip); border-radius: 11px }
 .langs::before { content: ""; position: absolute; z-index: -1; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 10px) / 3); border-radius: 8px; background: #fff;
-  box-shadow: 0 1px 2px rgb(16 34 92 / .1), 0 4px 10px -4px rgb(16 34 92 / .25); transform: translateX(calc(var(--li, 0) * (100% + 2px))); transition: transform .6s cubic-bezier(.34, 1.25, .64, 1) }
-.langs button { border: 0; min-height: 44px; min-width: 44px; padding: 0 10px; border-radius: 8px; background: transparent; font-size: 12px; font-weight: 700; letter-spacing: .03em; color: #5A6380 }
+  box-shadow: 0 1px 2px rgb(16 34 92 / .1), 0 4px 10px -4px rgb(16 34 92 / .25); transform: translateX(calc(var(--li, 0) * (100% + 2px))); transition: transform .6s cubic-bezier(.22, 1, .36, 1) }
+.langs button { border: 0; min-height: 44px; min-width: 44px; padding: 0 10px; border-radius: 8px; background: transparent; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: #5A6380 }
 .langs button { transition: color .45s var(--ease) }
 .langs button[aria-pressed="true"] { color: var(--ink) }
 /* Телефон: вместо трёх кнопок одна «🌐 РУ ▾». По нажатию языки плавно выезжают вниз
@@ -146,7 +149,7 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
 .lang-tg { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 11px 0 10px; border: 0; border-radius: 12px; background: var(--chip); color: var(--ink);
   font-size: 12.5px; font-weight: 700; letter-spacing: .03em; transition: background .3s var(--ease), box-shadow .3s var(--ease), color .3s var(--ease) }
 .lang-tg .ic-svg { width: 18px; height: 18px; color: #5A6380 }
-.lang-chev { flex: none; color: #5A6380; transition: transform .5s cubic-bezier(.34, 1.4, .64, 1) }
+.lang-chev { flex: none; color: #5A6380; transition: transform .5s cubic-bezier(.22, 1, .36, 1) }
 .lang-dd.open .lang-tg { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 6px 16px -8px rgb(16 34 92 / .35) }
 .lang-dd.open .lang-tg .ic-svg, .lang-dd.open .lang-tg .lang-chev { color: #5A6380 }
 .lang-dd.open .lang-chev { transform: rotate(180deg) }
@@ -156,7 +159,7 @@ header.top { position: sticky; top: 0; z-index: 1000; background: rgb(255 255 25
   transition: opacity .2s ease, transform .3s cubic-bezier(.4, 0, .2, 1), visibility 0s linear .3s }
 .lang-dd.open .lang-pop { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .55s cubic-bezier(.22, 1.25, .36, 1), visibility 0s }
 .lang-pop::before { content: ""; position: absolute; z-index: -1; top: 6px; left: 6px; right: 6px; height: 46px; border-radius: 12px; background: var(--chip);
-  transform: translateY(calc(var(--li, 0) * (100% + 2px))); transition: transform .5s cubic-bezier(.34, 1.25, .64, 1) }
+  transform: translateY(calc(var(--li, 0) * (100% + 2px))); transition: transform .5s cubic-bezier(.22, 1, .36, 1) }
 .lang-pop button { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: transparent;
   color: #5A6380; font-size: 15px; font-weight: 600; text-align: left; opacity: 0; transform: translateY(-14px); transition: opacity .15s, transform .2s, color .35s var(--ease) }
 .lang-dd.open .lang-pop button { opacity: 1; transform: none; transition: opacity .35s ease, transform .6s cubic-bezier(.22, 1.3, .36, 1), color .35s var(--ease) }
@@ -350,15 +353,12 @@ header.top .top-in { max-width: 1320px }
 .cs-h { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: clamp(38px, 6vw, 64px); line-height: 1.04; letter-spacing: -0.04em }
 .cs-lead { margin: 0 0 18px; max-width: 60em; font-size: 16px; line-height: 1.5; color: #C6D1F0; text-wrap: pretty }
 /* Число у заголовка «Конкурсы». */
-.cs-n { flex: none; margin-top: .14em; padding: .16em .42em .18em; border-radius: 999px; background: var(--accent); box-shadow: 0 8px 24px rgb(47 107 255 / .45); font-size: max(.2em, 14px); line-height: 1; letter-spacing: -0.02em; color: #fff }
+.cs-n { flex: none; margin-top: .3em; font-size: .34em; font-weight: 500; line-height: 1; letter-spacing: 0; color: #C6D1F0 }
 /* Цифры каталога — строкой под поиском, без плашек. */
 .cs-nums { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.4; color: #C6D1F0 }
 .cs-nums b { font-weight: 700; color: #fff; font-variant-numeric: tabular-nums }
-.cs-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none }
-.cs-stats li { min-width: 104px; padding: 12px 16px 13px; border-radius: 18px; background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .13) }
-.cs-stats b { display: block; font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.04em }
-.cs-stats span { display: block; max-width: 9.5em; font-size: 12.5px; line-height: 1.3; color: rgb(255 255 255 / .7) }
-@media (max-width: 520px) { .cs-stats li { flex: 1 1 0; min-width: 0; padding: 10px 12px } .cs-stats b { font-size: 23px } }
+.cs-stats { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 2px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.4; color: #C6D1F0 }
+.cs-stats b { margin-right: 5px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums }
 /* Поиск — главный инструмент: крупное белое поле с кнопкой, одинаковое на главной и в каталоге. */
 .cs-search { max-width: none }
 /* Выдача — на светлой «бумаге» сразу под тёмно-синей шапкой каталога. */
@@ -453,11 +453,11 @@ header.top .top-in { max-width: 1320px }
   .ch-arr:hover { transform: scale(1.08) }
 }
 /* Цветной чип направления: светлая подложка его оттенка, значок и число того же цвета. */
-.hchip { --h: 255; flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 10px 0 11px; border: 1px solid oklch(0.89 0.045 var(--h)); border-radius: 999px;
+.hchip { --h: 255; flex: none; scroll-snap-align: start; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 10px 0 11px; border: 1px solid oklch(0.89 0.045 var(--h)); border-radius: 999px;
   background: oklch(0.97 0.022 var(--h)); color: oklch(0.36 0.1 var(--h)); font-size: 14.5px; font-weight: 600; white-space: nowrap;
   transition: background-color .4s var(--ease), border-color .4s var(--ease), color .4s var(--ease), box-shadow .4s var(--ease), transform .4s var(--ease) }
-.hchip .ic-svg { flex: none; color: oklch(0.56 0.16 var(--h)); transition: color .4s var(--ease), transform .5s cubic-bezier(.34, 1.56, .64, 1) }
-.hchip em { min-width: 22px; padding: 2px 7px; border-radius: 999px; background: oklch(0.92 0.045 var(--h)); font-style: normal; font-size: 12.5px; font-weight: 700; text-align: center; color: oklch(0.4 0.12 var(--h)); transition: background-color .4s, color .4s }
+.hchip .ic-svg { flex: none; color: oklch(0.56 0.16 var(--h)); transition: color .4s var(--ease), transform .5s cubic-bezier(.22, 1, .36, 1) }
+.hchip em { min-width: 22px; padding: 2px 7px; border-radius: 999px; background: oklch(0.92 0.045 var(--h)); font-style: normal; font-size: 13px; font-weight: 700; text-align: center; color: oklch(0.4 0.12 var(--h)); transition: background-color .4s, color .4s }
 .hchip:hover { background: oklch(0.94 0.045 var(--h)); border-color: oklch(0.84 0.07 var(--h)); transform: translateY(-1px) }
 .hchip:hover .ic-svg { transform: rotate(-8deg) scale(1.1) }
 .hchip:active { transform: scale(.96) }
@@ -467,7 +467,7 @@ header.top .top-in { max-width: 1320px }
 .hchip:focus-visible { outline: 2.5px solid oklch(0.5 0.16 var(--h)); outline-offset: 2px }
 
 /* «Фильтры»: стрелка поворачивается, когда панель открыта. */
-.fbtn-chev { width: 7px; height: 7px; margin: -3px 2px 0 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .5s cubic-bezier(.34, 1.56, .64, 1) }
+.fbtn-chev { width: 7px; height: 7px; margin: -3px 2px 0 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .5s cubic-bezier(.22, 1, .36, 1) }
 .fbtn[aria-expanded="true"] .fbtn-chev { transform: translateY(3px) rotate(-135deg) }
 /* Панель выезжает плавно: высота 0 → по содержимому (grid 0fr → 1fr), кнопки следом по очереди. */
 .fpanel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.22, 1, .36, 1) }
@@ -529,9 +529,6 @@ header.top .top-in { max-width: 1320px }
 /* Узкие телефоны (до 389 px): подписи у цифр обрезались, а «Список / Карта» рядом с
    «Фильтрами» (особенно с цифрой) вылезал за край. На обычных телефонах всё как было. */
 @media (max-width: 389px) {
-  .cs-stats { gap: 6px }
-  .cs-stats li { flex: 1 1 auto; min-width: auto; padding: 9px 9px }
-  .cs-stats span { font-size: 11px }
   .cs-bar .seg .ic-svg { display: none }
 }
 @media (max-width: 359px) {
@@ -628,7 +625,7 @@ header.top .top-in { max-width: 1320px }
 .count { font-size: 14px; font-weight: 700; color: var(--muted) }
 .q-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 6px 0 12px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600 }
 .q-pill i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgb(255 255 255 / .18); font-style: normal; font-size: 12px }
-.updated { font-size: 12.5px; color: var(--faint) }
+.updated { font-size: 13px; color: var(--faint) }
 
 /* ---------- карточка сообщества ---------- */
 .grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) }
@@ -650,7 +647,7 @@ header.top .top-in { max-width: 1320px }
 .club-mark { flex: none; margin-left: auto; padding: 2px 8px; border-radius: 6px; background: var(--chip); font-size: 13px; font-weight: 600; color: var(--muted) }
 .club-mark.best { display: inline-flex; align-items: center; gap: 4px; background: #F6DFA4; color: #6B4300 }
 .club-mark .star { fill: currentColor }
-.club-name { font-size: 19px; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance }
+.club-name { font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; text-wrap: balance }
 .club-tag { margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
 /* Главное для выбора: цена и возраст — текстом, а не россыпью плашек. */
 .club-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0; margin: 12px 0 0 -18px; clip-path: inset(0 0 0 18px); font-size: 16px; line-height: 1.4; color: var(--ink) }
@@ -705,8 +702,8 @@ header.top .top-in { max-width: 1320px }
 .empty-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px }
 .btn-outline { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border: 1.5px solid var(--accent); border-radius: 13px; background: #fff; color: var(--accent-dk); font-size: 14.5px; font-weight: 700 }
 .btn-outline:hover { background: var(--accent-bg) }
-.btn-solid { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border: 0; border-radius: 13px; background: var(--accent); color: #fff; font-size: 14.5px; font-weight: 700; transition: background .15s }
-.btn-solid:hover { background: var(--accent-dk); color: #fff }
+.btn-solid { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 18px; border: 0; border-radius: 13px; background: var(--accent-dk); color: #fff; font-size: 15px; font-weight: 700; transition: background .15s }
+.btn-solid:hover { background: var(--navy-2); color: #fff }
 
 /* ---------- призыв для организаторов ---------- */
 .own { position: relative; overflow: hidden; display: grid; gap: 22px; padding: 30px 24px; border-radius: var(--r-xl); color: #fff; background: radial-gradient(80% 100% at 100% 100%, #2A4FC0 0%, rgb(42 79 192 / 0) 60%), linear-gradient(150deg, var(--navy) 0%, var(--navy-ink) 100%) }
@@ -753,7 +750,7 @@ header.top .top-in { max-width: 1320px }
 .open-note p { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--muted) }
 .open-note .src-h { margin: 0 0 6px; font-size: 11.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--faint) }
 .src-list { display: grid; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; font-size: 13.5px; line-height: 1.4 }
-.src-list a { font-weight: 600; overflow-wrap: anywhere }
+.src-list a { display: inline-block; padding: 4px 0; font-weight: 600; overflow-wrap: anywhere }
 .open-note .claim { width: 100%; min-height: 50px }
 .open-note .linkish { display: block; margin: 4px auto 0 }
 .btn-web { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 54px; margin: 0 0 12px; border-radius: 15px; background: var(--ink); color: #fff; font-size: 15.5px; font-weight: 700; transition: background .15s }
@@ -802,13 +799,13 @@ header.top .top-in { max-width: 1320px }
 .join-card h2 { margin: 0 0 14px; font-family: var(--display); font-weight: 600; font-size: 19px; letter-spacing: -0.03em }
 .btn-wa { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 18px; border-radius: 17px; background: var(--wa); color: #fff; font-size: 16.5px; font-weight: 700; box-shadow: 0 8px 20px rgb(20 143 78 / .28); transition: background .15s, transform .15s var(--ease) }
 .btn-wa:hover { background: var(--wa-dk); color: #fff; transform: translateY(-1px) }
-.btn-wa small { font-size: 13.5px; font-weight: 500; opacity: .85 }
+.btn-wa small { font-size: 14px; font-weight: 500 }
 .btn-cta { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; margin-bottom: 12px; padding: 0 18px; border-radius: 17px; background: oklch(0.42 0.13 var(--h)); color: #fff; font-size: 16.5px; font-weight: 700; box-shadow: 0 8px 20px oklch(0.42 0.13 var(--h) / .28); transition: background .15s, transform .15s var(--ease) }
 .btn-cta:hover { background: oklch(0.36 0.12 var(--h)); color: #fff; transform: translateY(-1px) }
 .cp-page.t-ocean .btn-cta { background: #0C4A63; box-shadow: 0 10px 24px rgb(12 74 99 / .3) }
 .cp-page.t-ocean .btn-cta:hover { background: #12688A }
 .chat { margin-top: 14px; padding: 14px 12px 12px; border-radius: 18px; background: #EFE7DD; background-image: radial-gradient(rgb(0 0 0 / .035) 1px, transparent 1px); background-size: 14px 14px }
-.chat-lbl { margin: 0 4px 10px; font-size: 12.5px; font-weight: 600; color: #6B6356 }
+.chat-lbl { margin: 0 4px 10px; font-size: 13.5px; font-weight: 600; color: #574F43; text-wrap: pretty }
 .bubble { position: relative; margin-left: auto; width: fit-content; max-width: 94%; padding: 9px 12px 20px; border-radius: 14px 14px 4px 14px; background: #D9FDD3; color: #111B21; font-size: 14.5px; line-height: 1.45; box-shadow: 0 1px .5px rgb(0 0 0 / .13) }
 .bubble time { position: absolute; right: 10px; bottom: 4px; font-size: 11px; color: #4A6650 }
 .chat-copy { display: flex; align-items: center; gap: 6px; min-height: 44px; margin: 10px 0 0 auto; padding: 0 14px; border: 0; border-radius: 11px; background: rgb(255 255 255 / .75); font-size: 13.5px; font-weight: 700; color: #3B5A44 }
@@ -829,7 +826,7 @@ header.top .top-in { max-width: 1320px }
 .qr svg { display: block; width: 100%; height: 100% }
 .qr-fallback { background-image: repeating-conic-gradient(var(--ink) 0% 25%, #fff 0% 50%); background-size: 14px 14px }
 .share h2 { margin: 0 0 2px; font-size: 13.5px; font-weight: 700 }
-.share-url { margin: 0 0 4px; font-size: 12px; color: var(--soft); word-break: break-all }
+.share-url { margin: 0 0 4px; font-size: 13px; color: var(--soft); word-break: break-all }
 .share-actions { display: flex; flex-wrap: wrap; gap: 2px 14px }
 .share-actions button { min-height: 44px; padding: 0; border: 0; background: none; font-size: 13px; font-weight: 700; color: var(--accent) }
 .upd-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 13.5px; font-weight: 600 }
@@ -841,11 +838,11 @@ header.top .top-in { max-width: 1320px }
 .badge-box[open] summary::after { transform: rotate(45deg) }
 .badge-box summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px }
 .badge-p, .badge-hint { margin: 0 0 12px; font-size: 13px; line-height: 1.45; color: var(--muted) }
-.badge-hint { color: var(--soft); font-size: 12px; margin-bottom: 14px }
+.badge-hint { color: var(--soft); font-size: 13px; margin-bottom: 14px }
 .badge-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-bottom: 10px; padding: 12px; border-radius: 14px; background: oklch(0.97 0.01 260) }
 .badge-opt.badge-light { background: #2A3147 }
 .badge-opt img { display: block; width: 200px; max-width: 100%; height: auto }
-.badge-opt button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; font-size: 13px; font-weight: 700; color: var(--accent) }
+.badge-opt button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; font-size: 13px; font-weight: 700; color: var(--accent-dk) }
 .badge-opt.badge-light button { color: #fff }
 
 /* Фото и видео */
@@ -998,8 +995,7 @@ header.top .top-in { max-width: 1320px }
    значком направления; строка списка и метка подсвечивают друг друга. */
 .mp { padding-bottom: 24px }
 .mp-head { padding-top: 14px }
-.mp-h { margin: 4px 0 6px; font-family: var(--display); font-weight: 700; font-size: clamp(28px, 5vw, 44px); line-height: 1.05; letter-spacing: -0.045em;
-  background: linear-gradient(100deg, var(--ink) 0%, #23306B 45%, oklch(0.52 0.15 165) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em }
+.mp-h { margin: 4px 0 6px; font-family: var(--display); font-weight: 600; font-size: clamp(28px, 5vw, 44px); line-height: 1.08; letter-spacing: -0.04em; color: var(--ink) }
 .mp-sub { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 0 0 12px; font-size: 14.5px; line-height: 1.4; color: var(--soft) }
 .mp-sub b { font-weight: 700; color: var(--ink) }
 .mp-tools { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 10px; margin-bottom: 12px }
@@ -1036,7 +1032,7 @@ header.top .top-in { max-width: 1320px }
 .qpin-wrap, .qme-wrap { background: none; border: 0 }
 .qpin { display: grid; place-items: center; width: 28px; height: 28px; border: 2.5px solid #fff; border-radius: 50% 50% 50% 0; color: #fff;
   background: linear-gradient(150deg, oklch(0.64 0.16 var(--h)) 0%, oklch(0.5 0.17 var(--h)) 100%); box-shadow: 0 6px 14px -4px rgb(0 0 0 / .45);
-  transform: rotate(-45deg); transition: transform .45s cubic-bezier(.34, 1.56, .64, 1) }
+  transform: rotate(-45deg); transition: transform .45s cubic-bezier(.22, 1, .36, 1) }
 .qpin .ic-svg { transform: rotate(45deg); stroke-width: 2.3 }
 .qpin.mine { border-color: #0E1530 }
 .qpin-wrap:hover .qpin, .qpin-wrap.hot .qpin { transform: rotate(-45deg) scale(1.3) }
@@ -1063,7 +1059,7 @@ header.top .top-in { max-width: 1320px }
 .foot-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 13.5px; font-weight: 600; color: #C7D4FF }
 .foot-link:hover { color: #fff }
 .foot-link.accent { color: #F2CD7E }
-.foot-priv { font-size: 12px; color: #7D8DC4 }
+.foot-priv { font-size: 13px; color: #9FAEDF }
 
 /* ---------- уведомление ---------- */
 .toast { position: fixed; left: 50%; bottom: 22px; z-index: 2500; max-width: min(92vw, 420px); padding: 13px 18px; border-radius: 14px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 500; line-height: 1.35; text-align: center; box-shadow: 0 12px 34px rgb(14 21 48 / .32); opacity: 0; pointer-events: none; transform: translate(-50%, 14px); transition: opacity .2s ease, transform .2s ease }
@@ -1224,7 +1220,7 @@ header.top .top-in { max-width: 1320px }
 .js-reveal [data-items] > .club:not(.in) .club-cover { clip-path: inset(0 0 100% 0) }
 .js-reveal [data-items] > .club:not(.done) .club-cover img { transition: transform 1.3s var(--out3) }
 .js-reveal [data-items] > .club:not(.in) .club-cover img { transform: scale(1.18) }
-.js-reveal [data-items] > :not(.done) .ct-due { transition: transform .6s cubic-bezier(.34, 1.56, .64, 1) .35s, opacity .35s ease .35s }
+.js-reveal [data-items] > :not(.done) .ct-due { transition: transform .6s cubic-bezier(.22, 1, .36, 1) .35s, opacity .35s ease .35s }
 .js-reveal [data-items] > :not(.in) .ct-due { transform: scale(.6); opacity: 0 }
 .js-reveal [data-items] > :not(.done) :is(.club-body, .ct-card) > * { transition: transform .7s var(--out3), opacity .7s var(--out3); transition-delay: calc(.18s + var(--j, 0) * 70ms) }
 .js-reveal [data-items] > :not(.in) :is(.club-body, .ct-card) > * { transform: translateY(16px); opacity: 0 }
@@ -1243,31 +1239,26 @@ header.top .top-in { max-width: 1320px }
 html[data-screen="contests"] .foot { margin-top: 0 }
 /* Фон страницы — тот же синий: если браузер не умеет View Transitions,
    страница проявляется из синего, а не из светлого. */
-html[data-screen="contests"] body { background: #0A1638 }
-.ct { position: relative; padding-bottom: 72px; color: #fff;
-  background: radial-gradient(60% 50% at 100% 0%, oklch(0.52 0.17 285 / .45) 0%, rgb(0 0 0 / 0) 62%),
-              radial-gradient(50% 40% at 0% 30%, oklch(0.55 0.13 212 / .28) 0%, rgb(0 0 0 / 0) 66%),
-              linear-gradient(170deg, #0F2160 0%, #0A1638 100%) }
+html[data-screen="contests"] body { background: var(--navy) }
+.ct { position: relative; padding-bottom: 72px; background: var(--navy); color: #fff }
 /* Без overflow: hidden у .ct — иначе «липкий» холст не прилипает. */
 .ct-bg { position: absolute; inset: 0; clip-path: inset(0); pointer-events: none }
 .ct-bg-in { position: sticky; top: 0; height: 100vh; background-image: radial-gradient(rgb(110 140 230 / .3) 1.6px, rgb(0 0 0 / 0) 2px); background-size: 24px 24px }
 .ct-bg-in.has-dots { background-image: none }
 .dot-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100% }
-.ct-top { position: relative; display: grid; gap: 18px; padding-top: 40px; padding-bottom: 24px }
-.ct-top .hero-kicker { justify-self: start }
-.ct-h { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .12em; min-width: 0; margin: 4px 0 -4px; font-family: var(--display); font-weight: 700; font-size: clamp(38px, 12vw, 160px); line-height: .92; letter-spacing: -0.055em }
-.ct-h.long { font-size: clamp(34px, 10.8vw, 140px) }
-.ct-word { background: linear-gradient(180deg, #fff 30%, #BFD3FF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em }
+.ct-top { position: relative; display: grid; gap: 12px; padding-top: 28px; padding-bottom: 24px }
+.ct-top .hero-kicker { justify-self: start; order: 1 }
+.ct-h { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .16em; min-width: 0; margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(38px, 6vw, 64px); line-height: 1.04; letter-spacing: -0.04em }
 .ct-lead { margin: 0; max-width: 38em; font-size: 16.5px; line-height: 1.55; color: rgb(255 255 255 / .76); text-wrap: pretty }
-@media (min-width: 900px) { .ct-top { padding-top: 52px; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 40px } .ct-top > :not(.ct-stats) { grid-column: 1 } .ct-stats { grid-column: 2; grid-row: 3 / span 2 } }
+@media (min-width: 900px) { .ct-top { padding-top: 44px } }
 .ct-body { position: relative }
 .ct-types { display: flex; gap: 8px; overflow-x: auto; margin: 0 -18px; padding: 4px 18px 10px; scrollbar-width: none }
 .ct-types::-webkit-scrollbar { display: none }
 @media (min-width: 760px) { .ct-types { flex-wrap: wrap; overflow: visible; margin: 0; padding: 4px 0 10px } }
 /* Без backdrop-filter: под кнопками живой холст с точками, и размытие
    пересчитывалось бы каждый кадр. Плотная подложка выглядит так же. */
-.ct-chip { display: inline-flex; align-items: center; gap: 7px; flex: none; min-height: 42px; padding: 0 8px 0 13px; border: 1px solid rgb(255 255 255 / .16); border-radius: 999px; background: rgb(22 40 104 / .85); color: #DCE6FF; font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .2s, color .2s, border-color .2s, scale .15s }
-.ct-chip span { display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: rgb(255 255 255 / .12); font-size: 12.5px; font-weight: 700 }
+.ct-chip { display: inline-flex; align-items: center; gap: 7px; flex: none; min-height: 44px; padding: 0 8px 0 13px; border: 1px solid rgb(255 255 255 / .16); border-radius: 999px; background: rgb(22 40 104 / .85); color: #DCE6FF; font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .2s, color .2s, border-color .2s, scale .15s }
+.ct-chip span { display: grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px; background: rgb(255 255 255 / .12); font-size: 13px; font-weight: 600 }
 .ct-chip:hover { background: rgb(36 58 132 / .92) }
 .ct-chip:active { scale: .96 }
 .ct-chip[aria-pressed="true"] { background: #fff; border-color: #fff; color: var(--navy) }
@@ -1279,16 +1270,15 @@ html[data-screen="contests"] body { background: #0A1638 }
 @media (min-width: 680px) { .ct-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 @media (min-width: 1040px) { .ct-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px } }
 .ct-card { position: relative; display: flex; flex-direction: column; gap: 8px; overflow: hidden; padding: 18px 16px 14px; border-radius: var(--r-l); background: var(--card); color: var(--ink); box-shadow: 0 18px 40px -20px rgb(0 0 0 / .55); transition: transform .25s var(--ease), box-shadow .25s var(--ease) }
-.ct-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, oklch(0.62 0.16 var(--h)), oklch(0.74 0.13 calc(var(--h) + 40))) }
 .ct-card:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -22px rgb(0 0 0 / .6) }
 .ct-card-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 8px }
-.ct-type { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 7px; border-radius: 999px; background: oklch(0.95 0.035 var(--h)); color: oklch(0.42 0.14 var(--h)); font-size: 12px; font-weight: 700 }
-.ct-where { display: inline-flex; align-items: center; gap: 5px; min-width: 0; font-size: 12.5px; font-weight: 600; color: var(--soft) }
+.ct-type { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 7px; border-radius: 999px; background: oklch(0.95 0.035 var(--h)); color: oklch(0.42 0.14 var(--h)); font-size: 13px; font-weight: 600 }
+.ct-where { display: inline-flex; align-items: center; gap: 5px; min-width: 0; font-size: 13px; font-weight: 500; color: var(--soft) }
 .ct-where .ic-svg { color: var(--faint) }
 .ct-name { margin: 2px 0 0; font-size: 18px; font-weight: 700; line-height: 1.22; letter-spacing: -0.02em; text-wrap: balance }
 .ct-desc { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
 .ct-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none }
-.ct-meta li { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 8px; background: var(--chip); font-size: 12.5px; font-weight: 600; color: var(--muted) }
+.ct-meta li { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 8px; background: var(--chip); font-size: 13px; font-weight: 500; color: var(--muted) }
 .ct-meta li .ic-svg { color: var(--faint) }
 .ct-meta li.free { background: var(--ok-bg); color: var(--ok) }
 .ct-meta li.prize { background: var(--gold-lt); color: var(--gold-dk) }
@@ -1296,17 +1286,17 @@ html[data-screen="contests"] body { background: #0A1638 }
 .ct-extra { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--soft) }
 .ct-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line) }
 .ct-due { display: grid; gap: 1px; min-width: 0; padding: 7px 12px 8px; border-radius: 14px; background: var(--accent-bg); color: var(--accent-dk) }
-.ct-due-l { font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; opacity: .85 }
-.ct-due b { font-size: 15px; line-height: 1.25 }
-.ct-left { font-size: 12px; font-weight: 600 }
+.ct-due-l { font-size: 13px; font-weight: 500 }
+.ct-due b { font-size: 16px; line-height: 1.25 }
+.ct-left { font-size: 13px; font-weight: 600 }
 .due-hot { background: #FDECEA; color: #B42318 }
 .due-warm { background: #FFF4E0; color: #94560A }
-.due-closed { background: var(--chip); color: var(--soft) }
+.due-closed { background: var(--chip); color: var(--muted) }
 .ct-acts { display: flex; align-items: center; gap: 6px; flex: none }
-.ct-go { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 14px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; transition: background .15s }
+.ct-go { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; transition: background .15s }
 .ct-go:hover { background: var(--navy-2); color: #fff }
 .ct-go .ic-svg { transform: rotate(-45deg) }
-.ct-cal { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1.5px solid var(--line); border-radius: 50%; background: #fff; color: var(--muted); transition: border-color .15s, color .15s }
+.ct-cal { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--line); border-radius: 50%; background: #fff; color: var(--muted); transition: border-color .15s, color .15s }
 .ct-cal:hover { border-color: var(--accent); color: var(--accent-dk) }
 .ct-cal[aria-expanded="true"] { border-color: var(--accent); color: var(--accent-dk); background: var(--accent-bg) }
 /* «Напомнить»: два способа добавить дедлайн в календарь, раскрываются под карточкой */
@@ -1363,12 +1353,12 @@ html[data-screen^="camp"] .pn-dot { opacity: 0 !important }
   .pnav-b [data-nav="0"] .pn-ic { display: inline-flex }
   .pnav-b [data-nav="0"] .pn-ic .ic-svg { width: 21px; height: 21px }
   .pnav-b [data-nav="0"] .pn-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
-  .pnav-b .pn-yr { font-size: .74em; padding: 3px 6px }
+  .pnav-b .pn-yr { font-size: 12px; padding: 2px 6px }
 }
 @media (max-width: 400px) { .pnav-b { --pn-x: 10px; --pn-font: 14px } }
 /* Узкие телефоны: «Лагерьлер 2027» по-казахски длиннее всего — ужимаем отступы и плашку. */
 @media (max-width: 374px) { .pnav-b { --pn-x: 7px; --pn-font: 13px } .pnav-b .pn-list { gap: 1px } }
-@media (max-width: 340px) { .pnav-b .pn-yr { font-size: .68em; padding: 2px 5px } }
+@media (max-width: 359px) { .pnav-b .pn-yr { font-size: 11px; padding: 2px 4px } }
 
 
 /* Страница «Лагеря» */
@@ -2086,10 +2076,9 @@ html[data-screen="club"][data-card-theme="aiplus"] body { background-color: var(
 .dl-all { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; font-size: 14px; font-weight: 600; color: var(--accent-dk); white-space: nowrap }
 .dl-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
 .dl-card { position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; overflow: hidden; padding: 15px 14px 12px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--card); color: var(--ink); box-shadow: var(--sh-1); transition: transform .2s var(--ease), box-shadow .2s var(--ease) }
-.dl-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: linear-gradient(90deg, oklch(0.62 0.16 var(--h)), oklch(0.74 0.13 calc(var(--h) + 40))) }
 .dl-card:hover { transform: translateY(-2px); box-shadow: var(--sh-2); color: var(--ink) }
 .dl-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0 }
-.dl-type { display: inline-flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; font-size: 12px; font-weight: 700; color: oklch(0.45 0.14 var(--h)); white-space: nowrap; text-overflow: ellipsis }
+.dl-type { display: inline-flex; align-items: center; gap: 5px; min-width: 0; overflow: hidden; font-size: 13px; font-weight: 600; color: oklch(0.45 0.14 var(--h)); white-space: nowrap; text-overflow: ellipsis }
 .dl-type .ic-svg { flex: none }
 .dl-new, .ct-new { display: inline-flex; align-items: center; gap: 4px; flex: none; padding: 2px 8px; border-radius: 999px; background: #FDE7EF; color: #A3204D; font-size: 11.5px; font-weight: 700 }
 .dl-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15.5px; font-weight: 700; line-height: 1.3 }
@@ -2181,7 +2170,7 @@ html[data-screen="club"][data-card-theme="midnight"] .nav-saved:hover { backgrou
   .club-cover .art { height: 74% ; max-width: 92% }
   .club-body { padding: 0 }
   .club-top { display: none }
-  .club-name { font-size: 17px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+  .club-name { font-size: 17px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
   .club-tag { margin-top: 2px; -webkit-line-clamp: 1 }
   .club-facts { margin-top: 6px; font-size: 15px }
   .club-foot { padding-top: 6px }
@@ -2204,7 +2193,7 @@ html[data-screen="club"][data-card-theme="midnight"] .nav-saved:hover { backgrou
 /* Страница клуба: кнопка записи закреплена внизу экрана на телефоне, над нижним меню. */
 .cp-stick-bar { display: none }
 @media (max-width: 899px) {
-  .cp-stick-bar { display: block; position: fixed; left: 0; right: 0; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 800; padding: 0 16px; pointer-events: none }
+  .cp-stick-bar { display: block; position: fixed; left: 0; right: 0; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 800; padding: 0 18px; pointer-events: none }
   .cp-stick { pointer-events: auto; display: flex; align-items: center; justify-content: center; gap: 8px; max-width: 520px; min-height: 52px; margin: 0 auto; border-radius: 16px; background: var(--ink); color: #fff; font-size: 16px; font-weight: 700; box-shadow: 0 10px 26px -8px rgb(16 34 92 / .55) }
   .cp-stick.wa { background: var(--wa) }
   .cp-stick:hover { color: #fff }
@@ -2233,14 +2222,14 @@ html[data-screen="club"][data-card-theme="midnight"] .nav-saved:hover { backgrou
 }
 .hs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 4px }
 .hs-h { margin: 0; font-size: 15px; font-weight: 700; color: #fff }
-.hs-all { font-size: 13.5px; font-weight: 600; color: #AFC3FF }
+.hs-all { display: inline-flex; align-items: center; min-height: 44px; margin: -12px 0; font-size: 14px; font-weight: 600; color: #AFC3FF }
 .hs-all:hover { color: #fff }
 .hs-list { margin: 0; padding: 0; list-style: none }
 .hs-list li + li { border-top: 1px solid rgb(255 255 255 / .1) }
 .hs-list a { display: flex; align-items: center; gap: 14px; padding: 12px 0; color: #fff }
 .hs-date { flex: none; display: grid; justify-items: center; align-content: center; width: 50px; height: 54px; border-radius: 12px; background: rgb(255 255 255 / .09); line-height: 1 }
 .hs-date b { font-size: 21px; font-weight: 700 }
-.hs-date span { margin-top: 4px; font-size: 12px; color: #BFCBEE }
+.hs-date span { margin-top: 4px; font-size: 13px; color: #BFCBEE }
 .hs-txt { display: grid; gap: 4px; min-width: 0 }
 .hs-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; font-weight: 600; line-height: 1.3 }
 .hs-meta { font-size: 13px; color: #9FB0E0 }
@@ -2296,7 +2285,7 @@ a.more { display: flex; align-items: center; justify-content: center; text-align
 .grid-sep { align-items: center; gap: 10px; padding: 10px 12px; border-width: 1px; border-radius: 14px }
 .grid-sep .ic { width: 30px; height: 30px; border-radius: 9px }
 .grid-sep b { font-size: 13.5px }
-.grid-sep p { margin-top: 1px; font-size: 12.5px; line-height: 1.4 }
+.grid-sep p { margin-top: 1px; font-size: 13px; line-height: 1.4 }
 /* Казахский заголовок длиннее русского: на телефоне 5 строк → 3. */
 @media (max-width: 400px) { html[lang="kk"] .hero-lite .hero-h { font-size: 22px } }
 @media (max-width: 374px) { html[lang="kk"] .hero-lite .hero-h { font-size: 20px } }
@@ -2317,7 +2306,7 @@ a.more { display: flex; align-items: center; justify-content: center; text-align
 /* ---------- Портфолио (#/portfolio, 26.12.2026; оформление 27.12) ----------
    Отдельный раздел: анкета, план, достижения и запрос для ИИ.
    Ссылка в шапке — рядом с «Сохранёнными», чтобы не занимать меню разделов. */
-.nav-pf { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 13px 0 11px; margin-left: 2px; border: 1px solid var(--field); border-radius: 999px; background: #fff; color: var(--navy); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .15s, color .15s, border-color .15s }
+.nav-pf { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 13px 0 11px; margin-left: 2px; border: 1px solid var(--field); border-radius: 999px; background: #fff; color: var(--navy); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .15s, color .15s, border-color .15s }
 .nav-pf .ic-svg { width: 17px; height: 17px; flex: none; color: var(--accent-dk) }
 .nav-pf:hover, .nav-pf[aria-current="page"] { background: var(--navy); border-color: var(--navy); color: #fff }
 .nav-pf:hover .ic-svg, .nav-pf[aria-current="page"] .ic-svg { color: #fff }
@@ -2426,7 +2415,7 @@ html[data-screen="portfolio"] .foot { margin-top: 0 }
 .pf-ach-list span { flex: 1; min-width: 0; font-size: 15px; overflow-wrap: anywhere }
 .pf-del { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: none; color: rgb(255 255 255 / .6); font-size: 22px; line-height: 1; transition: background-color .2s, color .2s }
 .pf-del:hover { background: rgb(255 255 255 / .1); color: #fff }
-.pf-ai { display: grid; gap: 20px; margin-top: 0; padding: 24px 20px; border: 1px solid rgb(255 255 255 / .16); border-radius: var(--r-xl); background: linear-gradient(140deg, #2F6BFF 0%, var(--navy-2) 52%, var(--navy) 100%); color: #fff }
+.pf-ai { display: grid; gap: 20px; margin-top: 0; padding: 24px 20px; border: 1px solid rgb(255 255 255 / .16); border-radius: var(--r-xl); background: var(--navy-2); color: #fff }
 @media (min-width: 900px) { .pf-ai { grid-template-columns: 1.15fr 1fr; align-items: start; padding: 32px } }
 .pf-ai h2 { display: flex; align-items: center; gap: 10px; margin: 6px 0 8px; font-family: var(--display); font-weight: 600; font-size: clamp(21px, 3vw, 27px); line-height: 1.15; letter-spacing: -0.03em }
 .pf-ai h2 .ic-svg { flex: none; color: var(--sun) }
@@ -2449,7 +2438,7 @@ html[data-screen="portfolio"] .foot { margin-top: 0 }
 .pf-ai-act { display: grid; gap: 12px; justify-items: start }
 .pf-ai .own-btn { border: 0 }
 .pf-ai-see { width: 100% }
-.pf-ai-see summary { cursor: pointer; display: inline-flex; min-height: 40px; align-items: center; font-size: 14px; font-weight: 600; color: #DCE6FF }
+.pf-ai-see summary { cursor: pointer; display: inline-flex; min-height: 44px; align-items: center; font-size: 14px; font-weight: 600; color: #DCE6FF }
 .pf-ai-see pre { max-height: 260px; overflow: auto; margin: 6px 0 0; padding: 14px; border-radius: 13px; background: rgb(0 0 0 / .25); font: 13px/1.5 "Golos Text", system-ui, sans-serif; white-space: pre-wrap; color: #E6ECFF }
 /* План собран заново — разделы проявляются по очереди (небольшой сдвиг вверх) */
 @keyframes pf-in { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
@@ -2465,7 +2454,7 @@ html[data-screen="portfolio"] .foot { margin-top: 0 }
 .pf-hero-ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: rgb(255 255 255 / .12); color: #fff }
 .pf-hero-t { flex: 1 1 auto; min-width: 0; display: grid; gap: 3px }
 .pf-hero-t b { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-family: var(--display); font-weight: 600; font-size: 16px; line-height: 1.2; letter-spacing: -0.02em }
-.pf-hero-t b i { font-style: normal; font-family: "Golos Text", system-ui, sans-serif; padding: 3px 8px; border-radius: 999px; background: rgb(255 255 255 / .16); color: #fff; font-size: 12px; font-weight: 600; line-height: 1.2 }
+.pf-hero-t b i { font-style: normal; font-family: "Golos Text", system-ui, sans-serif; padding: 3px 8px; border-radius: 999px; background: rgb(255 255 255 / .16); color: #fff; font-size: 13px; font-weight: 600; line-height: 1.2 }
 .pf-hero-t > span { font-size: 13.5px; line-height: 1.4; color: rgb(255 255 255 / .8) }
 .pf-hero-go { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 0 15px; border-radius: 999px; background: #fff; color: var(--navy); font-size: 14px; font-weight: 700; white-space: nowrap; transition: background-color .25s ease }
 .pf-hero:hover .pf-hero-go { background: #DCE7FF }
@@ -2500,7 +2489,7 @@ html[data-screen="home"], html[data-screen="club"] { --sh-1: none; --sh-2: 0 4px
 .pn-yr::after { display: none }
 /* главная */
 html[data-screen="home"] :is(.pf-how, .follow) { background: var(--navy); box-shadow: none }
-html[data-screen="home"] .pulse::after, html[data-screen="home"] .dl-card::before { display: none }
+.pulse::after { display: none }
 .hchip.hchip { background: #fff; border-color: var(--line); color: var(--ink); font-weight: 500 }
 .hchip.hchip:hover { background: var(--hover) }
 .hchip.hchip em { min-width: 0; padding: 0; background: none; color: var(--soft); font-weight: 500 }
@@ -2533,3 +2522,6 @@ html[data-screen="club"][data-card-theme=""] .join-card:has(.btn-wa) .btn-cta:ho
 .fbtn.fbtn:hover { border-color: var(--accent) }
 .fbtn.fbtn.on { border-color: var(--navy) }
 .fbtn.fbtn .fbtn-n { background: var(--navy); color: #fff }
+.own-txt p, .join-note, .cp-fact dd { text-wrap: pretty }
+/* Над тёмными страницами полупрозрачная шапка становилась серой. */
+html:is([data-screen="contests"], [data-screen="portfolio"]) header.top { background: #fff }

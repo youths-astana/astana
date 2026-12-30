@@ -792,6 +792,8 @@
     var head = onHome && !anyFilter() ? '<p class="sr-only" aria-live="polite">' + list.length + ' ' + esc(plural(list.length, L)) + '</p>'
       : '<div class="count-row"><span class="count-l"><span class="count" aria-live="polite">' + list.length + ' ' + esc(plural(list.length, L)) + ' ' + esc(T.found) + '</span>' +
       (q ? '<button class="q-pill" data-action="clear-q" aria-label="' + esc(T.q_clear) + '">«' + esc(q) + '» <i aria-hidden="true">✕</i></button>' : '') +
+      // Плитки остались выше — здесь видно, какое направление выбрано, и его можно снять.
+      (!onHome && state.cat !== 'all' ? '<button class="q-pill" data-action="cat" data-id="all" aria-label="' + esc(T.cat_clear + ': ' + catLabel(state.cat, L)) + '">' + esc(catLabel(state.cat, L)) + ' <i aria-hidden="true">✕</i></button>' : '') +
       (anyFilter() ? '<button class="linkish reset-all" data-action="reset">' + esc(T.reset_all) + '</button>' : '') + '</span>' +
       (lastUpdated() ? '<span class="updated">' + esc(T.updated_pre + ' ' + fmtDate(lastUpdated(), L)) + '</span>' : '') +
       (anyFilter() ? '' : '<button class="add-link" data-action="to-own">' + icon('plus', 16) + esc(T.add_short) + '</button>') + '</div>';
@@ -3889,6 +3891,8 @@
         paintChips();
         if (route().screen === 'map') { repaintMap(); break; }
         repaintList();
+        // Список каталога ниже экрана: без прокрутки после нажатия на плитку ничего не менялось на виду.
+        if (el.classList.contains('cat')) toCatalog();
         break;
       case 'view':
         state.view = id === 'map' ? 'map' : 'list';
