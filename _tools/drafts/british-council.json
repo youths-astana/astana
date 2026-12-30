@@ -1,0 +1,77 @@
+{
+ "_draft": "ЧЕРНОВИК, не опубликован. 30.12.2026 British Council Kazakhstan (менеджер по развитию) ответили: можно дать ссылку на официальный сайт с бесплатными материалами и приложениями; по карточке — их маркетолог (в копии того же письма). Проект со скриншотами ушёл 30.12 в тот же тред маркетологу. После их «да»: verified true, checked и added — дата ответа, внести ответы (логотип или фото, WhatsApp, правки), photo — photos/british-council.jpg, если пришлют лого, убрать это поле, добавить объект в communities.json и запустить python3 _tools/build.py. pf: false — в «Портфолио» не ставим (решение Дамира 29.12.2026 про платные экзамены и курсы).",
+ "id": "bc3012",
+ "cat": "lang",
+ "also": [],
+ "slug": "british-council",
+ "verified": false,
+ "beginner": false,
+ "featured": false,
+ "free": true,
+ "pf": false,
+ "marks": [
+  "intl"
+ ],
+ "checked": "2026-12-30",
+ "name": {
+  "ru": "British Council",
+  "kz": "British Council",
+  "en": "British Council"
+ },
+ "tag": {
+  "ru": "Бесплатные материалы и тест уровня по английскому, экзамен IELTS в Астане",
+  "kz": "Ағылшын тілі бойынша тегін материалдар мен деңгей тесті, Астанада IELTS емтиханы",
+  "en": "Free English materials and level test, and the IELTS exam in Astana"
+ },
+ "about": {
+  "ru": "British Council — международная организация Великобритании по культуре и образованию. В Казахстане проводит экзамен IELTS и даёт бесплатные материалы для самостоятельного изучения английского.\n\nБесплатно для школьников:\n— LearnEnglish Teens — сайт для 13–17 лет: чтение, письмо, аудирование, грамматика и слова по уровням, советы к экзаменам, игры и видео; регистрация не нужна;\n— онлайн-тест уровня английского: 25 вопросов, в конце видно примерный уровень;\n— приложения British Council для самостоятельной практики.\n\nIELTS в Астане: экзамен проходит на нескольких площадках города, записаться можно на сайте British Council. Сдавать IELTS рекомендуют с 16 лет.\n\nОфис в Астане: пр. Сарыарка, 6, БЦ «Арман», 8 этаж, офис 840.",
+  "kz": "British Council — Ұлыбританияның мәдениет және білім беру жөніндегі халықаралық ұйымы. Қазақстанда IELTS емтиханын өткізеді және ағылшын тілін өз бетінше үйренуге арналған тегін материалдар береді.\n\nОқушыларға тегін:\n— LearnEnglish Teens — 13–17 жасқа арналған сайт: деңгейлер бойынша оқылым, жазылым, тыңдалым, грамматика және сөздер, емтиханға кеңестер, ойындар мен бейнелер; тіркелу керек емес;\n— ағылшын тілі деңгейінің онлайн тесті: 25 сұрақ, соңында шамамен деңгейіңіз көрінеді;\n— өз бетінше жаттығуға арналған British Council қосымшалары.\n\nАстанада IELTS: емтихан қаладағы бірнеше алаңда өтеді, British Council сайтында жазылуға болады. IELTS-ті 16 жастан бастап тапсыру ұсынылады.\n\nАстанадағы кеңсе: Сарыарқа даңғылы, 6, «Арман» БО, 8-қабат, 840-кеңсе.",
+  "en": "The British Council is the UK's international organisation for cultural relations and education. In Kazakhstan it runs the IELTS exam and offers free materials for learning English on your own.\n\nFree for school students:\n— LearnEnglish Teens, a website for ages 13–17: reading, writing, listening, grammar and vocabulary by level, exam tips, games and videos; no sign-up needed;\n— an online English level test: 25 questions, and at the end you see your approximate level;\n— British Council apps for practising on your own.\n\nIELTS in Astana: the exam is held at several venues in the city, and you can book on the British Council website. IELTS is recommended from age 16.\n\nAstana office: 6 Saryarka Ave, Arman Business Centre, 8th floor, office 840."
+ },
+ "age": "13–17",
+ "cost": {
+  "ru": "Материалы и тест уровня — бесплатно; IELTS — платный экзамен",
+  "kz": "Материалдар мен деңгей тесті — тегін; IELTS — ақылы емтихан",
+  "en": "Materials and level test are free; IELTS is a paid exam"
+ },
+ "sched": {
+  "ru": "Материалы — онлайн в любое время. Даты и площадки IELTS — на сайте British Council",
+  "kz": "Материалдар — кез келген уақытта онлайн. IELTS күндері мен алаңдары — British Council сайтында",
+  "en": "Materials are online any time. IELTS dates and venues are on the British Council website"
+ },
+ "addr": {
+  "ru": "Астана, пр. Сарыарка, 6, БЦ «Арман», 8 этаж, офис 840",
+  "kz": "Астана, Сарыарқа даңғылы, 6, «Арман» БО, 8-қабат, 840-кеңсе",
+  "en": "6 Saryarka Ave, Arman Business Centre, 8th floor, office 840, Astana"
+ },
+ "langs": {
+  "ru": "Английский",
+  "kz": "Ағылшын тілі",
+  "en": "English"
+ },
+ "tel": "",
+ "ig": "",
+ "tg": "",
+ "web": "https://kazakhstan.britishcouncil.org/",
+ "cta": {
+  "url": "https://kazakhstan.britishcouncil.org/english/websites",
+  "label": {
+   "ru": "Бесплатные материалы",
+   "kz": "Тегін материалдар",
+   "en": "Free materials"
+  }
+ },
+ "photo": "",
+ "fit": "cover",
+ "kw": "British Council Британский совет Британ кеңесі бритиш каунсил IELTS айелтс айлтс английский ағылшын English LearnEnglish Teens тест уровня английского бесплатно тегін экзамен Великобритания UK",
+ "dist": "saryarka",
+ "lat": 51.16043,
+ "lng": 71.411594,
+ "src": [
+  {
+   "n": "kazakhstan.britishcouncil.org",
+   "u": "https://kazakhstan.britishcouncil.org/"
+  }
+ ],
+ "format": "mixed"
+}

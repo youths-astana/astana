@@ -1,0 +1,75 @@
+{
+ "_draft": "ЧЕРНОВИК, не опубликован. 30.12.2026 Школа архитектуры и дизайна ответила «С удовольствием добавлюсь в Ваш каталог»; проект со скриншотами ушёл 30.12 в тот же тред (копия на основной адрес школы). После их «да»: verified true, checked и added — дата ответа, внести ответы (адрес, язык занятий, WhatsApp), обложку arch-school-cover.jpg перенести в photos/arch-school.jpg, убрать это поле, добавить объект в communities.json и запустить python3 _tools/build.py.",
+ "id": "arch3012",
+ "cat": "art",
+ "also": [],
+ "slug": "arch-school",
+ "verified": false,
+ "beginner": true,
+ "featured": false,
+ "free": false,
+ "pf": false,
+ "marks": [],
+ "checked": "2026-12-30",
+ "name": {
+  "ru": "Школа архитектуры и дизайна для детей",
+  "kz": "Балаларға арналған сәулет және дизайн мектебі",
+  "en": "Architecture and Design School for Children"
+ },
+ "tag": {
+  "ru": "Архитектура, дизайн интерьера и ландшафта для детей и подростков: рисунок, черчение, макеты и подготовка в вуз",
+  "kz": "Балалар мен жасөспірімдерге арналған сәулет, интерьер және ландшафт дизайны: сурет, сызу, макет және ЖОО-ға дайындық",
+  "en": "Architecture, interior and landscape design for children and teens: drawing, drafting, models and university prep"
+ },
+ "about": {
+  "ru": "Школа архитектуры и дизайна для детей и подростков в Астане. Учит по авторской программе «ТриЕдинство»: архитектуру, интерьер и ландшафт изучают вместе — как одно целое, где дом, интерьер и сад дополняют друг друга.\n\nЧем занимаются: архитектурный рисунок, черчение и архитектурная графика, коллажи, объёмно-пространственные композиции и макеты, история архитектуры и дизайна. Ученики делают свои проекты зданий, интерьеров и садов, а на выпускном курсе собирают авторское портфолио.\n\nУровни:\n— Начальный — группы 10–12 и 13–15 лет, с нуля: художественная подготовка не нужна;\n— Базовый — для тех, кто прошёл начальный уровень;\n— Выпускной — для выпускников базового уровня и учеников художественных школ, итог — авторское портфолио;\n— Подготовка в вуз — для учеников выпускных классов: академический и архитектурный рисунок, черчение и портфолио к творческому экзамену на «Архитектуру» и «Дизайн», 4–9 месяцев;\n— Курс выходного дня — одно занятие в субботу для тех, кто занят в будни.\n\nКак проходят занятия: очно, в мастерской, в группах по 12 человек. Обычно 2 занятия в неделю по 2 учебных часа, на подготовке в вуз — 3 занятия. Тем, кто ходит и в другие кружки, можно заниматься раз в неделю — тогда уровень длится 2 года. Каждый уровень рассчитан на учебный год.\n\nЦены на сайте школы (абонемент в месяц): начальный — 48 000 ₸, базовый — 52 000 ₸, выпускной — 56 000 ₸, курс выходного дня — 60 000 ₸, подготовка в вуз — 90 000 ₸; раз в неделю — 25 000–30 000 ₸.\n\nНачать можно с пробного занятия — все материалы на нём дают.",
+  "kz": "Астанадағы балалар мен жасөспірімдерге арналған сәулет және дизайн мектебі. Авторлық «ТриЕдинство» бағдарламасы бойынша оқытады: сәулет, интерьер және ландшафт бірге — үй, интерьер және бақ бірін-бірі толықтыратын біртұтас дүние ретінде оқытылады.\n\nНемен айналысады: сәулеттік сурет, сызу және сәулет графикасы, коллаж, көлемдік-кеңістіктік композиция және макет, сәулет пен дизайн тарихы. Оқушылар ғимараттың, интерьердің және бақтың өз жобаларын жасайды, ал бітіру курсында авторлық портфолио жинайды.\n\nДеңгейлер:\n— Бастапқы — 10–12 және 13–15 жастағы топтар, нөлден бастап: көркемдік дайындық керек емес;\n— Базалық — бастапқы деңгейден өткендерге;\n— Бітіру — базалық деңгейді бітіргендерге және көркемсурет мектебінің оқушыларына, нәтижесі — авторлық портфолио;\n— ЖОО-ға дайындық — бітіруші сынып оқушыларына: «Сәулет» және «Дизайн» мамандықтарының шығармашылық емтиханына академиялық және сәулеттік сурет, сызу және портфолио, 4–9 ай;\n— Демалыс күнгі курс — жұмыс күндері уақыты жоқтарға сенбіде бір сабақ.\n\nСабақтар қалай өтеді: офлайн, шеберханада, 12 адамдық топтарда. Әдетте аптасына 2 сабақ, әрқайсысы 2 академиялық сағат, ЖОО-ға дайындықта — 3 сабақ. Басқа үйірмелерге де баратындар аптасына бір рет оқи алады — онда деңгей 2 жылға созылады. Әр деңгей бір оқу жылына арналған.\n\nМектеп сайтындағы бағалар (айлық абонемент): бастапқы — 48 000 ₸, базалық — 52 000 ₸, бітіру — 56 000 ₸, демалыс күнгі курс — 60 000 ₸, ЖОО-ға дайындық — 90 000 ₸; аптасына бір рет — 25 000–30 000 ₸.\n\nСынақ сабағынан бастауға болады — оған керек материалдың бәрін береді.",
+  "en": "An architecture and design school for children and teens in Astana. It teaches its own programme, “Tri-Unity”: architecture, interiors and landscape are studied together, as one whole where the house, the interior and the garden complement each other.\n\nWhat students do: architectural drawing, drafting and architectural graphics, collages, three-dimensional compositions and models, and the history of architecture and design. Students make their own projects of buildings, interiors and gardens, and in the final course they put together a personal portfolio.\n\nLevels:\n— Beginner: groups for ages 10–12 and 13–15, from scratch, no art background needed;\n— Basic: for those who have finished the beginner level;\n— Final: for graduates of the basic level and art-school students, ending with a personal portfolio;\n— University prep: for students in their final school year: academic and architectural drawing, drafting and a portfolio for the creative exam in Architecture and Design, 4–9 months;\n— Weekend course: one Saturday class for those who are busy on weekdays.\n\nHow classes work: in person, in the studio, in groups of 12. Usually 2 classes a week of 2 academic hours each; university prep has 3 classes a week. Those who also go to other clubs can come once a week, and then a level takes 2 years. Each level lasts one school year.\n\nPrices on the school's website (monthly pass): beginner 48,000 ₸, basic 52,000 ₸, final 56,000 ₸, weekend course 60,000 ₸, university prep 90,000 ₸; once a week 25,000–30,000 ₸.\n\nYou can start with a trial class, where all materials are provided."
+ },
+ "age": "10–17",
+ "cost": {
+  "ru": "25 000–90 000 ₸ в месяц, зависит от курса",
+  "kz": "айына 25 000–90 000 ₸, курсқа байланысты",
+  "en": "25,000–90,000 ₸ a month, depending on the course"
+ },
+ "sched": {
+  "ru": "Обычно 2 раза в неделю по 2 учебных часа, в субботу — 3 часа. Удобное время выбирают при записи. Уровень — учебный год",
+  "kz": "Әдетте аптасына 2 рет, 2 академиялық сағаттан, сенбіде — 3 сағат. Ыңғайлы уақытты жазылғанда таңдайды. Деңгей — бір оқу жылы",
+  "en": "Usually twice a week, 2 academic hours each; on Saturdays 3 hours. Pick a convenient time when signing up. Each level is one school year"
+ },
+ "addr": {
+  "ru": "Астана, ул. Кенесары, 4, 2-й этаж, каб. 13",
+  "kz": "Астана, Кенесары көшесі, 4, 2-қабат, 13-кабинет",
+  "en": "4 Kenesary St, 2nd floor, room 13, Astana"
+ },
+ "langs": {
+  "ru": "Русский",
+  "kz": "Орыс тілі",
+  "en": "Russian"
+ },
+ "tel": "+7 707 528 03 84",
+ "ig": "1arch_school",
+ "tg": "",
+ "web": "https://www.arch-school.kz/",
+ "cta": {
+  "url": "https://www.arch-school.kz/",
+  "label": {
+   "ru": "Курсы и цены",
+   "kz": "Курстар мен бағалар",
+   "en": "Courses and prices"
+  }
+ },
+ "photo": "photos/arch-school.jpg",
+ "fit": "cover",
+ "kw": "архитектура архитектор дизайн интерьера ландшафтный дизайн ландшафт черчение рисунок архитектурный рисунок макет макетирование творческий экзамен поступление архитектура дизайн вуз портфолио сәулет сәулетші интерьер сызу сурет arch school architecture design Кенесары",
+ "dist": "saryarka",
+ "lat": 51.161856,
+ "lng": 71.402225,
+ "src": [
+  {
+   "n": "arch-school.kz",
+   "u": "https://www.arch-school.kz/"
+  }
+ ],
+ "format": "offline"
+}
