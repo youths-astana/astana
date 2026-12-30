@@ -5,7 +5,6 @@
    · fold  — буквы крупных заголовков раскладываются, как бумага (FoldText);
    · dots  — поле точек за страницей «Конкурсы» (DotGrid);
    · pills — меню разделов «Главная · Каталог · Конкурсы» (PillNav);
-   · glass — «параллакс» стеклянных значков направлений (GlassIcons).
    Всплывающие пузыри фильтров (BubbleMenu) и плавное появление блоков
    (AnimatedContent) сделаны на CSS-анимациях — их включает app.js.
    Кто попросил браузер «уменьшить движение», получает всё сразу и неподвижно. */
@@ -949,40 +948,6 @@ window.QOSYL_FX = (function () {
     };
   }
 
-  // ---------- стеклянные значки ----------
-  // Как GlassIcons: значок направления лежит на матовом стекле, за ним —
-  // наклонная цветная пластинка. Всё движение в CSS, здесь только «параллакс»:
-  // пластинка чуть уходит от курсора, а блик на стекле идёт за ним.
-  function glass(root) {
-    if (REDUCED || !root) return;
-    var cur = null;
-    function clear(tile) {
-      var gi = tile && tile.querySelector('.gi');
-      if (gi) { gi.style.removeProperty('--px'); gi.style.removeProperty('--py'); }
-    }
-    function move(e) {
-      if (e.pointerType === 'touch') return;
-      var tile = e.target.closest ? e.target.closest('.cat') : null;
-      if (cur && cur !== tile) clear(cur);
-      cur = tile;
-      if (!tile) return;
-      var gi = tile.querySelector('.gi');
-      if (!gi) return;
-      var r = tile.getBoundingClientRect();
-      var x = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1);
-      var y = clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1);
-      gi.style.setProperty('--px', x.toFixed(3));
-      gi.style.setProperty('--py', y.toFixed(3));
-    }
-    function leave() { if (cur) clear(cur); cur = null; }
-    root.addEventListener('pointermove', move);
-    root.addEventListener('pointerleave', leave);
-    running.push(function () {
-      root.removeEventListener('pointermove', move);
-      root.removeEventListener('pointerleave', leave);
-    });
-  }
-
   // ---------- стопка фото (DepthCarousel из React Bits) ----------
   // Фото стоят друг за другом и уходят вглубь со сдвигом вбок и поворотом:
   // дальние темнеют и размываются. Листается пальцем, стрелками, точками,
@@ -1141,5 +1106,5 @@ window.QOSYL_FX = (function () {
     });
   }
 
-  return { reset: reset, ring: ring, fold: fold, dots: dots, pills: pills, glass: glass, depth: depth, reduced: REDUCED };
+  return { reset: reset, ring: ring, fold: fold, dots: dots, pills: pills, depth: depth, reduced: REDUCED };
 })();

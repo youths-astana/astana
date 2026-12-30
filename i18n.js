@@ -354,7 +354,7 @@ Object.assign(STR.ru, {
   hero_kicker: 'Каталог для подростков Астаны',
   hero_a: 'Найди своих', hero_b: 'после уроков',
   lead: 'Сообщества Астаны в одном месте: IT, дебаты, спорт, творчество, волонтёрство. Бесплатно и без регистрации.',
-  search_ph: 'Дебаты, футбол, робототехника…', search_go: 'Найти',
+  search_ph: 'Дебаты, футбол, танцы', search_go: 'Найти',
   hero_found: 'Найдено:', hero_look: 'смотреть',
   quick_lbl: 'Популярное:', random: 'Мне повезёт',
   st_cats: 'направлений',
@@ -428,7 +428,7 @@ Object.assign(STR.kz, {
   hero_kicker: 'Астана жасөспірімдеріне арналған каталог',
   hero_a: 'Сабақтан кейін', hero_b: 'өз ортаңды тап',
   lead: 'Астана қоғамдастықтары бір жерде: IT, дебат, спорт, шығармашылық, еріктілік. Тегін әрі тіркеусіз.',
-  search_ph: 'Дебат, футбол, робототехника…', search_go: 'Іздеу',
+  search_ph: 'Дебат, футбол, IELTS', search_go: 'Іздеу',
   hero_found: 'Табылды:', hero_look: 'қарау',
   quick_lbl: 'Танымал:', random: 'Кездейсоқ таңда',
   st_cats: 'бағыт',
@@ -502,7 +502,7 @@ Object.assign(STR.en, {
   hero_kicker: 'A catalogue for Astana teens',
   hero_a: 'Find your people', hero_b: 'after school',
   lead: 'Astana communities in one place: IT, debate, sports, arts, volunteering. Free, no sign-up.',
-  search_ph: 'Debate, football, robotics…', search_go: 'Search',
+  search_ph: 'Debate, football, dance', search_go: 'Search',
   hero_found: 'Found:', hero_look: 'see results',
   quick_lbl: 'Popular:', random: 'Surprise me',
   st_cats: 'directions',
@@ -581,8 +581,7 @@ Object.assign(STR.ru, {
   catalog_h: 'Все сообщества Астаны',
   catalog_lead: 'Кружки, секции, клубы и волонтёрство для подростков — с адресом, ценой и тем, как записаться.',
   cs_free: 'бесплатно', cs_ok: 'подтвердили организаторы',
-  cs_search_ph: 'Найти: дебаты, футбол, английский…',
-  cats_h: 'Выбери направление', cats_hint: 'Нажми на плитку — покажем только эти сообщества', cat_none: 'пока пусто', also_lbl: 'Ещё направления', also_h: 'Направления',
+  cats_h: 'Выбери направление', cat_none: 'пока пусто', also_lbl: 'Ещё направления', also_h: 'Направления',
   open_badge: 'Открытые данные',
   open_sep_h: 'Из открытых источников',
   open_sep_p: 'Эти карточки мы собрали сами — по городскому реестру кружков qosymsha.kz и официальным сайтам. Организаторы их ещё не подтвердили, поэтому расписание и запись лучше уточнить.',
@@ -607,8 +606,7 @@ Object.assign(STR.kz, {
   catalog_h: 'Астананың барлық қоғамдастықтары',
   catalog_lead: 'Жасөспірімдерге арналған үйірмелер, секциялар, клубтар және еріктілер — мекенжайы, бағасы және қалай жазылу керегі көрсетілген.',
   cs_free: 'тегін', cs_ok: 'ұйымдастырушы растаған',
-  cs_search_ph: 'Іздеу: дебат, футбол, ағылшын…',
-  cats_h: 'Бағытты таңда', cats_hint: 'Плитканы бас — тек сол қауымдастықтарды көрсетеміз', cat_none: 'әзірге бос', also_lbl: 'Басқа бағыттар', also_h: 'Бағыттар',
+  cats_h: 'Бағытты таңда', cat_none: 'әзірге бос', also_lbl: 'Басқа бағыттар', also_h: 'Бағыттар',
   open_badge: 'Ашық деректер',
   open_sep_h: 'Ашық дереккөздерден',
   open_sep_p: 'Бұл карточкаларды біз өзіміз жинадық — qosymsha.kz қалалық үйірмелер тізілімі мен ресми сайттар бойынша. Ұйымдастырушылар оларды әлі растаған жоқ, сондықтан кестесі мен жазылу тәртібін нақтылаған жөн.',
@@ -633,8 +631,7 @@ Object.assign(STR.en, {
   catalog_h: 'All Astana communities',
   catalog_lead: 'Clubs, sports, activities and volunteering for teens, with the address, the price and how to join.',
   cs_free: 'free', cs_ok: 'confirmed by organisers',
-  cs_search_ph: 'Search: debate, football, English…',
-  cats_h: 'Pick a direction', cats_hint: 'Tap a tile to see only those communities', cat_none: 'empty for now', also_lbl: 'Also', also_h: 'Directions',
+  cats_h: 'Pick a direction', cat_none: 'empty for now', also_lbl: 'Also', also_h: 'Directions',
   open_badge: 'Open data',
   open_sep_h: 'From open sources',
   open_sep_p: 'We compiled these listings ourselves from the city club registry qosymsha.kz and official websites. The organisers have not confirmed them yet, so check the schedule and how to join.',
@@ -1032,6 +1029,10 @@ Object.assign(STR.en, {
 Object.assign(STR.ru, { badge_h: 'Значок для вашего сайта', badge_p: 'Это ваша организация? Поставьте значок на свой сайт: он ведёт на эту карточку.', badge_dark: 'Тёмный', badge_light: 'Светлый', badge_copy: 'Скопировать код', badge_copied: 'Код значка скопирован', badge_hint: 'Вставьте код в HTML сайта там, где должен стоять значок.' });
 Object.assign(STR.kz, { badge_h: 'Сайтыңызға арналған белгі', badge_p: 'Бұл сіздің ұйымыңыз ба? Белгіні сайтыңызға қойыңыз: ол осы карточкаға апарады.', badge_dark: 'Қараңғы', badge_light: 'Ашық', badge_copy: 'Кодты көшіру', badge_copied: 'Белгі коды көшірілді', badge_hint: 'Кодты сайттың HTML-іне белгі тұруы керек жерге қойыңыз.' });
 Object.assign(STR.en, { badge_h: 'Badge for your website', badge_p: 'Is this your organisation? Put the badge on your website: it links to this page.', badge_dark: 'Dark', badge_light: 'Light', badge_copy: 'Copy code', badge_copied: 'Badge code copied', badge_hint: 'Paste the code into your site’s HTML where the badge should appear.' });
+
+Object.assign(STR.ru, { age_from: 'от {n} лет', age_range: '{n} лет', add_short: 'Добавить своё' });
+Object.assign(STR.kz, { age_from: '{n} жастан', age_range: '{n} жас', add_short: 'Өзіңіздікін қосу' });
+Object.assign(STR.en, { age_from: 'ages {n}+', age_range: 'ages {n}', add_short: 'Add yours' });
 
   return STR;
 })();

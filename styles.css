@@ -213,13 +213,13 @@ header.top .top-in { max-width: 1320px }
 .hero-h span { display: block }
 .hero-h em { font-style: normal; background: linear-gradient(90deg, #8FB0FF 0%, #C7B4FF 100%); -webkit-background-clip: text; background-clip: text; color: transparent }
 .hero-lead { margin: 0 0 24px; max-width: 33em; font-size: clamp(15.5px, 2.1vw, 18px); line-height: 1.55; color: #BFCBEE; text-wrap: pretty }
-.hero-search { margin: 0; display: flex; align-items: center; gap: 8px; max-width: 580px; padding: 6px 6px 6px 16px; border-radius: 18px; background: #fff; box-shadow: 0 14px 36px rgb(4 10 40 / .35); transition: box-shadow .2s }
-.hero-search:focus-within { box-shadow: 0 0 0 4px rgb(120 160 255 / .55), 0 14px 36px rgb(4 10 40 / .35) }
-.hero-search .ic-svg { color: var(--faint) }
-.hero-search input { flex: 1; min-width: 0; height: 50px; border: 0; background: none; font-size: 16.5px; color: var(--ink); outline: none }
+.hero-search { margin: 0; display: flex; align-items: center; gap: 10px; max-width: 620px; padding: 6px 6px 6px 18px; border-radius: 16px; background: #fff; transition: box-shadow .2s }
+.hero-search:focus-within { box-shadow: 0 0 0 4px var(--sun, #FFD23F) }
+.hero-search .ic-svg { flex: none; color: var(--accent-dk) }
+.hero-search input { flex: 1; min-width: 0; height: 54px; border: 0; background: none; font-size: 17px; color: var(--ink); outline: none }
 .hero-search input::-webkit-search-cancel-button { cursor: pointer }
-.hero-go { flex: none; height: 50px; padding: 0 20px; border: 0; border-radius: 13px; background: var(--accent); color: #fff; font-size: 15px; font-weight: 700; transition: background .15s }
-.hero-go:hover { background: var(--accent-dk) }
+.hero-go { flex: none; height: 54px; padding: 0 24px; border: 0; border-radius: 11px; background: var(--accent-dk); color: #fff; font-size: 16px; font-weight: 700; transition: background .15s }
+.hero-go:hover { background: var(--navy-2) }
 @media (max-width: 400px) { .hero-go { padding: 0 14px } }
 .hero-found { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-top: 10px; padding: 0 2px; border: 0; background: none; font-size: 14px; font-weight: 600; color: #D7E1FF }
 .hero-found:hover { color: #fff }
@@ -344,87 +344,64 @@ header.top .top-in { max-width: 1320px }
 .hero + .catalog { margin-top: 0 }
 .hero + .catalog .cs-top { border-top: 1px solid rgb(255 255 255 / .08) }
 .home.is-catalog .catalog { margin-top: 0 }
-.cs-top { position: relative; overflow: hidden; padding: 40px 0 22px; color: #fff;
-  background: radial-gradient(55% 90% at 100% 0%, oklch(0.52 0.17 285 / .6) 0%, rgb(0 0 0 / 0) 62%),
-              radial-gradient(45% 80% at 0% 100%, oklch(0.55 0.13 174 / .38) 0%, rgb(0 0 0 / 0) 66%),
-              linear-gradient(160deg, #0F2160 0%, #0A1638 100%) }
-.cs-top::before { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: radial-gradient(rgb(255 255 255 / .1) 1px, rgb(0 0 0 / 0) 1.3px); background-size: 22px 22px; -webkit-mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / .2) 100%); mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / .2) 100%) }
-.cs-mark { position: absolute; right: -70px; bottom: -150px; width: 440px; height: 440px; color: #fff; opacity: .06; pointer-events: none }
-.cs-top-in { position: relative; display: grid; gap: 22px }
-@media (min-width: 900px) {
-  .cs-top { padding: 48px 0 30px }
-  .cs-top-in { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 40px }
-  .cs-h, .cs-search { grid-column: 1 / -1 }
-}
-.cs-kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 6px 13px 6px 10px; border-radius: 999px; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .14); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #CFE0FF }
-/* Огромное слово «Каталог» с числом сообществ — главный знак раздела. */
-.cs-h { display: flex; align-items: flex-start; gap: .12em; margin: 0 0 -6px; font-family: var(--display); font-weight: 700; font-size: clamp(54px, 14.5vw, 168px); line-height: .92; letter-spacing: -0.055em }
-.cs-word { background: linear-gradient(180deg, #fff 30%, #BFD3FF 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .06em }
-.cs-h.long { font-size: clamp(46px, 12.4vw, 150px) }
+.cs-top { position: relative; padding: 28px 0 24px; background: var(--navy); color: #fff }
+.cs-top-in { position: relative }
+@media (min-width: 900px) { .cs-top { padding: 44px 0 36px } }
+.cs-h { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: clamp(38px, 6vw, 64px); line-height: 1.04; letter-spacing: -0.04em }
+.cs-lead { margin: 0 0 18px; max-width: 60em; font-size: 16px; line-height: 1.5; color: #C6D1F0; text-wrap: pretty }
+/* Число у заголовка «Конкурсы». */
 .cs-n { flex: none; margin-top: .14em; padding: .16em .42em .18em; border-radius: 999px; background: var(--accent); box-shadow: 0 8px 24px rgb(47 107 255 / .45); font-size: max(.2em, 14px); line-height: 1; letter-spacing: -0.02em; color: #fff }
-.cs-sub { margin: 0; font-family: var(--display); font-weight: 600; font-size: clamp(19px, 2.6vw, 26px); line-height: 1.2; letter-spacing: -0.03em; color: #fff }
-.cs-lead { margin: 10px 0 0; max-width: 34em; font-size: 16px; line-height: 1.55; color: rgb(255 255 255 / .74); text-wrap: pretty }
+/* Цифры каталога — строкой под поиском, без плашек. */
+.cs-nums { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 14px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.4; color: #C6D1F0 }
+.cs-nums b { font-weight: 700; color: #fff; font-variant-numeric: tabular-nums }
 .cs-stats { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none }
 .cs-stats li { min-width: 104px; padding: 12px 16px 13px; border-radius: 18px; background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .13) }
 .cs-stats b { display: block; font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.1; letter-spacing: -0.04em }
 .cs-stats span { display: block; max-width: 9.5em; font-size: 12.5px; line-height: 1.3; color: rgb(255 255 255 / .7) }
 @media (max-width: 520px) { .cs-stats li { flex: 1 1 0; min-width: 0; padding: 10px 12px } .cs-stats b { font-size: 23px } }
-.cs-search { display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 0 10px 0 18px; border-radius: 18px; background: #fff; color: var(--soft); box-shadow: 0 14px 36px rgb(0 0 0 / .28) }
-.cs-search:focus-within { box-shadow: 0 0 0 3px rgb(47 107 255 / .55), 0 14px 36px rgb(0 0 0 / .28) }
-.cs-search input { flex: 1; min-width: 0; min-height: 54px; border: 0; outline: none; background: transparent; font-size: 16.5px; color: var(--ink) }
-.cs-search input::-webkit-search-cancel-button { cursor: pointer }
+/* Поиск — главный инструмент: крупное белое поле с кнопкой, одинаковое на главной и в каталоге. */
+.cs-search { max-width: none }
 /* Выдача — на светлой «бумаге» сразу под тёмно-синей шапкой каталога. */
 .cs-body { position: relative; padding-top: 18px }
 
 /* ---------- каталог: плитки направлений ----------
-   Цветные плитки, как полки в магазине приложений: у каждой секции свой цвет
-   (меняется только оттенок --h), белая подпись и большой значок в углу. */
-.cs-top .cats { position: relative; margin-top: 14px }
-/* Подпись над плитками: сразу видно, что это фильтр */
-.cats-h { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 30px 0 0; color: #fff }
-.cats-ic { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgb(255 255 255 / .12); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16) }
-.cats-h b { font-family: var(--display); font-weight: 700; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.15; letter-spacing: -0.03em }
-.cats-hint { flex-basis: 100%; font-size: 15px; line-height: 1.4; color: rgb(255 255 255 / .72) }
-@media (min-width: 760px) { .cats-hint { flex-basis: auto; font-size: 16px } }
-.cats { display: flex; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; margin: 0 -18px; padding: 6px 18px 16px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 14px, #000 calc(100% - 26px), transparent); scroll-padding-left: 18px }
+   Плитка — мягкий фон цвета направления, подпись сверху и рисунок, который стоит на нижнем
+   крае (app.js → ART). У всех одна светлота и насыщенность, меняется только --h; жёлтое
+   пятно на каждом рисунке — общее для всей сетки, оно и собирает её вместе. */
+.art { display: block; overflow: visible; --a: oklch(0.7 0.115 var(--h)); --b: oklch(0.4 0.1 var(--h)); --c: #fff; --s: var(--sun, #FFD23F) }
+.art .a { fill: var(--a) } .art .b { fill: var(--b) } .art .c { fill: var(--c) } .art .s { fill: var(--s) }
+.art .l { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round }
+.art .lb { stroke: var(--b) } .art .lc { stroke: var(--c) } .art .la { stroke: var(--a); stroke-width: 5 }
+.art .l.w { stroke-width: 6 } .art .l.n { stroke-width: 2.6 }
+.cats-h { margin: 26px 0 12px; font-family: var(--display); font-weight: 600; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.2; letter-spacing: -0.03em; color: #fff }
+/* Телефон: два ряда, листаются вбок, — сразу видно пять направлений вместо двух. */
+.cats { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: 148px; gap: 10px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; margin: 0 -18px; padding: 6px 18px; scrollbar-width: none; scroll-padding-left: 18px }
 .cats::-webkit-scrollbar { display: none }
-@media (min-width: 760px) { .cats { margin: 0 -28px; padding-left: 28px; padding-right: 28px; scroll-padding-left: 28px } }
-@media (min-width: 1000px) {
-  .cats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; overflow: visible; margin: 0; padding: 6px 0 16px; -webkit-mask-image: none; mask-image: none }
-}
-.cat { position: relative; overflow: hidden; flex: none; width: 150px; min-height: 140px; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 13px 13px 14px; border: 0; border-radius: 20px; text-align: left; color: #fff;
-  background: linear-gradient(150deg, oklch(0.63 0.15 var(--h)) 0%, oklch(0.5 0.16 var(--h)) 100%);
-  box-shadow: 0 8px 22px oklch(0.42 0.14 var(--h) / .26); transition: transform .2s var(--ease), box-shadow .2s, opacity .2s, filter .2s }
-@media (min-width: 1000px) { .cat { width: auto; min-height: 150px } }
-.cat:hover { transform: translateY(-3px); box-shadow: 0 14px 30px oklch(0.42 0.14 var(--h) / .34) }
-.cat-art { position: absolute; right: -16px; bottom: -18px; color: rgb(255 255 255 / .2); transform: rotate(-14deg); transition: transform .35s var(--ease); pointer-events: none }
-.cat-art .ic-svg { width: 86px; height: 86px; stroke-width: 1.5 }
-.cat:hover .cat-art { transform: rotate(-4deg) scale(1.08) }
-.cat-txt { position: relative; display: grid; gap: 3px }
+@media (min-width: 760px) { .cats { margin: 0 -28px; padding-left: 28px; padding-right: 28px; scroll-padding-left: 28px; grid-auto-columns: 164px } }
+@media (max-width: 999px) { .cats > :first-child { order: -2 } .cats > .camp { order: -1 } }
+@media (min-width: 1000px) { .cats { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 12px; overflow: visible; margin: 0; padding: 0 } }
+.cat { position: relative; overflow: hidden; scroll-snap-align: start; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0; min-height: 144px; padding: 12px 12px 0 14px; border: 0; border-radius: 18px; background: oklch(0.925 0.042 var(--h)); color: oklch(0.27 0.07 var(--h)); text-align: left; transition: background-color .2s, box-shadow .2s, opacity .2s }
+@media (min-width: 1000px) { .cat { min-height: 164px; padding: 14px 14px 0 16px } }
+.cat:hover { background: oklch(0.955 0.03 var(--h)); color: oklch(0.27 0.07 var(--h)) }
+.cat-txt { display: grid; gap: 2px }
 /* Переносы только там, где их разрешили мягким дефисом (Safari иначе режет «олим-пиады»). */
-.cat b { font-size: 16.5px; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; text-shadow: 0 1px 2px oklch(0.3 0.1 var(--h) / .3); -webkit-hyphens: manual; hyphens: manual; overflow-wrap: break-word }
-.cat small { font-size: 14px; font-weight: 600; color: rgb(255 255 255 / .88) }
-/* На телефоне значок чуть меньше: место отдаём подписи, а плитка остаётся прежнего размера */
-@media (max-width: 999px) { .cat .gi { width: 46px; height: 46px } .cat .gi-plate, .cat .gi-glass, .cat .gi-face { border-radius: 15px } .cat .gi-face .ic-svg { width: 24px; height: 24px } }
-@media (min-width: 1000px) { .cat b { font-size: 18px } .cat small { font-size: 14.5px }
-  /* Оба ряда одной высоты; у жёлтой плитки лагерей без подзаголовка, чтобы она не тянула ряд вниз */
-  .cats { grid-auto-rows: 1fr } }
-/* У жёлтой плитки лагерей без подзаголовка: иначе она одна тянет весь ряд плиток вниз */
-.cat.camp small { display: none }
-.cat[aria-pressed="true"] { box-shadow: 0 0 0 3px #fff, 0 14px 30px rgb(0 0 0 / .3) }
-.cat[aria-pressed="true"]::after { content: "✓"; position: absolute; right: 10px; top: 10px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: oklch(0.45 0.16 var(--h)); font-size: 13px; font-weight: 800 }
-/* Выбрана секция — остальные приглушаем, чтобы выбор читался издалека. */
-.cats:has(.cat[aria-pressed="true"]:not([data-id="all"])) .cat[aria-pressed="false"] { opacity: .5; filter: saturate(.6) }
-.cats:has(.cat[aria-pressed="true"]:not([data-id="all"])) .cat[aria-pressed="false"]:hover { opacity: 1; filter: none }
-/* Плитка «Лагеря» — ссылка, а не кнопка-фильтр: гасим её вместе с остальными, когда выбрано направление */
-.cats:has(.cat[aria-pressed="true"]:not([data-id="all"])) .cat.camp { opacity: .5; filter: saturate(.6) }
-.cats:has(.cat[aria-pressed="true"]:not([data-id="all"])) .cat.camp:hover { opacity: 1; filter: none }
-.cat.is-empty { background: rgb(255 255 255 / .05); color: #fff; box-shadow: none; outline: 1.5px dashed rgb(255 255 255 / .22); outline-offset: -1.5px }
-.cat.is-empty .cat-art { color: rgb(255 255 255 / .06) }
-.cat.is-empty b { color: rgb(255 255 255 / .78); text-shadow: none }
-.cat.is-empty small { color: rgb(255 255 255 / .5); font-weight: 500 }
-.cat.is-empty[aria-pressed="true"] { outline: 0; box-shadow: 0 0 0 2px rgb(255 255 255 / .7) }
-.cat.is-empty[aria-pressed="true"]::after { background: #fff; color: var(--navy) }
+.cat b { font-size: 15.5px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; -webkit-hyphens: manual; hyphens: manual; overflow-wrap: break-word }
+@media (min-width: 1000px) { .cat b { font-size: 17px } }
+.cat small { font-size: 14px; font-weight: 500; color: oklch(0.41 0.075 var(--h)) }
+.cat .art { flex: none; align-self: flex-end; order: 1; width: 114px; height: 76px; transition: transform .35s var(--ease); transform-origin: 50% 100% }
+@media (min-width: 1000px) { .cat .art { width: 126px; height: 84px } }
+@media (hover: hover) { .cat:hover .art { transform: scale(1.06) } }
+.cat.camp { --h: 85; background: var(--sun, #FFD23F); color: var(--navy) }
+.cat.camp:hover { background: #FFDC68; color: var(--navy) }
+.cat.camp small { color: #3A4166 }
+.cat.camp .art { --a: #E89A0C; --b: var(--navy) }
+.cat[aria-pressed="true"] { background: #fff; box-shadow: 0 0 0 3px var(--sun, #FFD23F) }
+/* Галочка стоит в строке с числом: в углу она наезжала на длинные названия. */
+.cat[aria-pressed="true"] small { display: flex; align-items: center; gap: 5px; margin-right: -8px; white-space: nowrap }
+.cat[aria-pressed="true"] small::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent-dk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6.5 12.5 3.8 3.8 7.2-8'/%3E%3C/svg%3E") center / 100% no-repeat }
+.cat.is-empty { background: oklch(0.36 0.05 262); color: #fff }
+.cat.is-empty small { color: #C6D1F0 }
+.cat.is-empty .art { opacity: .5 }
 /* Фон под карточками каталога — чуть голубоватый (просили 23.12: шапку и плитки
    вернуть как было, а фон там, где сами карточки, сделать голубоватым). Тёмная шапка
    лежит поверх; внизу голубой растворяется в обычном фоне перед подвалом. */
@@ -498,11 +475,12 @@ header.top .top-in { max-width: 1320px }
 .fp-in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 22px; background: rgb(255 255 255 / .86); box-shadow: 0 14px 34px -20px rgb(16 34 92 / .35) }
 .fp-in > * { opacity: 0; transform: translateY(-8px) scale(.96); transition: opacity .35s var(--out3), transform .35s var(--out3) }
 .fpanel.open .fp-in > * { opacity: 1; transform: none; transition-duration: .55s; transition-delay: calc(.12s + var(--i, 0) * 55ms) }
-.fchip { --hb: var(--chip); --hc: var(--ink); --on: var(--ink); position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 14px 0 12px; border: 1.5px solid transparent; border-radius: 999px; background: var(--hb); color: var(--hc); font-size: 14px; font-weight: 650; white-space: nowrap; transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s, box-shadow .4s, scale .2s }
+/* Один нейтральный цвет на все фильтры: шесть разных оттенков спорили с направлениями. */
+.fchip { --hb: var(--chip); --hc: var(--ink); --on: var(--navy); position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 14px 0 12px; border: 1.5px solid transparent; border-radius: 999px; background: var(--hb); color: var(--hc); font-size: 14px; font-weight: 650; white-space: nowrap; transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s, box-shadow .4s, scale .2s }
 .fchip:hover { border-color: color-mix(in oklab, var(--on) 35%, transparent) }
 .fchip:active { scale: .96 }
 .fchip[disabled] { cursor: progress; opacity: .7 }
-.fchip[aria-pressed="true"], .fchip.fsel.on { background: var(--on); color: #fff; box-shadow: 0 8px 18px -10px var(--on) }
+.fchip[aria-pressed="true"], .fchip.fsel.on { background: var(--on); color: #fff }
 .fchip[aria-pressed="true"]::after { content: "✓"; margin-left: -1px; font-size: 12px; font-weight: 800 }
 .fchip .ic-svg { flex: none }
 .fchip.fsel { padding-right: 0 }
@@ -511,12 +489,6 @@ header.top .top-in { max-width: 1320px }
   background-position: right 16px center, right 11px center; background-size: 5px 5px; background-repeat: no-repeat }
 .fchip.fsel select option { color: var(--ink) }
 .fchip.fsel:focus-within, .fchip:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px }
-.fchip.tone-age { --hb: oklch(0.96 0.03 255); --hc: oklch(0.4 0.14 260); --on: oklch(0.5 0.18 262) }
-.fchip.tone-free { --hb: oklch(0.96 0.04 155); --hc: oklch(0.4 0.11 155); --on: oklch(0.55 0.14 155) }
-.fchip.tone-beg { --hb: oklch(0.96 0.045 75); --hc: oklch(0.45 0.1 65); --on: oklch(0.62 0.15 60) }
-.fchip.tone-ok { --hb: oklch(0.96 0.035 200); --hc: oklch(0.42 0.09 210); --on: oklch(0.55 0.12 210) }
-.fchip.tone-near { --hb: oklch(0.96 0.035 300); --hc: oklch(0.42 0.14 300); --on: oklch(0.52 0.18 300) }
-.fchip.tone-dist { --hb: oklch(0.96 0.035 350); --hc: oklch(0.44 0.13 355); --on: oklch(0.55 0.17 355) }
 .fp-reset { margin-left: auto; min-height: 42px; padding: 0 6px }
 @media (prefers-reduced-motion: reduce) {
   .fpanel, .fp-clip, .fp-in > *, .hchip, .hchip .ic-svg, .fbtn-chev { transition: none !important }
@@ -541,14 +513,13 @@ header.top .top-in { max-width: 1320px }
 }
 @media (max-width: 759px) {
   /* Телефон: «Фильтры» и «Список / Карта» в первой строке, под ними выезжает панель
-     фильтров, а «Добавить» — ещё ниже. */
+     фильтров. */
   .cs-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px }
   .cs-bar-in, .cs-tools { display: contents }
   .cs-bar .filters { grid-column: 1; grid-row: 1 }
   .cs-bar .seg button { padding: 0 11px }
   .cs-tools .seg { grid-column: 2; grid-row: 1 }
   .cs-bar > .fpanel { grid-column: 1 / -1; grid-row: 2 }
-  .cs-tools .addbtn { grid-column: 1 / -1; grid-row: 3; justify-self: start; margin-top: 10px }
   .cs-bar > #near-note { grid-column: 1 / -1; grid-row: 4 }
 }
 /* Узкие телефоны (до 389 px): подписи у цифр обрезались, а «Список / Карта» рядом с
@@ -568,10 +539,15 @@ header.top .top-in { max-width: 1320px }
 @media (max-width: 413px) {
   .cs-bar .fbtn.on .fbtn-chev { display: none }
 }
-/* «Добавить сообщество» — тёмная таблетка, как кнопка в шапке: для организаторов. */
-.addbtn { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px 0 13px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 16px -6px rgb(14 21 48 / .5); transition: background .15s, scale .15s }
-.addbtn:hover { background: var(--navy-2) }
-.addbtn:active { scale: .96 }
+/* «Добавить сообщество» — для организаторов, поэтому тихая ссылка: подростку здесь нужны
+   фильтры и список. На телефоне она стоит в строке со счётчиком (.add-link). */
+.addbtn, .add-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border: 0; border-radius: 12px; background: none; font-size: 15px; font-weight: 600; color: var(--accent-dk); white-space: nowrap }
+.addbtn:hover, .add-link:hover { background: rgb(47 107 255 / .08) }
+.add-link { display: none; padding: 0 }
+@media (max-width: 759px) {
+  .addbtn, .catalog.is-page .updated { display: none }
+  .catalog.is-page .add-link { display: inline-flex }
+}
 /* Доехали до карточки «Добавить своё» — она вспыхивает голубым кольцом. */
 .own.ping { animation: own-ping 1.8s var(--out3) }
 @keyframes own-ping {
@@ -583,13 +559,13 @@ header.top .top-in { max-width: 1320px }
 .sel:hover, .sel:focus-within { border-color: var(--field) }
 .sel select { -webkit-appearance: none; appearance: none; min-height: 36px; padding: 0; border: 0; outline: none; background: transparent; font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer; max-width: 13em; text-overflow: ellipsis }
 .sel::after { content: ""; position: absolute; right: 13px; top: 50%; width: 7px; height: 7px; margin-top: -5px; border-right: 1.8px solid var(--soft); border-bottom: 1.8px solid var(--soft); transform: rotate(45deg); pointer-events: none }
-.seg { display: inline-flex; padding: 3px; border: 1.5px solid var(--accent); border-radius: 999px; background: var(--accent-bg); box-shadow: 0 4px 14px rgb(47 107 255 / .18) }
-.seg button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 15px; border: 0; border-radius: 999px; background: transparent; font-size: 14px; font-weight: 700; color: var(--accent-dk); transition: background .15s, color .15s }
-.seg button:hover { background: rgb(47 107 255 / .12) }
-.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: 0 2px 8px rgb(47 107 255 / .35) }
+.seg { display: inline-flex; padding: 3px; border: 1px solid var(--field); border-radius: 999px; background: #fff }
+.seg button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 15px; border: 0; border-radius: 999px; background: transparent; font-size: 15px; font-weight: 600; color: var(--muted); transition: background .15s, color .15s }
+.seg button:hover { color: var(--ink) }
+.seg button[aria-pressed="true"] { background: var(--navy); color: #fff }
 .seg .ic-svg { width: 17px; height: 17px }
-.count-l { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 0 }
-.linkish.reset-all { min-height: 32px; margin-left: 12px }
+.count-l { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 12px }
+.linkish.reset-all { min-height: 32px }
 
 /* Подсказка в выдаче: дальше — карточки из открытых источников. */
 .grid-sep { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border: 1.5px dashed var(--field); border-radius: 18px; background: rgb(255 255 255 / .6) }
@@ -646,7 +622,7 @@ header.top .top-in { max-width: 1320px }
 /* Строка «найдено» */
 .count-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin: 22px 0 14px }
 .count { font-size: 14px; font-weight: 700; color: var(--muted) }
-.q-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; margin-left: 8px; padding: 0 6px 0 12px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600 }
+.q-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 6px 0 12px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 600 }
 .q-pill i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgb(255 255 255 / .18); font-style: normal; font-size: 12px }
 .updated { font-size: 12.5px; color: var(--faint) }
 
@@ -654,73 +630,65 @@ header.top .top-in { max-width: 1320px }
 .grid { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) }
 @media (min-width: 620px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 @media (min-width: 1000px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px } }
-.club { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--card); box-shadow: var(--sh-1); color: var(--ink); transition: transform .25s var(--ease), box-shadow .25s var(--ease) }
-.club:hover { transform: translateY(-4px); box-shadow: var(--sh-2); color: var(--ink) }
-.club:active { transform: translateY(-1px) }
-.club-cover { position: relative; display: block; aspect-ratio: 2 / 1; overflow: hidden; background: linear-gradient(135deg, oklch(0.95 0.04 var(--h)) 0%, oklch(0.86 0.085 var(--h)) 100%) }
-.club-cover img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease) }
-.club:hover .club-cover img { transform: scale(1.045) }
-.cover-art { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; color: oklch(0.5 0.16 var(--h)) }
-.cover-art::before, .cover-art::after { content: ""; position: absolute; border-radius: 50%; border: 1.5px solid oklch(0.5 0.16 var(--h) / .16) }
-.cover-art::before { width: 70%; aspect-ratio: 1; right: -14% }
-.cover-art::after { width: 44%; aspect-ratio: 1; left: -8%; bottom: -26% }
-.cover-art .ic-svg { position: relative; width: 26%; height: auto; opacity: .85 }
-.cover-art .mark { position: absolute; right: 7%; top: 12%; width: 18%; height: auto; opacity: .22 }
-.club-cat { position: absolute; left: 12px; top: 12px; z-index: 1; display: inline-flex; align-items: center; gap: 6px; max-width: calc(100% - 24px); padding: 5px 11px 5px 7px; border-radius: 999px; background: rgb(255 255 255 / .93); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-size: 12px; font-weight: 700; color: oklch(0.42 0.14 var(--h)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: 0 2px 8px rgb(16 34 92 / .1) }
-.club-cat .ic-svg { width: 16px; height: 16px; flex: none }
-.club-body { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 16px 18px 18px }
-.club-name { font-size: 18px; font-weight: 700; line-height: 1.25; letter-spacing: -0.02em }
-.club-tag { font-size: 14.5px; line-height: 1.5; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
-.club-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 10px }
-.m { display: inline-flex; align-items: center; gap: 5px; min-height: 26px; padding: 2px 9px; border-radius: 8px; background: var(--chip); font-size: 12.5px; font-weight: 600; line-height: 1.25; color: var(--muted) }
+.club { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--card); color: var(--ink); transition: border-color .2s, box-shadow .2s }
+.club:hover { border-color: oklch(0.8 0.06 var(--h)); box-shadow: 0 6px 20px rgb(16 34 92 / .08); color: var(--ink) }
+.club-cover { position: relative; display: block; aspect-ratio: 2 / 1; overflow: hidden; background: oklch(0.94 0.034 var(--h)) }
+.club-cover img { display: block; width: 100%; height: 100%; object-fit: cover }
+/* Нет фото — рисунок направления, тот же, что на плитке каталога. */
+.cover-art { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; overflow: hidden }
+.cover-art .art { width: auto; height: 78%; max-width: 78% }
+.club-body { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 18px 20px 16px }
+.club-top { display: flex; align-items: center; gap: 6px; min-height: 24px; margin-bottom: 6px; font-size: 14px; line-height: 1.3 }
+.club-cat { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-weight: 600; color: oklch(0.42 0.12 var(--h)) }
+.club-cat > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.club-cat .ic-svg { flex: none }
+.club-also { flex: none; color: var(--soft) }
+.club-mark { flex: none; margin-left: auto; padding: 2px 8px; border-radius: 6px; background: var(--chip); font-size: 13px; font-weight: 600; color: var(--muted) }
+.club-mark.best { display: inline-flex; align-items: center; gap: 4px; background: #F6DFA4; color: #6B4300 }
+.club-mark .star { fill: currentColor }
+.club-name { font-size: 19px; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; text-wrap: balance }
+.club-tag { margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+/* Главное для выбора: цена и возраст — текстом, а не россыпью плашек. */
+.club-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0; margin: 12px 0 0 -18px; clip-path: inset(0 0 0 18px); font-size: 16px; line-height: 1.4; color: var(--ink) }
+/* Точка — часть следующего значения; у первого в строке она срезана, в том числе после переноса. */
+.club-facts > * { display: inline-flex; align-items: center }
+.club-facts > ::before { content: ""; flex: none; width: 4px; height: 4px; margin: 0 7px; border-radius: 50%; background: #98A1B8 }
+.club-facts > b { font-weight: 700 }
+.club-facts > b.free { color: var(--ok) }
+.club-facts > .m.rec { margin-left: 18px }
+.club-addr { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--soft) }
+.club-addr > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.club-addr .ic-svg { flex: none }
+/* Кто подтвердил сведения и когда — внизу каждой карточки. */
+.club-foot { margin-top: auto; padding-top: 14px; font-size: 14px; line-height: 1.35; color: var(--soft) }
+.club-ok, .club-src { flex: none; display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums }
+.club-ok, .club-src { white-space: nowrap }
+@media (max-width: 359px) { .club-foot { font-size: 13px } }
+.club-ok .ic-svg { color: var(--ok) }
+.club-ok .ic-svg, .club-src .ic-svg { flex: none }
+.club-pt, .club-tag-pt { display: none }
+/* Метки на странице сообщества */
+.m { display: inline-flex; align-items: center; gap: 5px; min-height: 26px; padding: 2px 9px; border-radius: 8px; background: var(--chip); font-size: 13px; font-weight: 600; line-height: 1.25; color: var(--muted) }
 .m.free, .m.ok { background: var(--ok-bg); color: var(--ok) }
 .m.beg { background: var(--accent-bg); color: var(--accent-dk) }
 .m.km { background: var(--ink); color: #fff }
-.m.best { background: linear-gradient(135deg, #F9E3AC 0%, #E9C271 100%); color: var(--gold-dk) }
+.m.best { background: #F6DFA4; color: #6B4300 }
 .m .ic-svg { width: 13px; height: 13px }
-/* «Популярное» и «Международное» (поле marks): цвет + иконка, чтобы смысл читался не только цветом */
 .m.pop { background: #FFF1D6; color: #7A4A00 }
 .m.intl { background: #E1F3F8; color: #0B5E78 }
-.cp-page .cp-badges .m.pop { background: linear-gradient(135deg, #FFE3A8 0%, #FFC766 100%); color: #5A3600; box-shadow: none }
-.cp-page .cp-badges .m.intl { background: #E1F3F8; color: #0B5E78; box-shadow: inset 0 0 0 1px rgb(27 127 156 / .22) }
+.cp-page .cp-badges .m.pop { background: #FFF1D6; color: #5A3600; box-shadow: none }
+.cp-page .cp-badges .m.intl { background: #E1F3F8; color: #0B5E78; box-shadow: none }
 .cp-page.t-midnight .cp-badges .m.intl { background: rgb(27 127 156 / .25); color: #9FE3F5; box-shadow: none }
-/* Карточка: адрес, другие направления, пометка «открытые данные» */
-.club-addr { display: flex; align-items: flex-start; gap: 6px; font-size: 13px; line-height: 1.4; color: var(--soft) }
-.club-addr .ic-svg { flex: none; margin-top: 1px; color: var(--faint) }
-.club-also { position: absolute; right: 12px; top: 12px; z-index: 1; display: flex; padding-left: 6px }
-.club-also i { display: grid; place-items: center; width: 28px; height: 28px; margin-left: -6px; border-radius: 50%; border: 2px solid #fff; background: oklch(0.95 0.045 var(--h)); color: oklch(0.45 0.15 var(--h)); font-style: normal; box-shadow: 0 2px 6px rgb(16 34 92 / .14) }
-.club-also i.n { background: var(--ink); color: #fff; font-size: 11px; font-weight: 700 }
-.club-cover:has(.club-also) .club-cat { max-width: calc(100% - 170px) }
-/* Места под значки соседних направлений — по их числу, иначе «Волонтёрство и экология» обрезалось зря. */
-.club-cover:not(:has(.club-also i:nth-child(4))) .club-cat { max-width: calc(100% - 100px) }
-.club-cover:not(:has(.club-also i:nth-child(2))) .club-cat { max-width: calc(100% - 56px) }
-.club-cover:not(:has(.club-also)) .club-cat { max-width: calc(100% - 24px) }
-.club-pt, .club-tag-pt { display: none }
 .m.src { background: transparent; box-shadow: inset 0 0 0 1px var(--field); color: var(--soft) }
 
-/* Обложка центра, где много направлений: вокруг главного значка плавают
-   значки остальных секций, каждый своего цвета. */
-.cover-art .ca-f { position: absolute; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: oklch(0.975 0.025 var(--h)); color: oklch(0.5 0.16 var(--h)); box-shadow: 0 6px 16px oklch(0.4 0.12 var(--h) / .2); animation: caf 6s ease-in-out infinite }
-.cover-art .ca-f .ic-svg { width: 20px; height: 20px; opacity: 1 }
-.cover-art .ca-0 { left: 8%; top: 46% }
-.cover-art .ca-1 { left: 19%; top: 70%; animation-delay: -1.2s }
-.cover-art .ca-2 { left: 23%; top: 34%; animation-delay: -2.4s }
-.cover-art .ca-3 { right: 8%; top: 40%; animation-delay: -3.1s }
-.cover-art .ca-4 { right: 19%; top: 68%; animation-delay: -4.2s }
-.cover-art .ca-5 { right: 23%; top: 24%; animation-delay: -5s }
-@keyframes caf { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
-@media (prefers-reduced-motion: reduce) { .cover-art .ca-f { animation: none } }
-.cp-cover .cover-art .ca-f { width: 58px; height: 58px; border-radius: 18px }
-.cp-cover .cover-art .ca-f .ic-svg { width: 28px; height: 28px }
-
-.club-why { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; border-top: 1px dashed var(--line); margin-top: 6px }
-.club-why span { font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 7px; background: var(--ok-bg); color: var(--ok) }
+.club-why { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line) }
+.club-why span { font-size: 13px; font-weight: 600; padding: 4px 9px; border-radius: 7px; background: var(--ok-bg); color: var(--ok) }
 .club-why span.d { background: var(--accent-bg); color: var(--accent-dk) }
 
 /* «Лучшее»: золотая рамка и золотая метка «★ Лучшее». Печать-розетку
    на обложке убрали 24.11.2026 — по просьбе Дамира. */
-.club.featured { border: 1.5px solid var(--gold); background: linear-gradient(180deg, #FFFDF7 0%, var(--gold-lt) 100%); box-shadow: 0 2px 8px rgb(201 146 46 / .12), 0 14px 34px rgb(201 146 46 / .14) }
-.club.featured:hover { box-shadow: 0 4px 12px rgb(201 146 46 / .16), 0 22px 48px rgb(201 146 46 / .2) }
+.club.featured { border-color: var(--gold); background: #FFFBEF }
+.club.featured:hover { border-color: #B9842A }
 
 .more { display: block; width: 100%; min-height: 54px; margin: 18px 0 0; border: 1.5px solid var(--line); border-radius: 16px; background: var(--card); font-size: 15px; font-weight: 700; color: var(--accent-dk); transition: border-color .15s }
 .more:hover { border-color: var(--accent) }
@@ -803,7 +771,6 @@ header.top .top-in { max-width: 1320px }
 .cp-bg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; filter: blur(30px) saturate(1.15); transform: scale(1.4) }
 .cp-img { position: relative; display: block; width: 100%; height: 100%; object-fit: contain }
 .cp-img.fill { object-fit: cover }
-.cp-cover .cover-art .ic-svg { width: 16% }
 .cp-head { display: grid; gap: 12px }
 .cp-cat { justify-self: start; display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px 6px 8px; border-radius: 999px; background: oklch(0.95 0.045 var(--h)); font-size: 13px; font-weight: 700; color: oklch(0.42 0.14 var(--h)) }
 .cp-cat .ic-svg { width: 18px; height: 18px }
@@ -1246,44 +1213,6 @@ header.top .top-in { max-width: 1320px }
 @media (max-width: 359px) { .pnav-b { --pn-x: 12px; --pn-font: 14px } }
 
 
-/* ---------- стеклянные значки направлений ----------
-   Как GlassIcons: значок на матовом стекле, за ним — наклонная пластинка
-   посветлее цвета плитки. При наведении стекло приподнимается, пластинка
-   доворачивается и выглядывает сильнее, блик идёт за курсором (--px, --py
-   ставит motion.js → glass), а при нажатии стекло вдавливается. */
-.gi { --px: 0; --py: 0; --tilt: 18deg; position: relative; display: block; flex: none; width: 54px; height: 54px }
-@media (min-width: 1000px) { .gi { width: 58px; height: 58px } }
-.gi-plate, .gi-glass, .gi-face { position: absolute; inset: 0; border-radius: 17px }
-.gi-plate { background: linear-gradient(135deg, oklch(0.9 0.08 calc(var(--h) + 30)) 0%, oklch(0.76 0.16 calc(var(--h) - 12)) 100%); box-shadow: 0 8px 16px -8px oklch(0.25 0.12 var(--h) / .6);
-  transform-origin: 100% 100%; transform: translate(calc(var(--px) * -4px), calc(var(--py) * -4px)) rotate(var(--tilt)); transition: transform .75s cubic-bezier(.34, 1.56, .64, 1), opacity .5s var(--out3) }
-.gi-glass { overflow: hidden; background: linear-gradient(150deg, rgb(255 255 255 / .5) 0%, rgb(255 255 255 / .16) 48%, rgb(255 255 255 / .26) 100%);
-  -webkit-backdrop-filter: blur(6px) saturate(1.7); backdrop-filter: blur(6px) saturate(1.7);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), inset 0 0 0 1px rgb(255 255 255 / .3), inset 0 -12px 18px -12px rgb(255 255 255 / .45), 0 14px 24px -14px rgb(0 0 0 / .5);
-  transition: transform .55s cubic-bezier(.34, 1.56, .64, 1), opacity .5s var(--out3) }
-.gi-glass::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.2px; pointer-events: none;
-  background: linear-gradient(140deg, rgb(255 255 255 / .95), rgb(255 255 255 / 0) 38%, rgb(255 255 255 / 0) 62%, rgb(255 255 255 / .55));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0) }
-.gi-glass::after { content: ""; position: absolute; inset: -30%; pointer-events: none; background: radial-gradient(closest-side, rgb(255 255 255 / .55), rgb(255 255 255 / 0));
-  transform: translate(calc(-22% + var(--px) * 18%), calc(-22% + var(--py) * 18%)); opacity: .5; transition: transform .6s var(--out3), opacity .3s }
-.gi-face { display: grid; place-items: center; color: #fff; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .3)); transition: transform .55s cubic-bezier(.34, 1.56, .64, 1), opacity .5s var(--out3) }
-.gi-face .ic-svg { width: 27px; height: 27px; stroke-width: 2 }
-@media (hover: hover) {
-  .cat:hover .gi { --tilt: 28deg }
-  .cat:hover .gi-plate { transform: translate(calc(var(--px) * -4px - 4px), calc(var(--py) * -4px - 4px)) rotate(var(--tilt)) }
-  .cat:hover .gi-glass, .cat:hover .gi-face { transform: translateY(-4px) }
-  .cat:hover .gi-glass::after { opacity: .85 }
-}
-.cat:active .gi-glass, .cat:active .gi-face { transform: translateY(-1px) scale(.92); transition-duration: .15s }
-.cat.is-empty .gi-plate { background: rgb(255 255 255 / .16); box-shadow: none }
-.cat.is-empty .gi-face { color: rgb(255 255 255 / .7) }
-/* Плитки выезжают по очереди — следом стекло «оседает», а пластинка разворачивается. */
-.js-reveal .cats:not(.in) .gi-plate { transform: rotate(0deg); opacity: 0 }
-.js-reveal .cats:not(.in) .gi-glass { transform: scale(.9); opacity: 0 }
-.js-reveal .cats:not(.in) .gi-face { transform: translateY(8px); opacity: 0 }
-.js-reveal .cats:not(.done) .gi-plate { transition-delay: calc(var(--k, 0) * 80ms + 280ms) }
-.js-reveal .cats:not(.done) .gi-glass { transition-delay: calc(var(--k, 0) * 80ms + 120ms) }
-.js-reveal .cats:not(.done) .gi-face { transition-delay: calc(var(--k, 0) * 80ms + 200ms) }
-
 /* ---------- появление внутри карточек ----------
    Карточка выезжает снизу, а следом: обложка открывается сверху вниз и мягко
    «отъезжает», плашка направления выпрыгивает, строки поднимаются по очереди. */
@@ -1291,8 +1220,8 @@ header.top .top-in { max-width: 1320px }
 .js-reveal [data-items] > .club:not(.in) .club-cover { clip-path: inset(0 0 100% 0) }
 .js-reveal [data-items] > .club:not(.done) .club-cover img { transition: transform 1.3s var(--out3) }
 .js-reveal [data-items] > .club:not(.in) .club-cover img { transform: scale(1.18) }
-.js-reveal [data-items] > :not(.done) :is(.club-cat, .club-also, .ct-due) { transition: transform .6s cubic-bezier(.34, 1.56, .64, 1) .35s, opacity .35s ease .35s }
-.js-reveal [data-items] > :not(.in) :is(.club-cat, .club-also, .ct-due) { transform: scale(.6); opacity: 0 }
+.js-reveal [data-items] > :not(.done) .ct-due { transition: transform .6s cubic-bezier(.34, 1.56, .64, 1) .35s, opacity .35s ease .35s }
+.js-reveal [data-items] > :not(.in) .ct-due { transform: scale(.6); opacity: 0 }
 .js-reveal [data-items] > :not(.done) :is(.club-body, .ct-card) > * { transition: transform .7s var(--out3), opacity .7s var(--out3); transition-delay: calc(.18s + var(--j, 0) * 70ms) }
 .js-reveal [data-items] > :not(.in) :is(.club-body, .ct-card) > * { transform: translateY(16px); opacity: 0 }
 :is(.club-body, .ct-card) > :nth-child(2) { --j: 1 }
@@ -1393,7 +1322,7 @@ html[data-screen="contests"] body { background: #0A1638 }
 .ct-suggest .own-btn { justify-self: start }
 
 @media (prefers-reduced-motion: reduce) {
-  .pn-face, .pn-face-alt, .pn-fill, .pn-item, .gi-plate, .gi-glass, .gi-glass::after, .gi-face, .own.ping { transition: none; animation: none }
+  .pn-face, .pn-face-alt, .pn-fill, .pn-item, .own.ping { transition: none; animation: none }
 }
 
 /* ---------- лагеря ---------- */
@@ -1437,19 +1366,6 @@ html[data-screen^="camp"] .pn-dot { opacity: 0 !important }
 @media (max-width: 374px) { .pnav-b { --pn-x: 7px; --pn-font: 13px } .pnav-b .pn-list { gap: 1px } }
 @media (max-width: 340px) { .pnav-b .pn-yr { font-size: .68em; padding: 2px 5px } }
 
-/* Жёлтая плитка «Лагеря за границей» среди направлений каталога */
-.cat.camp { color: #14183A;
-  background: radial-gradient(120% 90% at 0% 0%, #FFF1A8 0%, rgb(255 241 168 / 0) 55%), linear-gradient(150deg, #FFDF5E 0%, #FFC531 52%, #FF9F1C 100%);
-  box-shadow: 0 10px 30px rgb(255 176 32 / .42), inset 0 0 0 1px rgb(255 255 255 / .35) }
-.cat.camp:hover { box-shadow: 0 16px 34px rgb(255 176 32 / .5), inset 0 0 0 1px rgb(255 255 255 / .35) }
-.cat.camp b { text-shadow: none }
-.cat.camp small { color: rgb(20 24 58 / .72) }
-.cat.camp .cat-art { color: rgb(255 255 255 / .5) }
-.cat.camp .gi-plate { background: linear-gradient(135deg, #fff 0%, #FFE9A0 100%) }
-.cat.camp .gi-face { color: #14183A }
-.cat-serif { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 20px; line-height: 1; letter-spacing: 0 }
-@media (min-width: 1000px) { .cat-serif { font-size: 22px } }
-@media (max-width: 999px) { .cats > :first-child { order: -2 } .cats > .camp { order: -1 } }
 
 /* Страница «Лагеря» */
 /* С 22.12.2026: ровный тёмный фон без свечений и «неба»; сначала карточки, заголовок с текстом — под ними */
@@ -2253,29 +2169,24 @@ html[data-screen="club"][data-card-theme="midnight"] .nav-saved:hover { backgrou
 @media (max-width: 599px) {
   .grid { gap: 10px }
   .club { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: start; gap: 12px; padding: 10px; border-radius: 16px }
-  .club.featured { box-shadow: var(--sh-1) }
   .club-cover { width: 84px; height: 84px; aspect-ratio: auto; border-radius: 12px }
   /* Широкий логотип в квадрате — целиком и по центру; масштаб и сдвиг считает app.js → logoFit,
      поля — цветом краёв самой картинки (23.12: у mymun, JAS, OnSite обрезались края). */
   .club-cover > img.logo-fit { object-fit: contain; translate: var(--lx, 0) var(--ly, 0); scale: var(--lk, 1) }
   .club-cover.logo-bg { background: var(--lbg) }
-  .club-cover .club-cat, .club-cover .club-also, .club-cover .cover-art .ca-f { display: none }
-  .club-cover .cover-art .ic-svg { width: 36px; height: 36px }
-  .club-body { padding: 0; gap: 2px }
-  .club-name { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-  .club-tag { font-size: 14px; -webkit-line-clamp: 1 }
+  .club-cover .art { height: 74% ; max-width: 92% }
+  .club-body { padding: 0 }
+  .club-top { display: none }
+  .club-name { font-size: 17px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+  .club-tag { margin-top: 2px; -webkit-line-clamp: 1 }
+  .club-facts { margin-top: 6px; font-size: 15px }
+  .club-foot { padding-top: 6px }
   .club-addr { display: none }
-  .club-meta { padding-top: 6px; gap: 5px }
-  .club-meta .m.beg, .club-meta .m.best, .club-meta .m.new, .club-meta .m.pop, .club-meta .m.intl { display: none }
   /* Партнёр: на картинке только звёздочка в углу, слово — в начале строки описания (27.12). */
   .club-pt { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #F9E3AC 0%, #E9C271 100%); color: var(--gold-dk); box-shadow: 0 1px 3px rgb(90 54 0 / .28) }
   .club-pt svg { width: 11px; height: 11px; fill: currentColor }
   .club-tag-pt { display: inline; color: var(--gold-dk); font-weight: 700 }
   .club-tag-pt::after { content: ' · '; color: var(--muted); font-weight: 400 }
-  .club-meta { flex-wrap: nowrap; overflow: hidden }
-  .club-meta .m { flex: none; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-  .club-meta .m:not(.free):not(.ok):not(.src):not(.km) { flex: 0 1 auto; min-width: 0 }
-  .club:hover { transform: none }
 }
 /* Шапка: «Добавить сообщество» — тихая ссылка для организаторов, а не главная кнопка. */
 .top-cta { background: none; color: var(--muted); border: 1px solid var(--line); font-weight: 500 }
@@ -2299,8 +2210,6 @@ html[data-screen="club"][data-card-theme="midnight"] .nav-saved:hover { backgrou
 /* Заявка: длинный казахский заголовок «Қоғамдастығыңызды…» не налезает на край и форму. */
 .join-aside h1 { overflow-wrap: anywhere; hyphens: auto }
 @media (max-width: 599px) { .join-aside h1 { font-size: clamp(24px, 7vw, 30px) } }
-/* 320 px: заголовок «Каталог 24» не вылезает за экран. */
-@media (max-width: 359px) { .cs-h { font-size: 40px } .cs-top { overflow: hidden } }
 .catalog { overflow-x: clip }
 
 /* ---------- разбор по taste-skill, 23.12 ---------- */
@@ -2354,7 +2263,6 @@ a.more { display: flex; align-items: center; justify-content: center; text-align
 /* Подвал: подпись обычными буквами, а не капсом с разрядкой. */
 .foot-creator .h { font-size: 15px; font-weight: 700; letter-spacing: 0; text-transform: none; color: #fff }
 
-.tone-age { --hb: var(--accent-bg); --hc: var(--accent-dk); --on: var(--accent-dk) }
 
 /* Недавно открывали. */
 .recent { display: flex; align-items: center; gap: 10px; padding-top: 18px; min-width: 0 }
@@ -2372,10 +2280,6 @@ a.more { display: flex; align-items: center; justify-content: center; text-align
   html[data-screen="club"] .foot { padding-bottom: calc(150px + env(safe-area-inset-bottom)) }
   .foot-in { justify-content: center; text-align: center }
 }
-/* Цена — обычный текст, а не flex: иначе длинная цена рвалась на две колонки («Без | ; набор…»),
-   а на телефоне обрезалась без многоточия. */
-.club-meta .m.cost { display: inline-block; padding: 5px 9px }
-@media (max-width: 759px) { .club-meta .cost-more { display: none } }
 @media (max-width: 359px) { .hero-lite .hero-h { font-size: 22px } }
 /* 320 px: казахские пункты нижнего меню длиннее, а «Qosyl × Лагеря» в шапке выталкивал
    переключатель языков за край экрана. */
@@ -2384,7 +2288,6 @@ a.more { display: flex; align-items: center; justify-content: center; text-align
   .qx b { display: none }
 }
 @media (max-width: 400px) { .dl-head { flex-wrap: wrap; row-gap: 0 } }
-.seg button[aria-pressed="true"] { background: var(--accent-dk) }
 /* Плашка «Из открытых источников» — компактная строка, а не карточка на полэкрана. */
 .grid-sep { align-items: center; gap: 10px; padding: 10px 12px; border-width: 1px; border-radius: 14px }
 .grid-sep .ic { width: 30px; height: 30px; border-radius: 9px }
@@ -2393,15 +2296,6 @@ a.more { display: flex; align-items: center; justify-content: center; text-align
 /* Казахский заголовок длиннее русского: на телефоне 5 строк → 3. */
 @media (max-width: 400px) { html[lang="kk"] .hero-lite .hero-h { font-size: 22px } }
 @media (max-width: 374px) { html[lang="kk"] .hero-lite .hero-h { font-size: 20px } }
-/* Телефон: «Проверен» и «Открытые данные» в списке — значком (слово остаётся для
-   экранного диктора и в подсказке). Иначе в 14 карточках из 24 обрезались возраст
-   «6–18» → «6» и цена «₸/мес» → «₸/ме». */
-@media (max-width: 599px) {
-  .club-meta .m.ok, .club-meta .m.src { gap: 0; padding-left: 7px; padding-right: 7px }
-  .club-meta .m.ok .m-t, .club-meta .m.src .m-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
-}
-@media (max-width: 359px) { .club-meta { flex-wrap: wrap; row-gap: 5px } }
-
 /* Лагеря: частые вопросы родителей (из camps.json). Страница тёмная — текст светлый. */
 .cx-faq { max-width: 760px; margin-top: 48px; padding-top: 40px; border-top: 1px solid rgb(255 255 255 / .1) }
 .cx-faq-h { margin: 0 0 12px; font-family: var(--serif); font-size: clamp(30px, 4vw, 40px); font-weight: 600; line-height: 1.05 }
@@ -2562,7 +2456,7 @@ html[data-screen="portfolio"] .foot { margin-top: 0 }
 #pf-plan.swap > :nth-child(n+5) { animation-delay: .28s }
 /* Ссылка на раздел с главной — тёмно-синяя, как сама страница */
 /* Главная, первый экран: вход в «Портфолио» под поиском (27.12) */
-.pf-hero { display: flex; align-items: center; gap: 12px 14px; max-width: 580px; margin-top: 14px; padding: 12px 12px 12px 14px; border-radius: 18px; background: rgb(255 255 255 / .08); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); color: #fff; text-decoration: none; transition: background-color .25s ease }
+.pf-hero { display: flex; align-items: center; gap: 12px 14px; max-width: 620px; margin-top: 14px; padding: 12px 12px 12px 14px; border-radius: 18px; background: rgb(255 255 255 / .08); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16); color: #fff; text-decoration: none; transition: background-color .25s ease }
 .pf-hero:hover { background: rgb(255 255 255 / .13); color: #fff }
 .pf-hero-ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: var(--sun); color: var(--navy) }
 .pf-hero-t { flex: 1 1 auto; min-width: 0; display: grid; gap: 3px }
@@ -2594,28 +2488,21 @@ html[data-screen="portfolio"] .foot { margin-top: 0 }
 
 /* ---------- спокойный вид главной и страницы организации (30.12.2026) ----------
    Дамир выбрал макет «после анслопа»: цвет несут логотипы, «Бесплатно», «Проверен» и значки
-   направлений, а фон, чипы и подписи — тихие. Каталог (#/catalog) не трогаем: он остаётся как
-   в 6f51f80. Свои гаммы карточек (theme) и золотой «Партнёр» тоже остаются. */
+   направлений, а фон, чипы и подписи — тихие. Каталог с плитками-рисунками и новые
+   карточки сделаны следом, в своих разделах выше. Свои гаммы карточек (theme) и золотой «Партнёр» тоже остаются. */
 html[data-screen="home"], html[data-screen="club"] { --sh-1: none; --sh-2: 0 4px 16px rgb(16 34 92 / .08) }
 .pn-item[aria-current]:not(.camp) { background: var(--ink); box-shadow: none }
 .pn-yr { background: var(--sun, #FFD23F); box-shadow: none; font-weight: 700 }
 .pn-yr::after { display: none }
 /* главная */
-html[data-screen="home"] .hero-search, html[data-screen="home"] .fbtn { box-shadow: none }
-html[data-screen="home"] .hero-search:focus-within { box-shadow: 0 0 0 4px rgb(120 160 255 / .55) }
 html[data-screen="home"] :is(.pf-how, .follow) { background: var(--navy); box-shadow: none }
 html[data-screen="home"] .pulse::after, html[data-screen="home"] .dl-card::before { display: none }
 .pf-hero-t b i { text-transform: none; letter-spacing: 0 }
-html[data-screen="home"] .hchip { background: #fff; border-color: var(--line); color: var(--ink); font-weight: 500 }
-html[data-screen="home"] .hchip:hover { background: var(--hover) }
-html[data-screen="home"] .hchip em { min-width: 0; padding: 0; background: none; color: var(--soft); font-weight: 500 }
-html[data-screen="home"] .hchip[aria-pressed="true"] { border-color: transparent; background: var(--navy); color: #fff; box-shadow: none }
-html[data-screen="home"] .hchip[aria-pressed="true"] em { color: rgb(255 255 255 / .75) }
-/* карточки на главной и в «Похожих» */
-html:is([data-screen="home"], [data-screen="club"]) .club { border-radius: 16px }
-html:is([data-screen="home"], [data-screen="club"]) .club:is(:hover, :active) { transform: none }
-html:is([data-screen="home"], [data-screen="club"]) .club-meta .m:is(.beg, .pop, .intl) { background: var(--chip); color: var(--muted) }
-html:is([data-screen="home"], [data-screen="club"]) .club-meta .m:not(.best) { font-weight: 500 }
+.hchip.hchip { background: #fff; border-color: var(--line); color: var(--ink); font-weight: 500 }
+.hchip.hchip:hover { background: var(--hover) }
+.hchip.hchip em { min-width: 0; padding: 0; background: none; color: var(--soft); font-weight: 500 }
+.hchip.hchip[aria-pressed="true"] { border-color: transparent; background: var(--navy); color: #fff; box-shadow: none }
+.hchip.hchip[aria-pressed="true"] em { color: rgb(255 255 255 / .75) }
 /* страница организации без своей гаммы */
 html[data-screen="club"][data-card-theme=""] body { background-image: none }
 .cp-page .cp-sec h2::before { display: none }
@@ -2639,3 +2526,7 @@ html[data-screen="club"][data-card-theme=""] .btn-cta { box-shadow: none }
 html[data-screen="club"][data-card-theme=""] .join-card:has(.btn-wa) .btn-cta { border: 1px solid var(--field); background: #fff; color: var(--ink) }
 html[data-screen="club"][data-card-theme=""] .join-card:has(.btn-wa) .btn-cta:hover { background: var(--hover) }
 .join-card .join-note + .btn-wa { margin-top: 12px }
+.fbtn.fbtn { border: 1px solid var(--field); background: #fff; color: var(--ink); box-shadow: none; font-size: 15px; font-weight: 600 }
+.fbtn.fbtn:hover { border-color: var(--accent) }
+.fbtn.fbtn.on { border-color: var(--navy) }
+.fbtn.fbtn .fbtn-n { background: var(--navy); color: #fff }

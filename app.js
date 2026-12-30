@@ -202,6 +202,44 @@
     var s = size || 22;
     return '<svg class="ic-svg" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON[name] || ICON.spark) + '</svg>';
   }
+  // ---------- рисунки направлений ----------
+  // Плитки каталога и обложки карточек без фото. Плоские формы двух тонов цвета направления
+  // и одно жёлтое пятно Qosyl на каждом рисунке. Поле 120×80, предметы стоят на нижнем крае.
+  // Классы: a — средний тон, b — глубокий, c — белый, s — жёлтый; l* — линии (styles.css → .art).
+  var ART = (function () {
+    var C = function (x, y, r, k) { return '<circle class="' + k + '" cx="' + x + '" cy="' + y + '" r="' + r + '"/>'; };
+    var R = function (x, y, w, h, r, k) { return '<rect class="' + k + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '"/>'; };
+    var P = function (d, k) { return '<path class="' + k + '" d="' + d + '"/>'; };
+    return {
+      // четыре формы — как лоскуты в узоре
+      all: R(26, 6, 32, 32, 9, 'b') + C(80, 22, 16, 'a') + P('M26 80V60a16 16 0 0 1 32 0v20z', 'a') + P('M80 42l17 17-17 17-17-17z', 's') + C(42, 22, 7, 'c') + C(80, 22, 6, 'c') + C(80, 59, 5, 'b'),
+      // мяч над площадкой
+      sport: P('M-400 60h920v40H-400z', 'a') + P('M32 80a28 20 0 0 1 56 0M-400 60h920', 'l lc') + C(60, 32, 25, 's') + P('M60 7v50M35 32h50M42 14c8 5 11 11 11 18s-3 13-11 18M78 14c-8 5-11 11-11 18s3 13 11 18', 'l lb'),
+      // росток на фоне солнца
+      vol: C(62, 32, 23, 's') + P('M60 80V38', 'l lb') + P('M60 56C60 40 47 30 28 30c0 17 13 27 32 26z', 'a') + P('M60 46c0-15 12-25 31-25 0 17-13 26-31 25z', 'b') + P('M12 80a48 17 0 0 1 96 0z', 'a'),
+      // два пузыря: казахская Қ и латинская A
+      lang: P('M22 6h42a11 11 0 0 1 11 11v22a11 11 0 0 1-11 11H40L27 61V50h-5a11 11 0 0 1-11-11V17A11 11 0 0 1 22 6z', 'b') + P('M36 18v20M51 18 38 29l13 9v5', 'l lc') + P('M66 30h32a11 11 0 0 1 11 11v20a11 11 0 0 1-11 11h-4v8l-11-8H66a11 11 0 0 1-11-11V41a11 11 0 0 1 11-11z', 's') + P('M73 61l9-21 9 21M76 54h12', 'l lb'),
+      // палитра и кисть
+      art: P('M58 8c26 0 45 14 45 32 0 13-10 19-20 19-9 0-12 4-12 9 0 6-3 9-13 9-25 0-44-15-44-35S33 8 58 8z', 'a') + C(35, 35, 7, 's') + C(52, 24, 7, 'c') + C(73, 25, 7, 'b') + C(37, 54, 5.5, 'b') + P('M113 6 80 54', 'l lb w') + P('M83 47l-10 8c-3 3-2 9-7 12 8 2 17-2 20-10z', 'b'),
+      // робот
+      eng: P('M60 6v14', 'l lb') + C(60, 8, 7, 's') + R(14, 32, 12, 20, 6, 'b') + R(94, 32, 12, 20, 6, 'b') + R(24, 18, 72, 48, 15, 'a') + R(33, 28, 54, 24, 12, 'b') + C(47, 40, 6, 'c') + C(73, 40, 6, 'c') + P('M34 80a12 9 0 0 1 12-9h28a12 9 0 0 1 12 9z', 'b'),
+      // колба
+      stem: P('M49 8h22v23l24 40a8 8 0 0 1-7 9H32a8 8 0 0 1-7-9l24-40z', 'c') + P('M39 48h42l14 23a8 8 0 0 1-7 9H32a8 8 0 0 1-7-9z', 'a') + R(44, 3, 32, 9, 4.5, 'b') + C(52, 66, 5.5, 'c') + C(69, 70, 3.5, 'c') + C(65, 56, 3, 'c') + C(97, 22, 10, 's') + C(21, 30, 6, 'b'),
+      // трибуна с микрофонами
+      debate: P('M50 36c0-13-4-19-12-21M70 36c0-13 4-19 12-21', 'l lb') + R(27, 5, 14, 19, 7, 'b') + R(79, 5, 14, 19, 7, 'b') + P('M30 40h60l-6 40H36z', 'a') + R(20, 32, 80, 11, 5.5, 'b') + P('M60 49l12 12-12 12-12-12z', 's'),
+      // камера
+      media: R(28, 12, 26, 14, 6, 'b') + P('M82 42l25-14v40L82 54z', 'b') + R(14, 22, 70, 50, 13, 'a') + C(47, 47, 17, 'b') + C(47, 47, 8.5, 'c') + C(73, 33, 4.5, 's'),
+      // окно с кодом
+      it: P('M14 80V20A12 12 0 0 1 26 8h68a12 12 0 0 1 12 12v60z', 'b') + P('M14 26h92v54H14z', 'c') + C(26, 17, 3, 's') + C(36, 17, 3, 'a') + C(46, 17, 3, 'c') + P('M40 42 29 53l11 11M56 64l9-22', 'l la') + R(76, 41, 20, 6, 3, 's') + R(76, 51, 13, 6, 3, 'a') + R(76, 61, 17, 6, 3, 'b'),
+      // столбцы и монета
+      biz: R(18, 54, 20, 32, 5, 'c') + R(43, 40, 20, 46, 5, 'a') + R(68, 24, 20, 62, 5, 'b') + C(96, 22, 16, 's') + P('M89 16h14M89 22h14M96 22v10', 'l lb n'),
+      // горы и бумажный самолёт
+      camp: P('M0 80 36 32l24 32 18-22 42 38z', 'a') + P('M36 32 25 47l7 4 5-5 6 5 5-3z', 'c') + P('M36 80 84 38l126 66H36z', 'b') + P('M84 38l-10 9 6 5 6-4 5 4 4-4z', 'c') + P('M60 14 104 3 82 31l-7-10z', 'c') + P('M75 21 104 3 82 31z', 'b')
+    };
+  })();
+  function artSVG(id) {
+    return '<svg class="art" viewBox="0 0 120 80" aria-hidden="true" focusable="false">' + (ART[id] || ART.all) + '</svg>';
+  }
   // Знак Qosyl для украшений: цвет берёт от родителя.
   function MARK(cls) {
     return '<svg class="' + cls + '" viewBox="0 0 32 32" fill="none" aria-hidden="true">' +
@@ -662,12 +700,7 @@
   // ---------- views ----------
   // Обложка без фото. У центра с несколькими направлениями вокруг главного
   // значка «плавают» значки остальных секций — сразу видно, что там много всего.
-  function coverArt(c) {
-    var also = alsoOf(c).slice(0, 6);
-    return '<span class="cover-art' + (also.length ? ' multi' : '') + '">' + icon(c.cat, 64) +
-      also.map(function (id, i) { return '<span class="ca-f ca-' + i + '" style="--h:' + hueOf(id) + '">' + icon(id, 22) + '</span>'; }).join('') +
-      MARK('mark') + '</span>';
-  }
+  function coverArt(c) { return '<span class="cover-art">' + artSVG(c.cat) + '</span>'; }
 
   // Адрес для карточки: без «—» и «нет», с обрезкой, чтобы не ломать сетку.
   function shortAddr(c, L) {
@@ -697,48 +730,54 @@
     var out = hit.concat(rest).map(function (x, i) { return i ? (x === parts[0] ? low(x) : x) : up(x); });
     return out.join(', ') + tail;
   }
-  // Цена на карточке: в телефоне — только сумма, пояснение после запятой или «;»
-  // («зависит от направления») видно на компьютере и на странице клуба.
-  function costChip(t) {
-    var m = /[,;] /.exec(t), i = m ? m.index : -1;
-    return i > 0 ? esc(t.slice(0, i)) + '<span class="cost-more">' + esc(t.slice(i)) + '</span>' : esc(t);
+  // Цена на карточке — только сумма: пояснение после запятой или «;» («зависит от
+  // направления») есть на странице сообщества.
+  function costShort(t) { return String(t).split(/[,;] /)[0]; }
+  // «14+» → «от 14 лет», «6-18» → «6–18 лет»: число без подписи читали как рейтинг или номер.
+  function ageText(age, T) {
+    var a = String(age || '').trim(), m = /^(\d+)\s*\+$/.exec(a);
+    if (!a || a === '—') return '';
+    if (m) return T.age_from.replace('{n}', m[1]);
+    return /^\d+\s*[-–—]\s*\d+$/.test(a) ? T.age_range.replace('{n}', a.replace(/\s*[-–—]\s*/, '–')) : a;
   }
+  // Одна метка на карточку, самая важная: партнёр, новое, популярное или международное.
+  function cardMark(c, T) {
+    if (c.featured) return '<span class="club-mark best">' + STAR + esc(T.featured) + '</span>';
+    if (isNew(c)) return '<span class="club-mark">' + esc(T.new_badge) + '</span>';
+    var k = (Array.isArray(c.marks) ? c.marks : []).filter(function (x) { return MARKS[x]; })[0];
+    return k ? '<span class="club-mark">' + esc(T[MARKS[k][2]]) + '</span>' : '';
+  }
+  // Карточка: логотип целиком, под ним направление, название, чем занимаются, строка
+  // «цена · возраст» и внизу — кто и когда проверил сведения. Остальное — на странице.
   function cardHTML(c, L, T, extra) {
-    var photo = photoSrc(c.photo);
-    var d = kmTo(c);
-    var cost = c.cost[L];
-    var also = alsoOf(c);
-    var addr = shortAddr(c, L);
-    var alsoHTML = also.length && photo
-      ? '<span class="club-also" role="img" aria-label="' + esc(T.also_lbl + ': ' + also.map(function (id) { return catLabel(id, L); }).join(', ')) + '">' +
-        also.slice(0, 5).map(function (id) { return '<i style="--h:' + hueOf(id) + '">' + icon(id, 14) + '</i>'; }).join('') +
-        (also.length > 5 ? '<i class="n">+' + (also.length - 5) + '</i>' : '') + '</span>'
-      : '';
+    var photo = photoSrc(c.photo), d = kmTo(c), cost = c.cost[L], also = alsoOf(c), addr = shortAddr(c, L), age = ageText(c.age, T);
+    var facts = [
+      isFree(c) ? '<b class="free">' + esc(T.f_free) + '</b>' : cost && (isPaid(c) || /\d/.test(cost)) ? '<b>' + esc(costShort(cost)) + '</b>' : '',
+      age ? '<span>' + esc(age) + '</span>' : '',
+      d != null ? '<span>' + esc(kmText(d, L)) + '</span>' : ''
+    ].join('');
+    var date = c.checked ? fmtDate(c.checked, L) : '';
     return '<a class="club' + (c.featured ? ' featured' : '') + (isOpen(c) ? ' is-open' : '') + '" href="#/club/' + esc(encodeURIComponent(c.slug)) + '" style="--h:' + hueOf(c.cat) + '">' +
       '<span class="club-cover">' +
       (photo ? '<img src="' + esc(photo) + '" alt="" loading="lazy" decoding="async">' : coverArt(c)) +
-      '<span class="club-cat">' + icon(c.cat, 16) + esc(catLabel(c.cat, L)) + '</span>' + alsoHTML +
       (isSaved(c) ? '<span class="club-fav" role="img" aria-label="' + esc(T.fav_on) + '" title="' + esc(T.fav_on) + '">' + icon('bookmarkf', 17) + '</span>' : '') +
       // На телефоне на картинке только звёздочка в углу: лента со словом закрывала логотип (27.12).
       // Слово «Партнёр» на телефоне стоит в начале строки описания (.club-tag-pt): платное место подписано.
       (c.featured ? '<span class="club-pt" aria-hidden="true">' + STAR + '</span>' : '') +
       '</span>' +
       '<span class="club-body">' +
+      '<span class="club-top"><span class="club-cat">' + icon(c.cat, 16) + '<span>' + esc(catLabel(c.cat, L)) + '</span></span>' +
+      (also.length ? '<span class="club-also" role="img" aria-label="' + esc(T.also_lbl + ': ' + also.map(function (id) { return catLabel(id, L); }).join(', ')) + '">+' + also.length + '</span>' : '') +
+      cardMark(c, T) + '</span>' +
       '<span class="club-name">' + esc(c.name[L]) + '</span>' +
       (c.tag[L] || c.featured ? '<span class="club-tag">' + (c.featured ? '<b class="club-tag-pt">' + esc(T.featured) + '</b>' : '') +
         (c.tag[L] ? esc(tagFirst(c.tag[L])) : '') + '</span>' : '') +
-      (addr ? '<span class="club-addr">' + icon('pin', 14) + esc(addr) + '</span>' : '') +
-      '<span class="club-meta">' +
-      (isNew(c) ? '<span class="m new">' + icon('spark', 13) + esc(T.new_badge) + '</span>' : '') + recBadge(c, T) +
-      (c.featured ? '<span class="m best">' + STAR + esc(T.featured) + '</span>' : '') + marksHTML(c, T) +
-      (d != null ? '<span class="m km">' + esc(kmText(d, L)) + '</span>' : '') +
-      (c.age && c.age !== '—' ? '<span class="m">' + esc(c.age) + '</span>' : '') +
-      (isFree(c) ? '<span class="m free">' + esc(T.f_free) + '</span>'
-        : cost && cost !== '—' && isPaid(c) ? '<span class="m cost">' + costChip(cost) + '</span>' : '') +
-      (c.beginner ? '<span class="m beg">' + esc(T.beginner) + '</span>' : '') +
-      (c.verified ? '<span class="m ok" title="' + esc(T.verified) + '">' + icon('check', 13) + '<span class="m-t">' + esc(T.verified) + '</span></span>'
-        : isOpen(c) ? '<span class="m src" title="' + esc(T.open_badge) + '">' + icon('shield', 13) + '<span class="m-t">' + esc(T.open_badge) + '</span></span>' : '') +
-      '</span>' + (extra || '') +
+      (facts || c.recruit ? '<span class="club-facts">' + facts + recBadge(c, T) + '</span>' : '') +
+      (addr && !/^(астана|astana)$/i.test(addr) ? '<span class="club-addr">' + icon('pin', 15) + '<span>' + esc(addr) + '</span></span>' : '') +
+      (c.verified || isOpen(c) ? '<span class="club-foot">' +
+      (c.verified ? '<span class="club-ok">' + icon('check', 15) + esc(T.checked + (date ? ' ' + date : '')) + '</span>'
+        : isOpen(c) ? '<span class="club-src">' + icon('shield', 15) + esc(T.open_badge + (date ? ' · ' + date : '')) + '</span>' : '') +
+      '</span>' : '') + (extra || '') +
       '</span></a>';
   }
   var rowHTML = cardHTML;
@@ -785,10 +824,13 @@
     var q = state.q.trim();
     if (!catLoaded && !allClubs().length) return '<p class="loading-note" role="status">' + esc(T.loading_clubs) + '</p>';
     var onHome = route().screen === 'home';
-    var head = '<div class="count-row"><span class="count-l"><span class="count" aria-live="polite">' + list.length + ' ' + esc(plural(list.length, L)) + ' ' + esc(T.found) + '</span>' +
+    // На главной без фильтров число уже стоит на чипе «Все» — строку не показываем.
+    var head = onHome && !anyFilter() ? '<p class="sr-only" aria-live="polite">' + list.length + ' ' + esc(plural(list.length, L)) + '</p>'
+      : '<div class="count-row"><span class="count-l"><span class="count" aria-live="polite">' + list.length + ' ' + esc(plural(list.length, L)) + ' ' + esc(T.found) + '</span>' +
       (q ? '<button class="q-pill" data-action="clear-q" aria-label="' + esc(T.q_clear) + '">«' + esc(q) + '» <i aria-hidden="true">✕</i></button>' : '') +
       (anyFilter() ? '<button class="linkish reset-all" data-action="reset">' + esc(T.reset_all) + '</button>' : '') + '</span>' +
-      (lastUpdated() ? '<span class="updated">' + esc(T.updated_pre + ' ' + fmtDate(lastUpdated(), L)) + '</span>' : '') + '</div>';
+      (lastUpdated() ? '<span class="updated">' + esc(T.updated_pre + ' ' + fmtDate(lastUpdated(), L)) + '</span>' : '') +
+      (anyFilter() ? '' : '<button class="add-link" data-action="to-own">' + icon('plus', 16) + esc(T.add_short) + '</button>') + '</div>';
     if (!list.length) return head + emptyHTML();
     if (state.view === 'map') return head + catMapHTML(list);
     var shown = list.slice(0, onHome ? HOME_N : state.shown);
@@ -841,8 +883,8 @@
     return chip('all', T.all, catLoaded ? cnt.all : 0) + list.map(function (c) { return chip(c.id, c[L], cnt[c.id]); }).join('');
   }
 
-  // Каталог (#/catalog) — как до 23.12 (просили вернуть каталог целиком): направления —
-  // цветные плитки, как полки в магазине приложений, сначала те, где уже есть сообщества.
+  // Каталог (#/catalog): направления — плитки с рисунками (30.12, вместо стеклянных значков:
+  // просили спокойнее по цвету, но не сухо). Сначала те, где уже есть сообщества.
   // На главной и на странице карты остаётся строка чипов (catsHTML).
   // Длинное слово на плитке переносим только в одном месте: «програм-мирование».
   // Остальные названия помещаются целиком, а автоматические переносы Safari выглядят рвано.
@@ -853,11 +895,9 @@
     CATS.forEach(function (c) { (cnt[c.id] ? full : empty).push(c); });
     full.sort(function (a, b) { return cnt[b.id] - cnt[a.id]; });
     var q = state.q.trim();
-    // Значок — на матовом стекле, за ним наклонная цветная пластинка (как GlassIcons).
     function tile(id, label, n) {
       return '<button class="cat' + (n ? '' : ' is-empty') + '" data-action="cat" data-id="' + id + '" aria-pressed="' + (state.cat === id && !(id === 'all' && q)) + '" style="--h:' + hueOf(id) + '">' +
-        '<span class="cat-art" aria-hidden="true">' + icon(id, 64) + '</span>' +
-        '<span class="gi" aria-hidden="true"><span class="gi-plate"></span><span class="gi-glass"></span><span class="gi-face">' + icon(id, 26) + '</span></span>' +
+        artSVG(id) +
         '<span class="cat-txt"><b>' + softLabel(label) + '</b>' +
         '<small>' + (n ? n + ' ' + esc(plural(n, L)) : catLoaded ? esc(T.cat_none) : '&nbsp;') + '</small></span></button>';
     }
@@ -1078,20 +1118,16 @@
       [ALL.filter(function (c) { return !isOpen(c); }).length, T.cs_ok]
     ];
     return '<section class="catalog' + (page ? ' is-page' : '') + '" id="catalog">' +
-      '<div class="cs-top">' + MARK('cs-mark') +
-      // Слово «Каталог» — самое крупное на экране: так с первого взгляда ясно, где ты.
-      '<div class="wrap cs-top-in" data-kids>' +
-      '<' + H + ' class="cs-h' + (T.cs_word.length > 7 ? ' long' : '') + '"><span class="cs-word">' + esc(T.cs_word) + '</span>' +
-      (catLoaded ? '<span class="cs-n" aria-label="' + esc(ALL.length + ' ' + plural(ALL.length, L)) + '">' + ALL.length + '</span>' : '') + '</' + H + '>' +
-      '<div class="cs-title"><p class="cs-sub">' + esc(T.catalog_h) + '</p>' +
-      '<p class="cs-lead">' + esc(T.catalog_lead) + '</p></div>' +
-      (catLoaded ? '<ul class="cs-stats">' + stats.map(function (s) { return '<li><b data-count="' + s[0] + '">' + s[0] + '</b><span>' + esc(s[1]) + '</span></li>'; }).join('') + '</ul>' : '') +
-      '<form class="cs-search" role="search" data-search>' + icon('search', 20) +
+      '<div class="cs-top"><div class="wrap cs-top-in" data-kids>' +
+      '<' + H + ' class="cs-h"><span class="cs-word">' + esc(T.cs_word) + '</span></' + H + '>' +
+      '<p class="cs-lead">' + esc(T.catalog_lead) + '</p>' +
+      '<form class="hero-search cs-search" role="search" data-search>' + icon('search', 22) +
       '<label class="sr-only" for="cq">' + esc(T.search_label) + '</label>' +
-      '<input id="cq" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(state.q) + '" placeholder="' + esc(T.cs_search_ph) + '"></form>' +
+      '<input id="cq" type="search" autocomplete="off" enterkeyhint="search" value="' + esc(state.q) + '" placeholder="' + esc(T.search_ph) + '">' +
+      '<button class="hero-go" type="submit">' + esc(T.search_go) + '</button></form>' +
+      (catLoaded ? '<ul class="cs-nums">' + stats.map(function (x) { return '<li><b data-count="' + x[0] + '">' + x[0] + '</b> ' + esc(x[1]) + '</li>'; }).join('') + '</ul>' : '') +
       '</div>' +
-      '<div class="wrap"><p class="cats-h" id="cats-h"><span class="cats-ic">' + icon('filter', 20) + '</span><b>' + esc(T.cats_h) + '</b>' +
-      '<span class="cats-hint">' + esc(T.cats_hint) + '</span></p>' +
+      '<div class="wrap"><h2 class="cats-h" id="cats-h">' + esc(T.cats_h) + '</h2>' +
       '<div class="cats" id="chips" role="group" aria-labelledby="cats-h" data-kids>' + tilesHTML() + '</div></div></div>' +
       '<div class="wrap cs-body">' +
       '<div class="cs-sent" aria-hidden="true"></div>' +
@@ -2156,7 +2192,8 @@
   }
 
   function toCatalog() {
-    var el = document.getElementById('catalog');
+    // На странице каталога над выдачей шапка с плитками — после поиска ведём сразу к списку.
+    var el = document.querySelector('.catalog.is-page .cs-bar') || document.getElementById('catalog');
     if (!el) return;
     var y = el.getBoundingClientRect().top + window.pageYOffset - 70;
     var smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -2890,8 +2927,6 @@
     if (word) FX.fold(word, { instant: true });
     var ctWord = app.querySelector('.ct-word');
     if (ctWord) FX.fold(ctWord, { instant: true });
-    var tiles = app.querySelector('.cats');
-    if (tiles && FX.glass) FX.glass(tiles);
     var d = app.querySelector('[data-dots]');
     if (d && FX.dots) FX.dots(d, Object.assign({ intro: intro }, DOTS));
     var dc = app.querySelector('[data-depth]');
@@ -3237,11 +3272,8 @@
   }
   function campTileHTML() {
     var T = STR[state.lang];
-    loadSerif();
-    return '<a class="cat camp" href="#/camps" style="--h:85">' +
-      '<span class="cat-art" aria-hidden="true">' + icon('plane', 64) + '</span>' +
-      '<span class="gi" aria-hidden="true"><span class="gi-plate"></span><span class="gi-glass"></span><span class="gi-face">' + icon('plane', 26) + '</span></span>' +
-      '<span class="cat-txt"><span class="cat-serif">' + esc(T.cx_tile_k.replace('{y}', campYear())) + '</span><b>' + esc(T.cx_tile_b) + '</b><small>' + esc(T.cx_tile_s) + '</small></span></a>';
+    return '<a class="cat camp" href="#/camps">' + artSVG('camp') +
+      '<span class="cat-txt"><b>' + esc(T.cx_tile_b) + '</b><small>' + esc(T.cx_tile_k.replace('{y}', campYear())) + '</small></span></a>';
   }
   function igLink(h) { return 'https://instagram.com/' + encodeURIComponent(h); }
   // Логотип-обложка на ноутбуке показывается целиком в невысокой полосе, а поля по бокам
