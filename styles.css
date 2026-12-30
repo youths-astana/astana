@@ -691,6 +691,10 @@ header.top .top-in { max-width: 1320px }
 .club-also i { display: grid; place-items: center; width: 28px; height: 28px; margin-left: -6px; border-radius: 50%; border: 2px solid #fff; background: oklch(0.95 0.045 var(--h)); color: oklch(0.45 0.15 var(--h)); font-style: normal; box-shadow: 0 2px 6px rgb(16 34 92 / .14) }
 .club-also i.n { background: var(--ink); color: #fff; font-size: 11px; font-weight: 700 }
 .club-cover:has(.club-also) .club-cat { max-width: calc(100% - 170px) }
+/* Места под значки соседних направлений — по их числу, иначе «Волонтёрство и экология» обрезалось зря. */
+.club-cover:not(:has(.club-also i:nth-child(4))) .club-cat { max-width: calc(100% - 100px) }
+.club-cover:not(:has(.club-also i:nth-child(2))) .club-cat { max-width: calc(100% - 56px) }
+.club-cover:not(:has(.club-also)) .club-cat { max-width: calc(100% - 24px) }
 .club-pt, .club-tag-pt { display: none }
 .m.src { background: transparent; box-shadow: inset 0 0 0 1px var(--field); color: var(--soft) }
 
@@ -2368,8 +2372,9 @@ a.more { display: flex; align-items: center; justify-content: center; text-align
   html[data-screen="club"] .foot { padding-bottom: calc(150px + env(safe-area-inset-bottom)) }
   .foot-in { justify-content: center; text-align: center }
 }
-/* У чипа .m между частями gap 5px: без сдвига выходило «Платно ; цену уточняйте». */
-.club-meta .cost-more { margin-left: -5px }
+/* Цена — обычный текст, а не flex: иначе длинная цена рвалась на две колонки («Без | ; набор…»),
+   а на телефоне обрезалась без многоточия. */
+.club-meta .m.cost { display: inline-block; padding: 5px 9px }
 @media (max-width: 759px) { .club-meta .cost-more { display: none } }
 @media (max-width: 359px) { .hero-lite .hero-h { font-size: 22px } }
 /* 320 px: казахские пункты нижнего меню длиннее, а «Qosyl × Лагеря» в шапке выталкивал
@@ -2586,3 +2591,51 @@ html[data-screen="portfolio"] .foot { margin-top: 0 }
   .pf-chip, .pf-chip::before, .pf-chip .ic-svg, .pf-hero, .pf-hero-go, .pf-how-go, .pf-more, .pf-links a { transition: none }
   #pf-plan.swap > *, .pf-in .bump { animation: none }
 }
+
+/* ---------- спокойный вид главной и страницы организации (30.12.2026) ----------
+   Дамир выбрал макет «после анслопа»: цвет несут логотипы, «Бесплатно», «Проверен» и значки
+   направлений, а фон, чипы и подписи — тихие. Каталог (#/catalog) не трогаем: он остаётся как
+   в 6f51f80. Свои гаммы карточек (theme) и золотой «Партнёр» тоже остаются. */
+html[data-screen="home"], html[data-screen="club"] { --sh-1: none; --sh-2: 0 4px 16px rgb(16 34 92 / .08) }
+.pn-item[aria-current]:not(.camp) { background: var(--ink); box-shadow: none }
+.pn-yr { background: var(--sun, #FFD23F); box-shadow: none; font-weight: 700 }
+.pn-yr::after { display: none }
+/* главная */
+html[data-screen="home"] .hero-search, html[data-screen="home"] .fbtn { box-shadow: none }
+html[data-screen="home"] .hero-search:focus-within { box-shadow: 0 0 0 4px rgb(120 160 255 / .55) }
+html[data-screen="home"] :is(.pf-how, .follow) { background: var(--navy); box-shadow: none }
+html[data-screen="home"] .pulse::after, html[data-screen="home"] .dl-card::before { display: none }
+.pf-hero-t b i { text-transform: none; letter-spacing: 0 }
+html[data-screen="home"] .hchip { background: #fff; border-color: var(--line); color: var(--ink); font-weight: 500 }
+html[data-screen="home"] .hchip:hover { background: var(--hover) }
+html[data-screen="home"] .hchip em { min-width: 0; padding: 0; background: none; color: var(--soft); font-weight: 500 }
+html[data-screen="home"] .hchip[aria-pressed="true"] { border-color: transparent; background: var(--navy); color: #fff; box-shadow: none }
+html[data-screen="home"] .hchip[aria-pressed="true"] em { color: rgb(255 255 255 / .75) }
+/* карточки на главной и в «Похожих» */
+html:is([data-screen="home"], [data-screen="club"]) .club { border-radius: 16px }
+html:is([data-screen="home"], [data-screen="club"]) .club:is(:hover, :active) { transform: none }
+html:is([data-screen="home"], [data-screen="club"]) .club-meta .m:is(.beg, .pop, .intl) { background: var(--chip); color: var(--muted) }
+html:is([data-screen="home"], [data-screen="club"]) .club-meta .m:not(.best) { font-weight: 500 }
+/* страница организации без своей гаммы */
+html[data-screen="club"][data-card-theme=""] body { background-image: none }
+.cp-page .cp-sec h2::before { display: none }
+.cp-page .cp-fact dt { font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none }
+.cp-page .open-note .src-h { font-size: 13px; letter-spacing: 0; text-transform: none }
+html[data-screen="club"][data-card-theme=""] .cp-page { --c-line: var(--line); --c-shadow: none; --c-900: var(--ink) }
+html[data-screen="club"][data-card-theme=""] .cp-cover { border: 1px solid var(--line); box-shadow: none }
+html[data-screen="club"][data-card-theme=""] .cp-tag { color: var(--muted) }
+html[data-screen="club"][data-card-theme=""] .cp-cat { min-height: 0; padding: 0; background: none; box-shadow: none; color: var(--c-700) }
+html[data-screen="club"][data-card-theme=""] .cp-badges .m.beg { background: var(--chip); color: var(--muted) }
+html[data-screen="club"][data-card-theme=""] .cp-fact.cp-fact { border: 1px solid var(--line); border-radius: 16px; background: #fff }
+html[data-screen="club"][data-card-theme=""] .cp-fact.cp-fact dt { color: var(--soft) }
+html[data-screen="club"][data-card-theme=""] .cp-fact.cp-fact .ic { width: 24px; height: 24px; background: none; box-shadow: none; color: var(--c-600) }
+html[data-screen="club"][data-card-theme=""] .cp-fact.key.free :is(.ic, dd) { color: var(--ok) }
+html[data-screen="club"][data-card-theme=""] :is(.cp-about, .join-card) { border-radius: 16px; box-shadow: none }
+html[data-screen="club"][data-card-theme=""] .join-card > h2 { margin-bottom: 0; background: none; color: var(--ink) }
+html[data-screen="club"][data-card-theme=""] .join-note { background: var(--chip); color: var(--muted) }
+html[data-screen="club"][data-card-theme=""] .btn-wa { box-shadow: none }
+/* Есть WhatsApp — он главный, своя кнопка рядом тихая. Нет WhatsApp — своя кнопка остаётся залитой. */
+html[data-screen="club"][data-card-theme=""] .btn-cta { box-shadow: none }
+html[data-screen="club"][data-card-theme=""] .join-card:has(.btn-wa) .btn-cta { border: 1px solid var(--field); background: #fff; color: var(--ink) }
+html[data-screen="club"][data-card-theme=""] .join-card:has(.btn-wa) .btn-cta:hover { background: var(--hover) }
+.join-card .join-note + .btn-wa { margin-top: 12px }

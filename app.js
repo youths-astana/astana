@@ -734,7 +734,7 @@
       (d != null ? '<span class="m km">' + esc(kmText(d, L)) + '</span>' : '') +
       (c.age && c.age !== '—' ? '<span class="m">' + esc(c.age) + '</span>' : '') +
       (isFree(c) ? '<span class="m free">' + esc(T.f_free) + '</span>'
-        : cost && cost !== '—' && isPaid(c) ? '<span class="m">' + costChip(cost) + '</span>' : '') +
+        : cost && cost !== '—' && isPaid(c) ? '<span class="m cost">' + costChip(cost) + '</span>' : '') +
       (c.beginner ? '<span class="m beg">' + esc(T.beginner) + '</span>' : '') +
       (c.verified ? '<span class="m ok" title="' + esc(T.verified) + '">' + icon('check', 13) + '<span class="m-t">' + esc(T.verified) + '</span></span>'
         : isOpen(c) ? '<span class="m src" title="' + esc(T.open_badge) + '">' + icon('shield', 13) + '<span class="m-t">' + esc(T.open_badge) + '</span></span>' : '') +
