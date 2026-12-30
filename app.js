@@ -580,6 +580,15 @@
     return base.replace(/#.*$/, '') + '#/club/' + encodeURIComponent(c.slug);
   }
 
+  // HTML-код значка «Мы на Qosyl» для сайта организации: ссылка на статическую страницу карточки.
+  function badgeCode(c, L, img) {
+    var base = (CFG.siteUrl || 'https://qosyl.club/').replace(/[#?].*$/, '').replace(/\/?$/, '/');
+    var slug = encodeURIComponent(c.slug);
+    var href = base + 'c-' + slug + (L === 'kz' ? '-kz' : '') + '.html?ref=org-' + slug;
+    return '<a href="' + href + '" target="_blank" rel="noopener"><img src="' + base + img +
+      '" alt="Мы на Qosyl — каталог сообществ Астаны" width="240" height="64" style="border:0"></a>';
+  }
+
   // ---------- routing ----------
   function route() {
     var h = window.location.hash.replace(/^#\/?/, '');
@@ -1732,6 +1741,16 @@
       '<div class="share-actions"><button data-action="copy-link" data-url="' + esc(url) + '">' + esc(state.linkCopied ? T.link_copied : T.copy_link) + '</button>' +
       '<button data-action="qr-dl" data-slug="' + esc(c.slug) + '">' + esc(T.qr_dl) + '</button></div></div></div>';
 
+    // «Значок для вашего сайта»: организация ставит у себя картинку со ссылкой на свою карточку.
+    // Метка ?ref=org-<slug> — GoatCounter покажет её как источник перехода.
+    var badge = '<details class="badge-box"><summary><span class="badge-sum">' + esc(T.badge_h) + '</span></summary>' +
+      '<p class="badge-p">' + esc(T.badge_p) + '</p>' +
+      [['badge-qosyl.png', T.badge_dark, 'dark'], ['badge-qosyl-light.png', T.badge_light, 'light']].map(function (b) {
+        return '<div class="badge-opt badge-' + b[2] + '"><img src="' + b[0] + '" alt="' + esc(T.badge_h + ': ' + b[1]) + '" width="240" height="64" loading="lazy">' +
+          '<button data-action="copy-badge" data-code="' + esc(badgeCode(c, L, b[0])) + '">' + icon('copy', 16) + '<span>' + esc(T.badge_copy) + ' · ' + esc(b[1].toLowerCase()) + '</span></button></div>';
+      }).join('') +
+      '<p class="badge-hint">' + esc(T.badge_hint) + '</p></details>';
+
     // Закреплённая кнопка записи внизу экрана на телефоне: до «Как присоединиться» ~2,5 экрана.
     // Нет WhatsApp — ведём туда, где записаться (своя кнопка, сайт, Instagram, Telegram).
     var srcUrl = Array.isArray(c.src) ? (c.src.map(function (x) { return x && safeUrl(x.u); }).filter(Boolean)[0] || '') : '';
@@ -1753,7 +1772,7 @@
       // Именно data-items, а не data-kids: на телефоне у колонок display: contents,
       // и следить можно только за самими блоками.
       '<div class="cp-main" data-items>' + head + dirs + factsHTML + about + mapSec + mediaSec + '</div>' +
-      '<aside class="cp-side" data-items>' + openNote + join + trust + share + upd + '</aside>' +
+      '<aside class="cp-side" data-items>' + openNote + join + trust + share + upd + badge + '</aside>' +
       '</div>' +
       (similar.length ? '<section class="sec"><div class="sec-head" data-reveal><h2 class="sec-h">' + esc(T.similar_h) + '</h2></div>' +
         '<div class="grid" data-items>' + similar.map(function (s) { return cardHTML(s, L, T); }).join('') + '</div></section>' : '') +
@@ -4070,6 +4089,11 @@
         copyText(el.getAttribute('data-url')).then(function () {
           state.linkCopied = true;
           el.textContent = STR[state.lang].link_copied;
+        }, function () {});
+        break;
+      case 'copy-badge':
+        copyText(el.getAttribute('data-code')).then(function () {
+          toast(STR[state.lang].badge_copied);
         }, function () {});
         break;
       case 'qr-dl':

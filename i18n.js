@@ -1029,5 +1029,9 @@ Object.assign(STR.en, {
   pf_how_priv: 'No sign-up. Your answers stay in your browser.'
 });
 
+Object.assign(STR.ru, { badge_h: 'Значок для вашего сайта', badge_p: 'Это ваша организация? Поставьте значок на свой сайт: он ведёт на эту карточку.', badge_dark: 'Тёмный', badge_light: 'Светлый', badge_copy: 'Скопировать код', badge_copied: 'Код значка скопирован', badge_hint: 'Вставьте код в HTML сайта там, где должен стоять значок.' });
+Object.assign(STR.kz, { badge_h: 'Сайтыңызға арналған белгі', badge_p: 'Бұл сіздің ұйымыңыз ба? Белгіні сайтыңызға қойыңыз: ол осы карточкаға апарады.', badge_dark: 'Қараңғы', badge_light: 'Ашық', badge_copy: 'Кодты көшіру', badge_copied: 'Белгі коды көшірілді', badge_hint: 'Кодты сайттың HTML-іне белгі тұруы керек жерге қойыңыз.' });
+Object.assign(STR.en, { badge_h: 'Badge for your website', badge_p: 'Is this your organisation? Put the badge on your website: it links to this page.', badge_dark: 'Dark', badge_light: 'Light', badge_copy: 'Copy code', badge_copied: 'Badge code copied', badge_hint: 'Paste the code into your site’s HTML where the badge should appear.' });
+
   return STR;
 })();
