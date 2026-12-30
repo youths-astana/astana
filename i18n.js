@@ -312,7 +312,8 @@ Object.assign(STR.ru, {
   km_away: 'км',
   m_away: 'м',
   km_here: 'совсем рядом',
-  f_dist: 'Район'
+  f_dist: 'Район',
+  f_dists: 'Районы'
 });
 Object.assign(STR.kz, {
   dist_all: 'Барлық аудан',
@@ -324,7 +325,8 @@ Object.assign(STR.kz, {
   km_away: 'шақырым',
   m_away: 'м',
   km_here: 'тура қасыңда',
-  f_dist: 'Аудан'
+  f_dist: 'Аудан',
+  f_dists: 'Аудандар'
 });
 Object.assign(STR.en, {
   dist_all: 'All districts',
@@ -336,7 +338,8 @@ Object.assign(STR.en, {
   km_away: 'km',
   m_away: 'm',
   km_here: 'right here',
-  f_dist: 'District'
+  f_dist: 'District',
+  f_dists: 'Districts'
 });
 
 // Фильтры «бесплатно» и «новичкам» в каталоге.

@@ -2037,6 +2037,40 @@ html[data-screen="club"][data-card-theme="ustem"] body { background-color: #F5F7
 .cp-page.t-ustem .upd-link, .cp-page.t-ustem .share-actions button { color: #0069DA }
 .cp-page.t-ustem .media-empty { border-color: rgb(0 117 242 / .35); background: rgb(255 255 255 / .85) }
 
+/* AIPLUS (30.12.2026) — как их логотип: оранжевое поле #F3AE4E, белый знак, чёрное слово.
+   На оранжевом только тёмный текст (#17110A — контраст 9,8:1): белый на нём читается плохо (1,9:1).
+   Ссылки и значки на белом — тёмно-оранжевым #8C4E00 (6,5:1). */
+.cp-page.t-aiplus {
+  --c-50: #FFF7EC; --c-100: #FDEBD2; --c-150: #FBDDB3; --c-200: #F6CB8C; --c-300: #F3AE4E;
+  --c-500: #F3AE4E; --c-600: #E39A33; --c-700: #8C4E00; --c-800: #5E3500; --c-900: #17110A;
+  --c-line: rgb(214 136 28 / .26);
+  --c-shadow: 0 1px 2px rgb(120 70 0 / .06), 0 16px 36px -10px rgb(180 100 0 / .2);
+}
+html[data-screen="club"][data-card-theme="aiplus"] body { background-color: var(--paper);
+  background-image: radial-gradient(1100px 560px at 88% -160px, rgb(243 174 78 / .5), transparent 70%),
+                    linear-gradient(180deg, #FCE2BC 0, #FFF4E6 720px, var(--paper) 1500px); background-repeat: no-repeat }
+.cp-page.t-aiplus .back { color: #8C4E00 }
+.cp-page.t-aiplus .cp-cover { background: #F3AE4E; box-shadow: 0 2px 6px rgb(140 78 0 / .1), 0 28px 60px -30px rgb(170 95 0 / .55) }
+.cp-page.t-aiplus .cp-cat { background: #17110A; color: #F3AE4E; box-shadow: 0 6px 16px rgb(23 17 10 / .25) }
+.cp-page.t-aiplus .cp-title { color: #17110A }
+.cp-page.t-aiplus .cp-tag { color: #5A4630 }
+.cp-page.t-aiplus .cp-sec h2 { color: #17110A }
+.cp-page.t-aiplus .cp-sec h2::before { background: linear-gradient(180deg, #F3AE4E, #17110A) }
+.cp-page.t-aiplus .cp-fact.key, .cp-page.t-aiplus .cp-fact.key.free { background: linear-gradient(150deg, #F7C47F 0%, #F3AE4E 100%); box-shadow: 0 18px 40px -26px rgb(170 95 0 / .7) }
+.cp-page.t-aiplus .cp-fact.key dt, .cp-page.t-aiplus .cp-fact.key.free dt { color: #4A2A00 }
+.cp-page.t-aiplus .cp-fact.key dd, .cp-page.t-aiplus .cp-fact.key.free dd { color: #17110A }
+.cp-page.t-aiplus .cp-fact.key .ic, .cp-page.t-aiplus .cp-fact.key.free .ic { background: #fff; color: #17110A; box-shadow: 0 4px 12px rgb(120 70 0 / .18) }
+.cp-page.t-aiplus .cp-about p.lead { color: #17110A }
+.cp-page.t-aiplus .cp-about p.lead:not(:last-child) { border-bottom-color: #F6CB8C }
+.cp-page.t-aiplus .cp-list li { background: #FFF5E6 }
+.cp-page.t-aiplus .cp-list li::before { background: #17110A; box-shadow: 0 0 0 4px #F3AE4E }
+.cp-page.t-aiplus .join-card > h2 { background: #F3AE4E; color: #17110A }
+.cp-page.t-aiplus .join-note { background: #FFF1DE; color: #4A2A00 }
+.cp-page.t-aiplus .btn-cta { background: #17110A; color: #fff; box-shadow: 0 10px 24px rgb(23 17 10 / .25) }
+.cp-page.t-aiplus .btn-cta:hover { background: #000 }
+.cp-page.t-aiplus .upd-link, .cp-page.t-aiplus .share-actions button { color: #8C4E00 }
+.cp-page.t-aiplus .media-empty { border-color: rgb(227 154 51 / .45); background: rgb(255 255 255 / .85) }
+
 
 /* Политика конфиденциальности и ссылки на неё у форм */
 .priv-upd { margin: 10px 0 0; font-size: 13.5px; color: var(--muted) }
@@ -2319,6 +2353,8 @@ a.more { display: flex; align-items: center; justify-content: center; text-align
   html[data-screen="club"] .foot { padding-bottom: calc(150px + env(safe-area-inset-bottom)) }
   .foot-in { justify-content: center; text-align: center }
 }
+/* У чипа .m между частями gap 5px: без сдвига выходило «Платно ; цену уточняйте». */
+.club-meta .cost-more { margin-left: -5px }
 @media (max-width: 759px) { .club-meta .cost-more { display: none } }
 @media (max-width: 359px) { .hero-lite .hero-h { font-size: 22px } }
 /* 320 px: казахские пункты нижнего меню длиннее, а «Qosyl × Лагеря» в шапке выталкивал

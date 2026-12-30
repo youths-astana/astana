@@ -78,6 +78,12 @@ def districts():
 DISTRICT_NAMES = {'ru': {}, 'kz': {}}
 
 
+def dists_of(c):
+    """У сети с филиалами в разных районах район — список: "dist": ["esil", "nura"]."""
+    d = c.get('dist') or []
+    return [x for x in (d if isinstance(d, list) else [d]) if x]
+
+
 def esc(s):
     return (str(s or '').replace('&', '&amp;').replace('<', '&lt;')
             .replace('>', '&gt;').replace('"', '&quot;'))
@@ -248,7 +254,7 @@ UI = {
         'free': u'Бесплатно', 'best': u'★ Партнёр', 'pop': u'Популярное', 'intl': u'Международное',
         'beg': u'Подходит новичкам', 'ok': u'Проверено', 'open': u'Открытые данные', 'dirs': u'Направления: ',
         'format': u'Формат', 'formats': {'offline': u'Офлайн', 'online': u'Онлайн', 'mixed': u'Онлайн и офлайн'},
-        'sched': u'Расписание', 'addr': u'Адрес', 'dist': u'Район', 'cost': u'Стоимость', 'langs': u'Языки', 'age': u'Возраст',
+        'sched': u'Расписание', 'addr': u'Адрес', 'dist': u'Район', 'dists': u'Районы', 'cost': u'Стоимость', 'langs': u'Языки', 'age': u'Возраст',
         'site': u'Официальный сайт', 'gis': u'2ГИС', 'gis_find': u'Найти в 2ГИС',
         'how_join': u'Как записаться', 'how_contact': u'Как связаться',
         'note': u'<strong>Карточка собрана из открытых источников.</strong> '
@@ -269,7 +275,7 @@ UI = {
         'free': u'Тегін', 'best': u'★ Серіктес', 'pop': u'Танымал', 'intl': u'Халықаралық',
         'beg': u'Жаңадан бастаушыларға', 'ok': u'Тексерілген', 'open': u'Ашық деректер', 'dirs': u'Бағыттар: ',
         'format': u'Формат', 'formats': {'offline': u'Офлайн', 'online': u'Онлайн', 'mixed': u'Онлайн және офлайн'},
-        'sched': u'Кесте', 'addr': u'Мекенжай', 'dist': u'Аудан', 'cost': u'Бағасы', 'langs': u'Тілдер', 'age': u'Жасы',
+        'sched': u'Кесте', 'addr': u'Мекенжай', 'dist': u'Аудан', 'dists': u'Аудандар', 'cost': u'Бағасы', 'langs': u'Тілдер', 'age': u'Жасы',
         'site': u'Ресми сайт', 'gis': u'2ГИС', 'gis_find': u'2ГИС-тен табу',
         'how_join': u'Қалай жазылуға болады', 'how_contact': u'Байланыс',
         'note': u'<strong>Карточка ашық дереккөздерден жиналған.</strong> '
@@ -634,7 +640,8 @@ def community_page(c, cats, base, siblings, topics_live, L='ru'):
 
     facts = [(U['sched'], loc(c.get('sched'), L)), (U['format'], U['formats'].get(c.get('format') or '', '')),
              (U['addr'], loc(c.get('addr'), L)),
-             (U['dist'], DISTRICT_NAMES[L].get(c.get('dist') or '', '')),
+             (U['dists'] if len(dists_of(c)) > 1 else U['dist'],
+              ', '.join(x for x in (DISTRICT_NAMES[L].get(d, '') for d in dists_of(c)) if x)),
              (U['cost'], loc(c.get('cost'), L)), (U['langs'], loc(c.get('langs'), L)),
              (U['age'], c.get('age'))]
     rows = ['<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>'

@@ -71,6 +71,9 @@
     for (var i = 0; i < DISTRICTS.length; i++) if (DISTRICTS[i].id === id) return DISTRICTS[i][L];
     return id;
   }
+  // У сети с филиалами в разных районах район — список: "dist": ["esil", "nura"].
+  function distsOf(c) { return Array.isArray(c.dist) ? c.dist : c.dist ? [c.dist] : []; }
+  function distText(c, L) { return distsOf(c).map(function (id) { return distLabel(id, L); }).join(', '); }
   // Расстояние по прямой, в километрах (формула гаверсинуса).
   function distKm(aLat, aLng, bLat, bLng) {
     var R = 6371, p = Math.PI / 180;
@@ -93,10 +96,23 @@
   function hasCoords(c) {
     return !isNaN(c.lat) && !isNaN(c.lng) && (c.lat || c.lng);
   }
+  // Филиалы: "pts": [[широта, долгота], …]. Без pts точка одна — lat и lng.
+  function ptsOf(c) {
+    var out = (Array.isArray(c.pts) ? c.pts : []).filter(function (p) {
+      return Array.isArray(p) && p[0] && p[1] && !isNaN(p[0]) && !isNaN(p[1]);
+    });
+    return out.length ? out : hasCoords(c) ? [[c.lat, c.lng]] : [];
+  }
+  // До ближайшего филиала.
+  function kmFrom(lat, lng, c) {
+    var best = null;
+    ptsOf(c).forEach(function (p) { var d = distKm(lat, lng, p[0], p[1]); if (best == null || d < best) best = d; });
+    return best;
+  }
   // Расстояние от подростка до сообщества — только когда он сам включил «рядом со мной».
   function kmTo(c) {
-    if (!state.near || !hasCoords(c)) return null;
-    return distKm(state.near.lat, state.near.lng, c.lat, c.lng);
+    if (!state.near) return null;
+    return kmFrom(state.near.lat, state.near.lng, c);
   }
   function digits(s) { return String(s || '').replace(/[^0-9]/g, ''); }
   function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
@@ -397,7 +413,7 @@
         alsoOf(c).map(function (id) { return catLabel(id, 'ru') + ' ' + catLabel(id, 'kz') + ' ' + catLabel(id, 'en'); }).join(' '),
         catLabel(c.cat, 'ru'), catLabel(c.cat, 'kz'), catLabel(c.cat, 'en'),
         CAT_HINTS[c.cat] || '',
-        c.dist ? distLabel(c.dist, 'ru') + ' ' + distLabel(c.dist, 'kz') + ' ' + distLabel(c.dist, 'en') : '',
+        distsOf(c).map(function (id) { return distLabel(id, 'ru') + ' ' + distLabel(id, 'kz') + ' ' + distLabel(id, 'en'); }).join(' '),
         c.addr ? [c.addr.ru, c.addr.kz, c.addr.en].join(' ') : '',
         c.about ? [c.about.ru, c.about.kz, c.about.en].join(' ') : '',
         c.tag.ru, c.tag.kz, c.tag.en].join(' ').toLowerCase();
@@ -502,7 +518,7 @@
   function filtered() {
     var list = allClubs();
     if (state.cat !== 'all') list = list.filter(function (c) { return inCat(c, state.cat); });
-    if (state.dist !== 'all') list = list.filter(function (c) { return c.dist === state.dist; });
+    if (state.dist !== 'all') list = list.filter(function (c) { return distsOf(c).indexOf(state.dist) !== -1; });
     if (state.free) list = list.filter(isFree);
     if (state.beg) list = list.filter(function (c) { return !!c.beginner; });
     if (state.ok) list = list.filter(function (c) { return !isOpen(c); });
@@ -856,7 +872,7 @@
   // раздражает сильнее, чем его отсутствие.
   function districtsInUse() {
     var seen = {};
-    allClubs().forEach(function (c) { if (c.dist) seen[c.dist] = true; });
+    allClubs().forEach(function (c) { distsOf(c).forEach(function (d) { seen[d] = true; }); });
     return DISTRICTS.filter(function (d) { return seen[d.id]; });
   }
 
@@ -1281,7 +1297,7 @@
     var dc = null;
     DISTRICTS.forEach(function (d) { if (d.id === p.d) dc = d; });
     return list.map(function (c, i) {
-      var k = !dc ? 0 : hasCoords(c) ? distKm(dc.lat, dc.lng, c.lat, c.lng) : c.dist === p.d ? 0 : c.format === 'online' ? 12 : 99;
+      var k = !dc ? 0 : ptsOf(c).length ? kmFrom(dc.lat, dc.lng, c) : distsOf(c).indexOf(p.d) !== -1 ? 0 : c.format === 'online' ? 12 : 99;
       return { c: c, i: i, t: tier(c), k: k };
     }).filter(function (x) { return x.t !== -1; })
       .sort(function (a, b) { return a.t - b.t || a.k - b.k || a.i - b.i; }).map(function (x) { return x.c; });
@@ -1608,7 +1624,7 @@
     // Цена и возраст — главное, их показываем крупными плитками первыми.
     var facts = [['tenge', T.f_cost, c.cost[L], 'key' + (isFree(c) ? ' free' : '')], ['user', T.f_age, c.age, 'key'], ['clock', T.f_sched, c.sched[L]],
       ['globe', T.f_format, FORMATS[c.format] ? T['fmt_' + c.format] : ''], ['pin', T.f_addr, c.addr[L]]];
-    if (c.dist) facts.push(['map', T.f_dist, distLabel(c.dist, L)]);
+    if (distsOf(c).length) facts.push(['map', distsOf(c).length > 1 ? T.f_dists : T.f_dist, distText(c, L)]);
     facts.push(['talk', T.f_langs, c.langs[L]]);
     facts = facts.filter(function (f) { return f[2] && f[2] !== '—' && !/^нет$/i.test(String(f[2]).trim()); });
 
@@ -1813,7 +1829,7 @@
     d.about = c.about[L] || '';
     d.age = c.age && c.age !== '—' ? c.age : '';
     ['cost', 'sched', 'addr'].forEach(function (k) { var v = c[k] && c[k][L]; d[k] = v && v !== '—' ? v : ''; });
-    d.dist = c.dist || '';
+    d.dist = distsOf(c)[0] || '';
     d.tel = c.tel || '';
     d.ig = c.ig || '';
     d.tg = c.tg || '';
@@ -2162,14 +2178,14 @@
     var rows = mapClubs().map(function (c, i) { return { c: c, i: i, geo: !!hasCoords(c) }; });
     rows.sort(function (a, b) {
       if (a.geo !== b.geo) return a.geo ? -1 : 1;
-      if (me && a.geo) return distKm(me.lat, me.lng, a.c.lat, a.c.lng) - distKm(me.lat, me.lng, b.c.lat, b.c.lng);
+      if (me && a.geo) return kmTo(a.c) - kmTo(b.c);
       return a.i - b.i;
     });
     var rest = rows.length - state.shown;
     return rows.slice(0, state.shown).map(function (r) {
       var c = r.c;
       var addr = c.addr[L] && c.addr[L] !== '—' && !/^нет$/i.test(c.addr[L]) ? c.addr[L] : catLabel(c.cat, L);
-      var km = me && r.geo ? '<i class="mi-km">' + esc(kmText(distKm(me.lat, me.lng, c.lat, c.lng), L)) + '</i>' : '';
+      var km = me && r.geo ? '<i class="mi-km">' + esc(kmText(kmTo(c), L)) + '</i>' : '';
       return '<a class="map-item' + (r.geo ? '' : ' off') + '"' + (r.geo ? ' data-pin="' + esc(c.id) + '"' : '') + ' href="#/club/' + esc(encodeURIComponent(c.slug)) + '" style="--h:' + hueOf(c.cat) + '">' +
         '<span class="ic">' + icon(c.cat, 18) + '</span>' +
         '<span class="mi-t"><b>' + esc(c.name[L]) + '</b><span>' + esc(addr) + '</span></span>' +
@@ -2244,10 +2260,12 @@
   }
   // Навели на строку списка — её точка на карте подпрыгивает.
   function hotPin(id, on) {
-    var m = maps.marks && maps.marks[id], el = m && m.getElement && m.getElement();
-    if (!el) return;
-    el.classList.toggle('hot', on);
-    m.setZIndexOffset(on ? 900 : 0);
+    ((maps.marks && maps.marks[id]) || []).forEach(function (m) {
+      var el = m.getElement && m.getElement();
+      if (!el) return;
+      el.classList.toggle('hot', on);
+      m.setZIndexOffset(on ? 900 : 0);
+    });
   }
 
   // ---------- creator panel (Russian only — it is for the site admin) ----------
@@ -2516,11 +2534,13 @@
     maps.pins.clearLayers();
     maps.marks = {};
     mapClubs().filter(hasCoords).forEach(function (c) {
-      var m = window.L.marker([c.lat, c.lng], { icon: pinIcon(c.mine, hueOf(c.cat), c.cat), title: c.name[L] }).addTo(maps.pins);
-      m.bindTooltip(c.name[L], { direction: 'top' });
-      m.on('click', function () { selectPin(c.id); });
-      maps.marks[c.id] = m;
-      pts.push([c.lat, c.lng]);
+      maps.marks[c.id] = ptsOf(c).map(function (p) {
+        var m = window.L.marker(p, { icon: pinIcon(c.mine, hueOf(c.cat), c.cat), title: c.name[L] }).addTo(maps.pins);
+        m.bindTooltip(c.name[L], { direction: 'top' });
+        m.on('click', function () { selectPin(c.id); });
+        pts.push(p);
+        return m;
+      });
     });
     if (me) {
       window.L.marker([me.lat, me.lng], { icon: meIcon(), interactive: false, zIndexOffset: 1000 }).addTo(maps.pins);
@@ -2548,9 +2568,11 @@
     var el = document.getElementById('mini-map');
     if (!el || !window.L || !c || !hasCoords(c)) return;
     var mobile = window.L.Browser && window.L.Browser.mobile;
-    maps.mini = window.L.map(el, { zoomControl: !mobile, scrollWheelZoom: false, dragging: !mobile, tap: false }).setView([c.lat, c.lng], 14);
+    var pts = ptsOf(c);
+    maps.mini = window.L.map(el, { zoomControl: !mobile, scrollWheelZoom: false, dragging: !mobile, tap: false }).setView(pts[0], 14);
     tiles().addTo(maps.mini);
-    window.L.marker([c.lat, c.lng], { icon: pinIcon(false, hueOf(c.cat), c.cat) }).addTo(maps.mini);
+    pts.forEach(function (p) { window.L.marker(p, { icon: pinIcon(false, hueOf(c.cat), c.cat) }).addTo(maps.mini); });
+    if (pts.length > 1) maps.mini.fitBounds(pts, { padding: [26, 26], maxZoom: 14 });
   }
   // Карта каталога: точки только тех сообществ, что сейчас в выдаче, и масштаб
   // подгоняется под них. На телефоне карту двигают двумя пальцами — одним
@@ -2564,11 +2586,13 @@
     tiles().addTo(maps.cat);
     var pts = [];
     filtered().filter(hasCoords).forEach(function (c) {
-      var m = window.L.marker([c.lat, c.lng], { icon: pinIcon(false, hueOf(c.cat), c.cat), title: c.name[L] }).addTo(maps.cat);
-      m.bindPopup('<a class="pop" href="#/club/' + esc(encodeURIComponent(c.slug)) + '"><b>' + esc(c.name[L]) + '</b>' +
-        '<span>' + esc(catLabel(c.cat, L)) + ' · ' + esc(T.open) + ' →</span></a>', { closeButton: false });
-      m.on('click', function () { highlightRow(c.id); });
-      pts.push([c.lat, c.lng]);
+      ptsOf(c).forEach(function (p) {
+        var m = window.L.marker(p, { icon: pinIcon(false, hueOf(c.cat), c.cat), title: c.name[L] }).addTo(maps.cat);
+        m.bindPopup('<a class="pop" href="#/club/' + esc(encodeURIComponent(c.slug)) + '"><b>' + esc(c.name[L]) + '</b>' +
+          '<span>' + esc(catLabel(c.cat, L)) + ' · ' + esc(T.open) + ' →</span></a>', { closeButton: false });
+        m.on('click', function () { highlightRow(c.id); });
+        pts.push(p);
+      });
     });
     if (pts.length > 1) maps.cat.fitBounds(pts, { padding: [34, 34], maxZoom: 14 });
     else if (pts.length === 1) maps.cat.setView(pts[0], 14);
