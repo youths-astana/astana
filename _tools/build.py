@@ -31,7 +31,7 @@ import sys
 
 # Картинка для превью ссылок (WhatsApp, Telegram). Номер версии меняем вместе
 # с самой картинкой: мессенджеры кэшируют превью по адресу картинки.
-OG_IMAGE = 'og.jpg?v=2'
+OG_IMAGE = 'og.jpg?v=3'
 from urllib.parse import quote
 
 # Скрипт лежит в _tools/, а файлы сайта — уровнем выше.
