@@ -6,7 +6,7 @@
   "verified": true,
   "beginner": true,
   "featured": false,
-  "pin": 4,
+  "pin": 3,
   "checked": "2026-09-28",
   "name": {
    "ru": "Tumar.global",
@@ -272,7 +272,7 @@
   ],
   "web": "https://dvorets.edu.kz/ru/",
   "fit": "cover",
-  "pin": 6,
+  "pin": 7,
   "added": "2026-11-04",
   "format": "offline"
  },
@@ -1354,7 +1354,7 @@
   "fit": "cover",
   "kw": "mymun MyMUN Model UN MUN модель ООН конференции дебаты дипломатия делегат chair председатель английский международные конференции Астана",
   "theme": "ocean",
-  "pin": 5,
+  "pin": 4,
   "added": "2026-11-30",
   "format": "mixed"
  },
@@ -1533,7 +1533,8 @@
   "verified": true,
   "beginner": true,
   "featured": false,
-  "pin": 3,
+  "pin": 5,
+  "theme": "ustem",
   "free": false,
   "marks": [
    "intl"
@@ -1747,6 +1748,8 @@
   "verified": true,
   "beginner": true,
   "featured": false,
+  "pin": 6,
+  "theme": "arch",
   "free": false,
   "pf": false,
   "marks": [],

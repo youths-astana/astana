@@ -1930,39 +1930,56 @@ html[data-screen="club"][data-card-theme="ocean"] body { background-color: #F6FA
 .cp-page.t-ocean .upd-link, .cp-page.t-ocean .share-actions button { color: #12688A }
 .cp-page.t-ocean .media-empty { border-color: rgb(27 127 156 / .4); background: rgb(255 255 255 / .85) }
 
-/* USTEM Foundation (21.12.2026) — как их сайт ustem.kz: светлая страница, фирменный синий градиент
-   #0075F2 → #189CD9 → #52BDEA, тёмный текст #1B1F24, светло-голубые плитки #EDF5FF, скругления 24 px.
-   Белый текст только на тёмной части синего (#0050B8–#0069DA, контраст 5,3–7,6:1). */
+/* USTEM Foundation и Школа архитектуры (30.12.2026) — как JAS и Tumar: тёмная страница в цвете
+   логотипа, белые блоки. «ustem» — фирменный синий #005CCC. «arch» — графит с жёлтым #FFD900:
+   жёлтая страница была бы двойником «Жеңіс жастары». На жёлтом только тёмный текст. */
 .cp-page.t-ustem {
-  --c-50: #EDF5FF; --c-100: #E1EEFE; --c-150: #CCE2FD; --c-200: #A6CBF9; --c-300: #52BDEA;
-  --c-500: #0075F2; --c-600: #0069DA; --c-700: #005CC2; --c-800: #0050B8; --c-900: #1B1F24;
-  --c-line: rgb(0 105 218 / .14);
-  --c-shadow: 0 2px 8px rgb(20 40 80 / .04), 0 24px 48px -32px rgb(0 72 160 / .32);
+  --c-50: #EDF5FF; --c-100: #E1EEFE; --c-150: #CCE2FD; --c-200: #A6CBF9; --c-300: #7FB6F5;
+  --c-500: #0075F2; --c-600: #005CCC; --c-700: #0053B8; --c-800: #00458F; --c-900: #0B2247;
+  --key: #DCEBFE; --key-t: #0053B8; --head: #005CCC; --head-t: #fff; --on-dark: #A9CFFF;
 }
-html[data-screen="club"][data-card-theme="ustem"] body { background-color: #F5F7FA;
-  background-image: radial-gradient(1000px 520px at 92% -160px, rgb(82 189 234 / .3), transparent 70%),
-                    radial-gradient(1100px 620px at 4% -220px, rgb(0 117 242 / .2), transparent 70%),
-                    linear-gradient(180deg, #E8F2FE 0, #F1F6FC 760px, #F5F7FA 1500px); background-repeat: no-repeat }
-.cp-page.t-ustem .back { color: #0069DA }
-.cp-page.t-ustem .cp-cover { box-shadow: 0 0 0 1px rgb(0 105 218 / .1), 0 40px 80px -44px rgb(0 72 160 / .5) }
-.cp-page.t-ustem .cp-cat { background: #0069DA; color: #fff; box-shadow: 0 6px 16px rgb(0 105 218 / .3) }
-.cp-page.t-ustem .cp-title { color: #1B1F24 }
-.cp-page.t-ustem .cp-tag { color: #5C6670 }
-.cp-page.t-ustem .cp-sec h2 { color: #1B1F24 }
-.cp-page.t-ustem .cp-sec h2::before { background: linear-gradient(180deg, #52BDEA, #0075F2) }
-.cp-page.t-ustem .cp-fact.key, .cp-page.t-ustem .cp-fact.key.free { background: linear-gradient(135deg, #0050B8 0%, #005FCD 55%, #0069DA 100%); box-shadow: 0 24px 48px -28px rgb(0 72 160 / .55) }
-.cp-page.t-ustem .cp-fact.key dt, .cp-page.t-ustem .cp-fact.key.free dt { color: #EAF3FF }
-.cp-page.t-ustem .cp-fact.key dd, .cp-page.t-ustem .cp-fact.key.free dd { color: #fff }
-.cp-page.t-ustem .cp-fact.key .ic, .cp-page.t-ustem .cp-fact.key.free .ic { background: #fff; color: #0069DA; box-shadow: 0 4px 12px rgb(0 40 100 / .2) }
-.cp-page.t-ustem .cp-about p.lead { color: #0050B8 }
-.cp-page.t-ustem .cp-list li { background: #EDF5FF }
-.cp-page.t-ustem .cp-list li::before { background: #0075F2; box-shadow: 0 0 0 4px #CCE2FD }
-.cp-page.t-ustem .join-card > h2 { background: linear-gradient(120deg, #0050B8 0%, #005FCD 55%, #0069DA 100%); color: #fff }
-.cp-page.t-ustem .join-note { background: #EDF5FF; color: #1B1F24 }
-.cp-page.t-ustem .btn-cta { background: #0069DA; box-shadow: 0 10px 24px rgb(0 105 218 / .3) }
-.cp-page.t-ustem .btn-cta:hover { background: #005CC2 }
-.cp-page.t-ustem .upd-link, .cp-page.t-ustem .share-actions button { color: #0069DA }
-.cp-page.t-ustem .media-empty { border-color: rgb(0 117 242 / .35); background: rgb(255 255 255 / .85) }
+.cp-page.t-arch {
+  --c-50: #FAF8F1; --c-100: #F3EFE1; --c-150: #EAE3CB; --c-200: #DDD3B0; --c-300: #C9BB8A;
+  --c-500: #FFD900; --c-600: #6B5900; --c-700: #5E4E00; --c-800: #40371A; --c-900: #1B1914;
+  --key: #FFD900; --key-t: #40371A; --head: #FFD900; --head-t: #1B1914; --on-dark: #FFD900;
+}
+.cp-page:is(.t-ustem, .t-arch) { --c-line: rgb(20 30 50 / .12); --c-shadow: none }
+html[data-screen="club"][data-card-theme="ustem"] { --dk: #003A86; --dk-top: rgb(0 58 134 / .92) }
+html[data-screen="club"][data-card-theme="arch"] { --dk: #24221C; --dk-top: rgb(36 34 28 / .92) }
+html[data-screen="club"]:is([data-card-theme="ustem"], [data-card-theme="arch"]) body { background: var(--dk) }
+html[data-screen="club"]:is([data-card-theme="ustem"], [data-card-theme="arch"]) header.top { background: var(--dk-top); border-bottom-color: rgb(255 255 255 / .1) }
+html[data-screen="club"]:is([data-card-theme="ustem"], [data-card-theme="arch"]) .brand, html[data-screen="club"]:is([data-card-theme="ustem"], [data-card-theme="arch"]) .brand:hover { color: #fff }
+html[data-screen="club"]:is([data-card-theme="ustem"], [data-card-theme="arch"]) .top-cta { background: #fff; color: var(--dk) }
+html[data-screen="club"]:is([data-card-theme="ustem"], [data-card-theme="arch"]) .langs { background: rgb(255 255 255 / .1) }
+html[data-screen="club"]:is([data-card-theme="ustem"], [data-card-theme="arch"]) .langs button { color: rgb(255 255 255 / .75) }
+html[data-screen="club"]:is([data-card-theme="ustem"], [data-card-theme="arch"]) .langs button[aria-pressed="true"] { color: var(--dk) }
+html[data-screen="club"]:is([data-card-theme="ustem"], [data-card-theme="arch"]) .pnav-h .pn-bar { background: rgb(255 255 255 / .08); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12) }
+html[data-screen="club"]:is([data-card-theme="ustem"], [data-card-theme="arch"]) .pnav-h .pn-item:not([aria-current]), html[data-screen="club"]:is([data-card-theme="ustem"], [data-card-theme="arch"]) .pnav-h .pn-item:not([aria-current]):hover { color: #fff }
+html[data-screen="club"]:is([data-card-theme="ustem"], [data-card-theme="arch"]) .pnav-h .pn-item:not([aria-current]) .pn-face .pn-ic { color: rgb(255 255 255 / .85) }
+html[data-screen="club"]:is([data-card-theme="ustem"], [data-card-theme="arch"]) .lang-tg { background: rgb(255 255 255 / .12); color: #fff }
+html[data-screen="club"]:is([data-card-theme="ustem"], [data-card-theme="arch"]) .lang-tg :is(.ic-svg, .lang-chev) { color: rgb(255 255 255 / .8) }
+.cp-page:is(.t-ustem, .t-arch) .back { color: rgb(255 255 255 / .85) }
+.cp-page:is(.t-ustem, .t-arch) .back:hover { background: rgb(255 255 255 / .1); color: #fff }
+.cp-page:is(.t-ustem, .t-arch) .cp-cover { box-shadow: 0 0 0 1px rgb(255 255 255 / .12) }
+.cp-page:is(.t-ustem, .t-arch) .cp-cat { background: #fff; color: var(--dk); box-shadow: none }
+.cp-page.t-arch .cp-cat { background: #FFD900 }
+.cp-page:is(.t-ustem, .t-arch) :is(.cp-title, .cp-sec h2, .sec-h) { color: #fff }
+.cp-page:is(.t-ustem, .t-arch) .cp-tag { color: rgb(255 255 255 / .82) }
+.cp-page:is(.t-ustem, .t-arch) .cp-badges .m { box-shadow: none }
+.cp-page:is(.t-ustem, .t-arch) :is(.cp-fact, .cp-about, .join-card, .trust, .share, .badge-box) { border-color: transparent; background: #fff }
+.cp-page:is(.t-ustem, .t-arch) :is(.cp-fact.key, .cp-fact.key.free) { background: var(--key) }
+.cp-page:is(.t-ustem, .t-arch) :is(.cp-fact.key, .cp-fact.key.free) dt { color: var(--key-t) }
+.cp-page:is(.t-ustem, .t-arch) :is(.cp-fact.key, .cp-fact.key.free) dd { color: var(--c-900) }
+.cp-page:is(.t-ustem, .t-arch) .cp-fact.key .ic { background: #fff; color: var(--c-700); box-shadow: none }
+.cp-page:is(.t-ustem, .t-arch) .join-card { box-shadow: none }
+.cp-page:is(.t-ustem, .t-arch) .join-card > h2 { background: var(--head); color: var(--head-t) }
+.cp-page:is(.t-ustem, .t-arch) .btn-cta { background: var(--c-600); box-shadow: none }
+.cp-page:is(.t-ustem, .t-arch) .btn-cta:hover { background: var(--c-800) }
+.cp-page.t-arch .btn-cta { background: #24221C }
+.cp-page:is(.t-ustem, .t-arch) .btn-wa { box-shadow: none }
+.cp-page:is(.t-ustem, .t-arch) .upd-link { color: var(--on-dark) }
+.cp-page:is(.t-ustem, .t-arch) .upd-link:hover { color: #fff }
+.cp-page:is(.t-ustem, .t-arch) .media-empty { border-color: var(--c-300); background: #fff }
 
 /* AIPLUS (30.12.2026) — как их логотип: оранжевое поле #F3AE4E, белый знак, чёрное слово.
    На оранжевом только тёмный текст (#17110A — контраст 9,8:1): белый на нём читается плохо (1,9:1).
