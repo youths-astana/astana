@@ -1013,10 +1013,46 @@
     if (nn) nn.innerHTML = nearNoteHTML();
   }
 
+  // Панель фильтров выезжает, а всё, что ниже, плавно съезжает вниз одним слоем. Высоту по
+  // кадрам не меняем: с тремя десятками карточек под панелью телефон на этом дёргался.
+  // Нажали ещё раз на полпути — движение разворачивается с того же места.
+  var fpRun = null;
+  function slidePanel(fp, open) {
+    if (!fp) return;
+    var from = open ? 0 : 1, to = open ? 1 : 0;
+    if (fpRun) {
+      var t = fpRun.list[0].effect.getComputedTiming().progress;
+      if (fpRun.fp === fp) from = fpRun.from + (fpRun.to - fpRun.from) * (t == null ? 1 : t);
+      fpRun.list.forEach(function (a) { a.onfinish = null; a.cancel(); });
+      fpRun = null;
+    } else if (fp.classList.contains('open') === open) return;
+    if ((FX && FX.reduced) || !fp.animate) { fp.classList.toggle('open', open); return; }
+    // Блоки ниже панели — на каждом уровне разметки до корня страницы.
+    var below = [], n = fp, root = document.querySelector('.shell') || document.body;
+    while (n && n !== root) {
+      for (var k = n.nextElementSibling; k; k = k.nextElementSibling) if (k.offsetHeight && getComputedStyle(k).position !== 'fixed') below.push(k);
+      n = n.parentElement;
+    }
+    fp.classList.remove('open');
+    var y0 = below.length ? below[0].getBoundingClientRect().top : 0;
+    fp.classList.add('open');
+    var h = below.length ? below[0].getBoundingClientRect().top - y0 : fp.offsetHeight;
+    var opt = { duration: open ? 680 : 560, easing: 'cubic-bezier(.45, 0, .15, 1)', fill: 'both' };
+    var clip = function (p) { return 'inset(0px -30px ' + Math.round((1 - p) * h) + 'px -30px)'; };
+    var list = below.map(function (el) {
+      return el.animate([{ transform: 'translateY(' + (from - 1) * h + 'px)' }, { transform: 'translateY(' + (to - 1) * h + 'px)' }], opt);
+    });
+    list.push(fp.animate([{ clipPath: clip(from), opacity: from }, { clipPath: clip(to), opacity: to }], opt));
+    fpRun = { fp: fp, from: from, to: to, list: list };
+    list[0].onfinish = function () {
+      if (!open) fp.classList.remove('open');
+      list.forEach(function (a) { a.cancel(); });
+      fpRun = null;
+    };
+  }
   function togglePanel(open, focusBtn) {
     fpOpen = open == null ? !fpOpen : !!open;
-    var fp = document.getElementById('fpanel');
-    if (fp) fp.classList.toggle('open', fpOpen);
+    slidePanel(document.getElementById('fpanel'), fpOpen);
     var b = document.querySelector('.fbtn');
     if (b) {
       b.setAttribute('aria-expanded', String(fpOpen));
@@ -1559,7 +1595,7 @@
     var T = STR[state.lang];
     return '<a class="pf-hero" href="#/portfolio" data-ev="home/pf-hero">' +
       '<span class="pf-hero-ic">' + icon('pf', 22) + '</span>' +
-      '<span class="pf-hero-t"><b><i>' + esc(T.pf_hero_new) + '</i>' + esc(T.pf_hero_h) + '</b><span>' + esc(T.pf_hero_p) + '</span></span>' +
+      '<span class="pf-hero-t"><b><i>' + icon('spark', 13) + esc(T.pf_hero_new) + '</i>' + esc(T.pf_hero_h) + '</b><span>' + esc(T.pf_hero_p) + '</span></span>' +
       '<span class="pf-hero-go"><span>' + esc(T.pf_promo_b) + '</span>' + icon('arrow', 16) + '</span></a>';
   }
   function pfPromoHTML() {
@@ -3898,6 +3934,8 @@
         state.view = id === 'map' ? 'map' : 'list';
         statsSend({ path: 'catalog/' + state.view, title: 'Каталог — ' + (state.view === 'map' ? 'карта' : 'список'), event: true });
         repaintList();
+        var rs = document.getElementById('results');
+        if (rs && rs.animate && !(FX && FX.reduced)) rs.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 480, easing: 'cubic-bezier(.32, .72, 0, 1)' });
         break;
       case 'go-camps':
         window.location.hash = '#/camps';

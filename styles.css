@@ -467,20 +467,16 @@ header.top .top-in { max-width: 1320px }
 .hchip:focus-visible { outline: 2.5px solid oklch(0.5 0.16 var(--h)); outline-offset: 2px }
 
 /* «Фильтры»: стрелка поворачивается, когда панель открыта. */
-.fbtn-chev { width: 7px; height: 7px; margin: -3px 2px 0 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .5s cubic-bezier(.22, 1, .36, 1) }
+.fbtn-chev { width: 7px; height: 7px; margin: -3px 2px 0 2px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .68s cubic-bezier(.45, 0, .15, 1) }
 .fbtn[aria-expanded="true"] .fbtn-chev { transform: translateY(3px) rotate(-135deg) }
-/* Панель выезжает плавно: высота 0 → по содержимому (grid 0fr → 1fr), кнопки следом по очереди. */
-.fpanel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s cubic-bezier(.22, 1, .36, 1) }
-.fpanel.open { grid-template-rows: 1fr }
-/* Скругление снизу — как у самой панели: иначе её тень, обрезанная прямыми углами,
-   оставляла под панелью светлую полоску (видно и на главной, и в каталоге). */
-.fp-clip { min-height: 0; overflow: hidden; visibility: hidden; border-radius: 0 0 22px 22px; transition: visibility 0s linear .6s }
-.fpanel.open .fp-clip { visibility: visible; transition-delay: 0s }
-.fp-in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 22px; background: rgb(255 255 255 / .86); box-shadow: 0 14px 34px -20px rgb(16 34 92 / .35) }
-.fp-in > * { opacity: 0; transform: translateY(-8px) scale(.96); transition: opacity .35s var(--out3), transform .35s var(--out3) }
-.fpanel.open .fp-in > * { opacity: 1; transform: none; transition-duration: .55s; transition-delay: calc(.12s + var(--i, 0) * 55ms) }
-/* Один нейтральный цвет на все фильтры: шесть разных оттенков спорили с направлениями. */
-.fchip { --hb: var(--chip); --hc: var(--ink); --on: var(--navy); position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 0 14px 0 12px; border: 1.5px solid transparent; border-radius: 999px; background: var(--hb); color: var(--hc); font-size: 14px; font-weight: 650; white-space: nowrap; transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s, box-shadow .4s, scale .2s }
+/* Панель фильтров. Открытие и закрытие анимирует app.js → slidePanel. */
+.fbar { z-index: 2 }
+.fpanel { display: none }
+.fpanel.open { display: block }
+.fp-in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 20px; background: #fff }
+#results { overflow-anchor: none }
+
+.fchip { --hb: var(--chip); --hc: var(--ink); --on: var(--navy); position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 14px 0 12px; border: 1.5px solid transparent; border-radius: 999px; background: var(--hb); color: var(--hc); font-size: 14px; font-weight: 650; white-space: nowrap; transition: background-color .4s var(--ease), color .4s var(--ease), border-color .4s, box-shadow .4s, scale .2s }
 .fchip:hover { border-color: color-mix(in oklab, var(--on) 35%, transparent) }
 .fchip:active { scale: .96 }
 .fchip[disabled] { cursor: progress; opacity: .7 }
@@ -495,7 +491,7 @@ header.top .top-in { max-width: 1320px }
 .fchip.fsel:focus-within, .fchip:focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px }
 .fp-reset { margin-left: auto; min-height: 42px; padding: 0 6px }
 @media (prefers-reduced-motion: reduce) {
-  .fpanel, .fp-clip, .fp-in > *, .hchip, .hchip .ic-svg, .fbtn-chev { transition: none !important }
+  .hchip, .hchip .ic-svg, .fbtn-chev, .seg::before, .seg button { transition: none !important }
 }
 
 /* ---------- каталог: панель фильтров ----------
@@ -512,7 +508,6 @@ header.top .top-in { max-width: 1320px }
   .cs-bar { position: sticky; top: 70px; margin: 0 -7px }
   .cs-bar-in { padding: 6px; border-radius: 999px; transition: background-color .25s, box-shadow .25s, -webkit-backdrop-filter .25s, backdrop-filter .25s }
   .cs-bar > .fpanel, .cs-bar > #near-note { margin: 0 7px }
-  .cs-bar.stuck .fp-in { background: rgb(255 255 255 / .94); -webkit-backdrop-filter: saturate(1.5) blur(14px); backdrop-filter: saturate(1.5) blur(14px) }
   .cs-bar.stuck .cs-bar-in { background: rgb(255 255 255 / .8); -webkit-backdrop-filter: saturate(1.5) blur(14px); backdrop-filter: saturate(1.5) blur(14px); box-shadow: inset 0 0 0 1px rgb(16 34 92 / .07), 0 14px 34px -14px rgb(16 34 92 / .35) }
 }
 @media (max-width: 759px) {
@@ -560,10 +555,13 @@ header.top .top-in { max-width: 1320px }
 .sel:hover, .sel:focus-within { border-color: var(--field) }
 .sel select { -webkit-appearance: none; appearance: none; min-height: 36px; padding: 0; border: 0; outline: none; background: transparent; font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer; max-width: 13em; text-overflow: ellipsis }
 .sel::after { content: ""; position: absolute; right: 13px; top: 50%; width: 7px; height: 7px; margin-top: -5px; border-right: 1.8px solid var(--soft); border-bottom: 1.8px solid var(--soft); transform: rotate(45deg); pointer-events: none }
-.seg { display: inline-flex; padding: 3px; border: 1px solid var(--field); border-radius: 999px; background: #fff }
-.seg button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 15px; border: 0; border-radius: 999px; background: transparent; font-size: 15px; font-weight: 600; color: var(--muted); transition: background .15s, color .15s }
+/* «Список / Карта»: половины равной ширины, тёмный фон — один на обе и переезжает. */
+.seg { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 3px; border: 1px solid var(--field); border-radius: 999px; background: #fff }
+.seg::before { content: ""; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--navy); transition: transform .55s cubic-bezier(.45, 0, .15, 1) }
+.seg:has(button:last-child[aria-pressed="true"])::before { transform: translateX(100%) }
+.seg button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 15px; border: 0; border-radius: 999px; background: none; font-size: 15px; font-weight: 600; color: var(--muted); transition: color .35s }
 .seg button:hover { color: var(--ink) }
-.seg button[aria-pressed="true"] { background: var(--navy); color: #fff }
+.seg button[aria-pressed="true"] { color: #fff }
 .seg .ic-svg { width: 17px; height: 17px }
 .count-l { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 12px }
 .linkish.reset-all { min-height: 32px }
@@ -2454,7 +2452,10 @@ html[data-screen="portfolio"] .foot { margin-top: 0 }
 .pf-hero-ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: rgb(255 255 255 / .12); color: #fff }
 .pf-hero-t { flex: 1 1 auto; min-width: 0; display: grid; gap: 3px }
 .pf-hero-t b { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-family: var(--display); font-weight: 600; font-size: 16px; line-height: 1.2; letter-spacing: -0.02em }
-.pf-hero-t b i { font-style: normal; font-family: "Golos Text", system-ui, sans-serif; padding: 3px 8px; border-radius: 999px; background: rgb(255 255 255 / .16); color: #fff; font-size: 13px; font-weight: 600; line-height: 1.2 }
+.pf-hero-t b i { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px 3px 6px; border-radius: 999px; background: #CFE0FF; color: var(--navy); font-style: normal; font-family: "Golos Text", system-ui, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0; line-height: 1.25; animation: new-in .7s cubic-bezier(.32, .72, 0, 1) .5s both }
+.pf-hero-t b i .ic-svg { flex: none; width: 13px; height: 13px; stroke-width: 2.2 }
+@keyframes new-in { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { .pf-hero-t b i { animation: none } }
 .pf-hero-t > span { font-size: 13.5px; line-height: 1.4; color: rgb(255 255 255 / .8) }
 .pf-hero-go { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 0 15px; border-radius: 999px; background: #fff; color: var(--navy); font-size: 14px; font-weight: 700; white-space: nowrap; transition: background-color .25s ease }
 .pf-hero:hover .pf-hero-go { background: #DCE7FF }
