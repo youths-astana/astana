@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- «14 дней в Японии без родителей» — реклама, StudyMe. 15 с. Камера летит через ворота тории, каждые ворота открывают новый день поездки.
+     Данные: camps.json, программа japan (даты, возраст, цена, дни 5/11/13, вожатые). Фото без лиц крупным планом. -->
+<html lang="ru"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #120807 }
+  * { box-sizing: border-box }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; color: #fff; font-family: "Golos Text", sans-serif }
+  canvas { position: absolute; left: 0; top: 0 }
+  .abs { position: absolute; will-change: transform, opacity }
+  .u { font-family: Unbounded, sans-serif; font-weight: 700; letter-spacing: -.045em }
+  .y { color: #FFD23F }
+  #ad { left: 80px; top: 256px; font: 500 32px/1 "Golos Text", sans-serif; padding: 12px 20px; border-radius: 12px; background: rgb(18 8 7 / .72) }
+  #hook { left: 76px; top: 350px }
+  #hook .a { font-size: 88px; line-height: 1.08 }
+  #hook .b { font-size: 121px; line-height: 1; margin-top: 20px; transform-origin: 0 60% }
+  #day { left: 80px; top: 960px; height: 250px; display: flex; align-items: flex-end; gap: 26px }
+  #day .w { font-size: 84px; line-height: 1; padding-bottom: 26px }
+  #win { position: relative; width: 480px; height: 250px; overflow: hidden }
+  #roll { position: absolute; left: 0; top: 0; font-size: 250px; line-height: 250px; letter-spacing: -.07em }
+  #roll div { height: 250px }
+  .pl { left: 80px; top: 1228px; font: 600 60px/1.12 "Golos Text", sans-serif; white-space: nowrap }
+  #ticks { left: 80px; top: 1392px; display: flex; gap: 10px }
+  #ticks i { width: 50px; height: 14px; border-radius: 4px; background: rgb(255 255 255 / .3); overflow: hidden }
+  #ticks i b { display: block; height: 100%; background: #FFD23F; transform-origin: 0 0 }
+  #care { left: 80px; top: 610px }
+  #care .h { font-size: 112px; line-height: 1.04 }
+  #care p { margin: 44px 0 0; font: 600 62px/1.22 "Golos Text", sans-serif }
+  #end { left: 80px; top: 372px }
+  #end .d { font: 600 56px/1.2 "Golos Text", sans-serif }
+  #end .p { font-size: 176px; line-height: 1; margin-top: 26px; white-space: nowrap; font-variant-numeric: tabular-nums }
+  #end .n { display: inline-block; margin-top: 20px; font: 600 56px/1.2 "Golos Text", sans-serif }
+  #url span { font: 700 52px/1 "Golos Text", sans-serif; letter-spacing: 0; color: #B5300F; margin-left: 12px }
+  #url { white-space: nowrap; left: 80px; top: 1286px; padding: 30px 40px; border-radius: 26px; background: #fff; color: #120807; font-size: 66px; line-height: 1; transform-origin: 0 50% }
+</style></head>
+<body><div id="stage">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  <div id="hook" class="abs u"><div class="a">14 дней<br>в Японии</div><div class="b y">без<br>родителей</div></div>
+  <div id="day" class="abs u"><div class="w">День</div><div id="win"><div id="roll" class="y"></div></div></div>
+  <div class="pl abs" id="p0">Перекрёсток Сибуя</div>
+  <div class="pl abs" id="p1">Неон Дотонбори</div>
+  <div class="pl abs" id="p2">Тысячи ворот<br>Фусими Инари</div>
+  <div id="ticks" class="abs"></div>
+  <div id="care" class="abs"><div class="h u y">Но не<br>в одиночку</div><p>Вожатые 24/7<br>и групп-лидер StudyMe</p></div>
+  <div id="end" class="abs"><div class="d">2–15 июля 2027<br>13–17 лет</div><div class="p u y" id="price"></div><div class="n">без перелёта</div></div>
+  <div id="url" class="abs u">qosyl.club <span>→ Лагеря</span></div>
+  <div id="ad" class="abs">Реклама · организатор StudyMe</div>
+</div>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, W = 1080, H = 1920, F = 972, CX = 540, CY = 1090;
+  var out = $('c').getContext('2d'), buf = document.createElement('canvas'); buf.width = W; buf.height = H; var g = buf.getContext('2d');
+  var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; }, p = function (t, a, b) { return clamp((t - a) / (b - a)); };
+  var land = function (x) { return 1 - Math.pow(1 - x, 4); }, travel = function (x) { return x * x * x * (x * (6 * x - 15) + 10); };
+  var mix = function (a, b, k) { return a + (b - a) * k; };
+  var hash = function (n) { var s = Math.sin(n * 127.1 + 3.7) * 43758.5453; return s - Math.floor(s); };
+
+  // фото: точка интереса (доли) и плавный наезд zoom от z0 до z1 за время показа
+  var D = '../../../photos/camps/', PH = {
+    pagoda: { f: 'japan-pagoda.jpg', x: .5, y: .5, a: 1.8, b: 3.6, z0: 1.02, z1: 1.12 },
+    shibuya: { f: 'japan-shibuya.jpg', x: .50, x1: .60, y: .5, a: 2.9, b: 5.8, z0: 1.0, z1: 1.12 },
+    neon: { f: 'japan-dotonbori.jpg', x: .70, x1: .62, y: .5, a: 5.0, b: 7.9, z0: 1.0, z1: 1.1 },
+    inari: { f: 'japan-inari.jpg', x: .47, y: .5, a: 6.9, b: 12.2, z0: 1.0, z1: 1.55 },
+    fin: { f: 'japan-pagoda.jpg', x: .5, y: .5, a: 11.5, b: 15, z0: 1.0, z1: 1.14 } };
+  Object.keys(PH).forEach(function (k) { var im = new Image(); im.src = D + PH[k].f; PH[k].im = im; });
+  // win — размер проёма вдали: фото уменьшается вместе с ним, чтобы в первом кадре пагода и Фудзи были видны целиком
+  function photo(k, t, win) {
+    var o = PH[k], im = o.im; if (!im.naturalWidth) return;
+    var q = (t - o.a) / (o.b - o.a), s = Math.max(W / im.naturalWidth, H / im.naturalHeight) * mix(o.z0, o.z1, q) * (win || 1), w = im.naturalWidth * s, h = im.naturalHeight * s;
+    var fx = mix(o.x, o.x1 || o.x, q);
+    if (win) { g.drawImage(im, W / 2 - fx * w, mix(CY - .56 * h, (H - h) / 2, travel(win)), w, h); return; }
+    g.drawImage(im, Math.min(0, Math.max(W - w, W / 2 - fx * w)), Math.min(0, Math.max(H - h, H / 2 - o.y * h)), w, h);
+  }
+
+  // ворота: проём ±1.25 м, перекладина на 2.2 м выше камеры, земля на 1.9 м ниже
+  var HW = 1.25, R = .19, TOP = 2.2, GR = 1.9;
+  function rgb(r, gg, b, k, fog) { return 'rgb(' + [[r, 40], [gg, 12], [b, 8]].map(function (c) { return Math.round(mix(Math.min(255, c[0] * k), c[1], fog)); }).join(',') + ')'; }
+  function pole(x, w, y0, y1, k, fog, dark) {
+    var gr = g.createLinearGradient(x, 0, x + w, 0), c = dark ? [34, 24, 24] : [226, 58, 26];
+    [[0, .32], [.22, .8], [.42, 1.18], [.6, .95], [1, .26]].forEach(function (s) { gr.addColorStop(s[0], rgb(c[0], c[1], c[2], s[1] * k, fog)); });
+    g.fillStyle = gr; g.fillRect(x, y0, w, y1 - y0);
+  }
+  function gate(z, k, fog, long, dy) {
+    if (z < .16) return; var m = F / z, cy = CY + (dy || 0), base = long ? H + 10 : Math.min(H + 10, cy + GR * m), r = R * m;
+    [-1, 1].forEach(function (s) {
+      var x = CX + s * (HW + R) * m - r; if (x > W || x + 2 * r < 0) return;
+      pole(x, 2 * r, cy - (TOP + .55) * m, base, k, fog);
+      if (!long) pole(x - r * .12, 2.24 * r, cy + (GR - .5) * m, base, k, fog, true);
+    });
+    function beam(y, h, hw, c, lift) {
+      var y0 = cy - (y + h) * m, gr = g.createLinearGradient(0, y0, 0, y0 + h * m);
+      [[0, 1.15], [.35, 1], [.8, .62], [1, .3]].forEach(function (s) { gr.addColorStop(s[0], rgb(c[0], c[1], c[2], s[1] * k, fog)); });
+      g.fillStyle = gr; g.beginPath(); g.moveTo(CX - hw * m, y0 - lift * m); g.quadraticCurveTo(CX, y0 + lift * m, CX + hw * m, y0 - lift * m);
+      g.lineTo(CX + (hw - .05) * m, y0 + h * m - lift * m); g.quadraticCurveTo(CX, y0 + h * m + lift * m, CX - (hw - .05) * m, y0 + h * m - lift * m); g.fill();
+    }
+    beam(TOP, .24, 1.75, [226, 58, 26], 0);
+    beam(TOP + .5, .26, 2.15, [226, 58, 26], .05);
+    beam(TOP + .74, .13, 2.25, [40, 28, 28], .06);
+  }
+  function inside(z, long, dy, fn) {
+    var m = F / Math.max(z, .05), cy = CY + (dy || 0); g.save(); g.beginPath();
+    g.rect(CX - (HW + .02) * m, cy - (TOP + .02) * m, 2 * (HW + .02) * m, long ? H * 3 + (TOP + 1) * m : (TOP + GR) * m); g.clip(); fn(); g.restore();
+  }
+
+  // 1. коридор: 11 ворот, в конце — пагода
+  var N = 11, SP = .92, LAST = N * SP;
+  function cam(t) { return t < 1.35 ? mix(0, 3.6, t / 1.35 * (1.18 - .18 * t / 1.35)) : 3.6 + 2.19 * (t - 1.35) + (LAST + .1 - 3.6 - 2.19 * 1.05) * Math.pow(p(t, 1.35, 2.4), 3); }
+  function tunnel(t) {
+    var z = cam(t), end = LAST - z + .55;
+    if (end <= .12) { photo('pagoda', t); return; }
+    g.fillStyle = '#1c0b07'; g.fillRect(0, 0, W, H);
+    for (var i = 60; i >= 0; i--) {                       // каменная дорожка с полосами света между воротами
+      var a = i * .23 - .23 * ((z / .23) % 1), zi = Math.max(a, .3), zf = Math.min(a + .21, end); if (zf <= zi) continue;
+      var id = i + Math.floor(z / .23), lit = ((id % 4) + 4) % 4 === 1 ? 1.9 : 1, sh = (70 + 22 * hash(id)) * lit * (1 - .035 * zi);
+      g.fillStyle = 'rgb(' + Math.round(sh * 1.25) + ',' + Math.round(sh * .82) + ',' + Math.round(sh * .62) + ')';
+      g.beginPath(); g.moveTo(CX - 1.7 * F / zi, CY + GR * F / zi); g.lineTo(CX + 1.7 * F / zi, CY + GR * F / zi); g.lineTo(CX + 1.7 * F / zf, CY + GR * F / zf); g.lineTo(CX - 1.7 * F / zf, CY + GR * F / zf); g.fill();
+    }
+    inside(end, false, 0, function () { photo('pagoda', t, Math.min(1, Math.max(.24, 1.9 / end))); });
+    for (var n = N; n >= 0; n--) { var zg = n * SP + .55 - z; gate(zg, .68 + .5 * hash(n + 2), clamp((zg - 5) / 16)); }
+  }
+
+  // 2. ворота-переходы: [начало, конец, сколько ворот, новое фото]
+  var TR = [[2.95, 3.5, 1, 'shibuya'], [5.05, 5.7, 3, 'neon'], [6.95, 7.85, 7, 'inari'], [11.5, 12.15, 2, 'fin']];
+  function scene(t) {
+    var cur = 'pagoda', tr = null;
+    if (t < 2.45) { tunnel(t); return; }
+    TR.forEach(function (r) { if (t >= r[1]) cur = r[3]; else if (t >= r[0]) tr = r; });
+    photo(cur, t);
+    if (cur === 'inari') { g.fillStyle = 'rgba(14,5,4,' + .74 * travel(p(t, 9.2, 9.7)) + ')'; g.fillRect(0, 0, W, H); }
+    if (!tr) return;
+    var q = p(t, tr[0], tr[1]), n = tr[2], go = Math.pow(q, 1.7), dy = 900 * (1 - land(p(q, 0, .42)));
+    var lead = mix(5.2, -((n - 1) * .8) + .1, go);         // расстояние до ближних ворот
+    var zl = lead + (n - 1) * .8;
+    if (zl > .1) inside(zl, true, dy, function () { photo(tr[3], t); }); else photo(tr[3], t);
+    for (var i = n - 1; i >= 0; i--) gate(lead + i * .8, .95 + .2 * hash(i + n), clamp((lead + i * .8 - 5) / 18), true, dy);
+  }
+  function scrim(t) {
+    var top = Math.max(1 - p(t, 2.0, 2.4), 0) * .72, bot = p(t, 3.2, 3.6) * (1 - p(t, 9.2, 9.55)) * .86, e = p(t, 11.9, 12.3), gr;
+    if (top) { gr = out.createLinearGradient(0, 0, 0, 1250); gr.addColorStop(0, 'rgba(18,6,4,' + top + ')'); gr.addColorStop(.62, 'rgba(18,6,4,' + top + ')'); gr.addColorStop(1, 'rgba(18,6,4,0)'); out.fillStyle = gr; out.fillRect(0, 0, W, 1250); }
+    if (bot) { gr = out.createLinearGradient(0, 760, 0, 1920); gr.addColorStop(0, 'rgba(12,5,4,0)'); gr.addColorStop(.34, 'rgba(12,5,4,' + bot + ')'); gr.addColorStop(1, 'rgba(12,5,4,' + bot + ')'); out.fillStyle = gr; out.fillRect(0, 760, W, 1160); }
+    if (e) { gr = out.createLinearGradient(0, 0, 0, 1920); [[0, .95], [.36, .93], [.56, .12], [.8, 0], [1, .45]].forEach(function (s) { gr.addColorStop(s[0], 'rgba(18,6,4,' + s[1] * e + ')'); }); out.fillStyle = gr; out.fillRect(0, 0, W, H); }
+  }
+
+  $('roll').innerHTML = Array.from({ length: 14 }, function (_, i) { return '<div>' + (i + 1) + '</div>'; }).join('');
+  $('ticks').innerHTML = Array.from({ length: 14 }, function () { return '<i><b></b></i>'; }).join('');
+  var tk = [].slice.call(document.querySelectorAll('#ticks b'));
+  function show(el, a, x, y, s) { el.style.opacity = a; el.style.visibility = a < .01 ? 'hidden' : 'visible'; el.style.transform = 'translate(' + (x || 0) + 'px,' + (y || 0) + 'px) scale(' + (s || 1) + ')'; }
+
+  window.seek = function (t) {
+    var busy = t < 2.46 || TR.some(function (r) { return t > r[0] - .04 && t < r[1] + .02; }), S = busy ? 8 : 1;   // смаз: 8 подкадров за половину кадра
+    for (var k = 0; k < S; k++) { scene(t + k / S / 60); out.globalAlpha = 1 / (k + 1); out.drawImage(buf, 0, 0); }
+    out.globalAlpha = 1; scrim(t);
+
+    var ho = travel(p(t, 2.12, 2.42)); show($('hook'), 1 - ho, 0, -160 * ho);
+    document.querySelector('#hook .b').style.transform = 'scale(' + mix(.93, 1, land(p(t, 0, .45))) + ')';
+
+    var d = mix(1, 5, land(p(t, 3.1, 3.75))); d = mix(d, 11, land(p(t, 5.2, 5.95))); d = mix(d, 13, land(p(t, 7.2, 8.0))); 
+    var di = land(p(t, 3.1, 3.55)), dO = travel(p(t, 9.15, 9.4));
+    show($('day'), di * (1 - dO), 0, 70 * (1 - di) - 80 * dO);
+    $('roll').style.transform = 'translateY(' + (-250 * (d - 1)) + 'px)';
+    [[3.3, 5.05], [5.4, 7.0], [7.45, 9.15]].forEach(function (s, i) { var a = land(p(t, s[0], s[0] + .4)), b = travel(p(t, s[1], s[1] + .22)); show($('p' + i), a * (1 - b), 90 * (1 - a) - 60 * b); });
+    show($('ticks'), di * (1 - dO)); tk.forEach(function (b, i) { b.style.transform = 'scaleX(' + clamp(d - i) + ')'; });
+
+    var c1 = land(p(t, 9.4, 9.85)), c2 = land(p(t, 9.7, 10.1)), co = travel(p(t, 11.45, 11.7)), dr = -9 * (t - 9.4);
+    show($('care'), c1 * (1 - co), 0, 90 * (1 - c1) + dr - 160 * co);
+    var cp = document.querySelector('#care p'); cp.style.opacity = c2; cp.style.transform = 'translateY(' + 60 * (1 - c2) + 'px)';
+
+    var e1 = land(p(t, 12.0, 12.45)), e2 = land(p(t, 11.9, 12.9)), e3 = land(p(t, 12.9, 13.3));
+    show($('end'), e1, 0, 80 * (1 - e1));
+    $('price').textContent = '$' + String(Math.round(3800 * e2 / 10) * 10).replace(/(\d)(\d{3})$/, '$1\u00a0$2');
+    show($('url'), e3, 0, 70 * (1 - e3), 1 + .035 * Math.sin(Math.PI * p(t, 13.7, 14.1)));
+  };
+  window.seek(0);
+  Object.keys(PH).forEach(function (k) { PH[k].im.onload = function () { window.seek(0); }; });
+})();
+</script></body></html>

@@ -11,18 +11,21 @@ const fs = require('fs'), path = require('path'), { execFileSync } = require('ch
   const dir = path.join(path.dirname(path.resolve(out)), 'frames-' + path.basename(out, '.mp4'));
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
   const b = await chromium.launch();
-  const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  p.on('pageerror', e => { console.error('pageerror', e.message); process.exit(1); });
-  await p.goto('file://' + path.resolve(file) + (hash ? '#' + hash : ''), { waitUntil: 'networkidle' });
-  await p.evaluate(() => document.fonts.ready);
-  const ok = await p.evaluate(() => [document.fonts.check('700 40px Unbounded'), document.fonts.check('500 40px "Golos Text"')]);
-  if (!ok[0] || !ok[1]) throw new Error('fonts not loaded ' + ok);
-  const zone = [];
-  for (let i = 0; i < N; i++) {
-    await p.evaluate(t => window.seek(t), i / fps);
-    await p.screenshot({ path: path.join(dir, String(i).padStart(4, '0') + '.jpg'), type: 'jpeg', quality: 92 });
-    if (i % 8 === 0) zone.push([i / fps, await p.evaluate(outOfZone)]);
-  }
+  // кадры независимы (seek(t)), поэтому рендерим в несколько страниц сразу
+  const zone = [], K = Math.max(1, Math.min(4, require('os').cpus().length));
+  await Promise.all(Array.from({ length: K }, async (_, w) => {
+    const p = await (await b.newContext({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 })).newPage();
+    p.on('pageerror', e => { console.error('pageerror', e.message); process.exit(1); });
+    await p.goto('file://' + path.resolve(file) + (hash ? '#' + hash : ''), { waitUntil: 'networkidle' });
+    await p.evaluate(() => document.fonts.ready);
+    const ok = await p.evaluate(() => [document.fonts.check('700 40px Unbounded'), document.fonts.check('500 40px "Golos Text"')]);
+    if (!ok[0] || !ok[1]) throw new Error('fonts not loaded ' + ok);
+    for (let i = w; i < N; i += K) {
+      await p.evaluate(t => window.seek(t), i / fps);
+      await p.screenshot({ path: path.join(dir, String(i).padStart(4, '0') + '.jpg'), type: 'jpeg', quality: 92 });
+      if (i % 8 === 0) zone[i / 8] = [i / fps, await p.evaluate(outOfZone)];
+    }
+  }));
   await b.close();
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(fps), '-i', path.join(dir, '%04d.jpg'),
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-level', '4.1',
@@ -45,8 +48,12 @@ function outOfZone() {
   for (let n; (n = w.nextNode());) {
     const txt = n.textContent.trim(); if (!txt || op(n.parentElement) < 0.1) continue;
     const r = document.createRange(); r.selectNodeContents(n);
-    for (const b of r.getClientRects()) {
-      if (b.width < 2 || b.right < 0 || b.left > 1080 || b.bottom < 0 || b.top > 1920) continue;
+    let L = 0, T = 0, R = 1080, B = 1920;                       // текст, спрятанный overflow: hidden (барабан цифр), не считаем
+    for (let el = n.parentElement; el && el !== document.body; el = el.parentElement) if (getComputedStyle(el).overflow === 'hidden') {
+      const c = el.getBoundingClientRect(); L = Math.max(L, c.left); T = Math.max(T, c.top); R = Math.min(R, c.right); B = Math.min(B, c.bottom); }
+    for (const b0 of r.getClientRects()) {
+      const b = { left: Math.max(b0.left, L), top: Math.max(b0.top, T), right: Math.min(b0.right, R), bottom: Math.min(b0.bottom, B) };
+      if (b.right - b.left < 2 || b.bottom - b.top < 2) continue;
       if (b.right > X1 + 1 || b.top < Y0 - 1 || b.bottom > Y1 + 1) {
         res.push(txt.slice(0, 30) + ' [x ' + Math.round(b.left) + '–' + Math.round(b.right) + ', y ' + Math.round(b.top) + '–' + Math.round(b.bottom) + ']'); break; }
     }
