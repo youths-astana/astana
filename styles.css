@@ -220,10 +220,13 @@ header.top .top-in { max-width: 1320px }
 .hero-search:focus-within { box-shadow: 0 0 0 4px var(--sun, #FFD23F) }
 .hero-search .ic-svg { flex: none; color: var(--accent-dk) }
 .hero-search input { flex: 1; min-width: 0; height: 54px; border: 0; background: none; font-size: 17px; color: var(--ink); outline: none }
+.hero-search input:placeholder-shown { text-overflow: ellipsis }
 .hero-search input::-webkit-search-cancel-button { cursor: pointer }
 .hero-go { flex: none; height: 54px; padding: 0 24px; border: 0; border-radius: 11px; background: var(--accent-dk); color: #fff; font-size: 16px; font-weight: 700; transition: background .15s }
 .hero-go:hover { background: var(--navy-2) }
-@media (max-width: 400px) { .hero-go { padding: 0 14px } }
+/* до 440 px: иначе на 402–430 px обрезалась подсказка «Дебаты, футбол, танцы» */
+@media (max-width: 440px) { .hero-search { gap: 8px; padding-left: 16px } .hero-go { padding: 0 14px } }
+@media (max-width: 380px) { .hero-search { gap: 6px; padding-left: 14px } .hero-search input { font-size: 16px } .hero-go { padding: 0 12px } }
 .hero-found { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-top: 10px; padding: 0 2px; border: 0; background: none; font-size: 14px; font-weight: 600; color: #D7E1FF }
 .hero-found:hover { color: #fff }
 .hero-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px }
@@ -1157,7 +1160,7 @@ header.top .top-in { max-width: 1320px }
    «таблетка» на серой дорожке. При наведении снизу поднимается синий круг,
    а подпись перекатывается вверх белой. Текущий раздел отмечен точкой —
    она на пружине переезжает к новому пункту (motion.js → pills).
-   На компьютере меню в шапке, на телефоне — плавающее стекло внизу экрана. */
+   На компьютере меню в шапке, на телефоне — плавающая полка внизу экрана. */
 .pnav { --pn-h: 48px; --pn-pad: 4px; --pn-x: 15px; --pn-font: 15px; --pn-inner: calc(var(--pn-h) - var(--pn-pad) * 2); --pn-roll: calc(var(--pn-inner) / 2 + .7em);
   position: relative; display: inline-flex; align-items: center; font-size: var(--pn-font); line-height: 1; -webkit-tap-highlight-color: transparent }
 .pnav > a { padding: 0 8px; font-weight: 600; color: var(--muted) }
@@ -1203,8 +1206,10 @@ header.top .top-in { max-width: 1320px }
 @media (max-width: 759px) {
   .pnav-h { display: none }
   .pnav-b { --pn-h: 54px; --pn-pad: 5px; --pn-x: 17px; --pn-font: 15px; position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 900; display: flex; transform: translateX(-50%) }
-  .pnav-b .pn-bar { background: rgb(255 255 255 / .78); -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px);
-    box-shadow: inset 0 0 0 1px rgb(16 34 92 / .08), 0 18px 40px -16px rgb(16 34 92 / .5), 0 4px 12px -6px rgb(16 34 92 / .22) }
+  /* 02.01.2027: белое стекло сливалось со светлым фоном и карточками. Теперь полка плотная,
+     на тон темнее страницы, с тонким краем и тенью поближе. На тёмных страницах она светлая. */
+  .pnav-b .pn-bar { background: #D2DFF6;
+    box-shadow: 0 0 0 1px rgb(16 34 92 / .16), 0 14px 28px -10px rgb(16 34 92 / .5), 0 3px 8px -2px rgb(16 34 92 / .22) }
   .foot { padding-bottom: calc(86px + env(safe-area-inset-bottom)) }
   .toast { bottom: calc(88px + env(safe-area-inset-bottom)) }
 }
@@ -1354,6 +1359,9 @@ html[data-screen^="camp"] .pn-dot { opacity: 0 !important }
   .pnav-b .pn-yr { font-size: 12px; padding: 2px 6px }
 }
 @media (max-width: 400px) { .pnav-b { --pn-x: 10px; --pn-font: 14px } }
+/* По-казахски подписи длиннее: на 375 и 402 px полка упиралась в края экрана. */
+@media (min-width: 401px) and (max-width: 424px) { html:lang(kk) .pnav-b { --pn-x: 10px; --pn-font: 14.5px } }
+@media (min-width: 375px) and (max-width: 389px) { html:lang(kk) .pnav-b { --pn-x: 8px; --pn-font: 13.5px } }
 /* Узкие телефоны: «Лагерьлер 2027» по-казахски длиннее всего — ужимаем отступы и плашку. */
 @media (max-width: 374px) { .pnav-b { --pn-x: 7px; --pn-font: 13px } .pnav-b .pn-list { gap: 1px } }
 @media (max-width: 359px) { .pnav-b .pn-yr { font-size: 11px; padding: 2px 4px } }
